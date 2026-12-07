@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Testimonials | Pearl Dreams Safaris</title>
+<meta name="description" content="Read what travellers say about Pearl Dreams Safaris, and share your own safari story with photos.">
+<meta name="theme-color" content="#2e7d32">
+<link rel="canonical" href="https://www.pearldreamssafari.com/testimonial.html">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700&family=Sora:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pd-pages.css">
+<script src="bv-config.js"></script>
+<script src="bv-secure.js"></script>
+</head>
+<body>
+<header class="top" id="top"><div class="wrap">
+<a class="brand" href="index.html" aria-label="Pearl Dreams Safaris, home"><img src="pearl-dreams-logo.png" alt="Pearl Dreams Safaris logo" width="58" height="58"><span><b>PEARL DREAMS</b><small>SAFARIS</small></span></a>
+<nav class="nav" id="nav" aria-label="Main"><a href="index.html">Home</a><a href="destination.html">Destinations</a><a href="about.html">About</a><a href="testimonial.html" class=on>Testimonials</a><a href="gallery.html">Gallery</a><a href="itineraries.html">Trips</a><div data-pd-lang></div><a class="btn btn-green" href="get-started.html">Get started</a></nav>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 8h16M4 16h16"/></svg></button>
+</div></header>
+<section class="ph"><div class="bg" data-edit-img="testi-hero" style="background-image:url('e62824cf-adfc-431e-831e-f6099b3cffc6.jpeg')"></div><div class="wrap"><div class="crumbs"><a href="index.html">Home</a> / <span>Testimonials</span></div><span class="eyebrow">Real travellers, real words</span><h1 data-edit="testimonial-5dfeda7e">Stories from <em>the road</em></h1><p data-edit="testimonial-ab3c34b7" data-multi>Read what our guests say, then add your own story and photo once you are home.</p></div></section>
+<main>
+<section class="s" style="padding-bottom:30px"><div class="wrap"><div class="head pd-rv"><div><span class="eyebrow">Guest reviews</span><h2 data-edit="testimonial-ee1a41f6">Loved by travellers <em>worldwide</em></h2></div><div class="tsum" id="tsum" aria-live="polite"></div></div></div><div id="tRow" aria-label="Testimonials, sliding"></div></section>
+<section class="s" style="padding-top:30px"><div class="wrap"><div class="tools"><div class="chips" id="rf" role="group" aria-label="Filter by rating"><button type="button" class="chip on" data-r="0">All</button><button type="button" class="chip" data-r="5">5 stars</button><button type="button" class="chip" data-r="4">4 stars</button></div></div><div class="twall" id="tWall"></div><p style="text-align:center;margin-top:34px"><button class="btn btn-out" id="more" type="button" hidden>Show more stories</button></p><p class="empty" id="tNone" hidden>No testimonials yet. Be the first to share your Pearl Dreams story below.</p></div></section>
+<section class="s paper" id="share"><div class="wrap split" style="align-items:start"><div><span class="eyebrow">Share your story</span><h2 data-edit="testimonial-8ee3e1f1">Travelled with <em>us?</em></h2><p class="lead" data-edit="testimonial-3c649c24" data-multi>Tell future travellers what it was really like. Add a photo from your trip if you like. We read every story and publish it after a quick check.</p><ul class="hl" style="margin-top:28px"><li data-edit="testimonial-785905d5">Your photo is stored safely on our media service.</li><li data-edit="testimonial-bb30c3fc">We publish your first name and country, and never your email or phone.</li><li data-edit="testimonial-bc767024">You can ask us to change or remove your story at any time.</li></ul></div>
+<form id="tf" class="card" novalidate style="padding:32px"><div class="row2"><div class="f"><label for="tn">Your name</label><input id="tn" name="name" maxlength="80" autocomplete="name" required></div><div class="f"><label for="tc">Country</label><input id="tc" name="country" maxlength="60" autocomplete="country-name"></div></div>
+<div class="row2"><div class="f"><label for="tt">Trip you took</label><input id="tt" name="trip" maxlength="100" placeholder="e.g. 7-day Uganda circuit" data-no-memory></div><div class="f"><label id="rl">Your rating</label><div class="starin" role="radiogroup" aria-labelledby="rl"><input type="radio" name="rate" id="s5" value="5" checked><label for="s5" title="5 stars">&#9733;</label><input type="radio" name="rate" id="s4" value="4"><label for="s4" title="4 stars">&#9733;</label><input type="radio" name="rate" id="s3" value="3"><label for="s3" title="3 stars">&#9733;</label><input type="radio" name="rate" id="s2" value="2"><label for="s2" title="2 stars">&#9733;</label><input type="radio" name="rate" id="s1" value="1"><label for="s1" title="1 star">&#9733;</label></div></div></div>
+<div class="f"><label for="tx">Your story</label><textarea id="tx" name="text" maxlength="1200" required placeholder="What stood out? Who guided you? What would you tell a friend?"></textarea></div>
+<div class="f"><label>Photo (optional)</label><div class="drop" id="drop" tabindex="0" role="button" aria-label="Add a photo"><b>Tap to add a photo</b><br><small>or drag one here. JPG, PNG or WebP.</small><img id="pv" alt="" hidden></div><input type="file" id="pf" accept="image/*" hidden></div>
+<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label style="display:flex;gap:10px;align-items:flex-start;font-size:.9rem;margin:8px 0 20px"><input type="checkbox" id="ok" required style="width:auto;margin-top:5px"><span>I agree that Pearl Dreams Safaris may publish my story, name, country and photo on this website.</span></label>
+<button class="btn btn-green" type="submit" id="tb">Send my story</button><div class="msg" id="tm" role="status"></div></form></div></section>
+</main>
+<footer><div class="wrap">
+<div class="fg">
+<div><a class="brand" href="index.html" style="margin-bottom:16px"><img src="pearl-dreams-logo.png" alt="Pearl Dreams Safaris logo" width="58" height="58"><span><b>PEARL DREAMS</b><small>SAFARIS</small></span></a><p style="opacity:.75;max-width:34ch;font-size:.95rem" data-edit="testimonial-d1516a5d" data-multi>Crafting unforgettable safari dreams across Uganda, Rwanda, Kenya and Tanzania.</p></div>
+<div><h4>Explore</h4><a href="destination.html">Destinations</a><a href="itineraries.html">Safari itineraries</a><a href="featuredtrips.html">Featured trips</a><a href="lodge.html">Lodges &amp; prices</a><a href="get-started.html">Get started</a></div>
+<div><h4>Company</h4><a href="about.html">About us</a><a href="testimonial.html">Testimonials</a><a href="gallery.html">Video gallery</a><a href="photos.html">Photos</a><a href="services.html">Services</a><a href="Payments.html">Payments</a></div>
+<div><h4>Talk to us</h4><a href="tel:+256762584996">+256 762 584 996</a><a href="tel:+256770462422">+256 770 462 422</a><a href="tel:+256774674861">+256774674861</a><a href="mailto:pearldreamssafari@gmail.com">pearldreamssafari@gmail.com</a><a href="https://wa.me/256770462422" target="_blank" rel="noopener">WhatsApp</a></div>
+</div>
+<div class="copy"><span>&copy; <span id="yr">2026</span> Pearl Dreams Safaris. All rights reserved.</span><span><a href="privacy.html" style="display:inline">Privacy</a> &middot; <a href="terms.html" style="display:inline">Terms</a> &middot; <a href="#" data-pd-forget style="display:inline">Forget my saved data</a> &middot; <a href="admin-site.html" style="display:inline">Team login</a></span></div>
+</div></footer>
+<script>
+(function(){var t=document.getElementById('top'),n=document.getElementById('nav'),b=document.getElementById('burger');function s(){t.classList.toggle('scrolled',scrollY>40)}s();addEventListener('scroll',s,{passive:true});
+b.addEventListener('click',function(){var o=!n.classList.contains('open');n.classList.toggle('open',o);t.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o)});
+n.addEventListener('click',function(e){if(e.target.closest('a'))n.classList.remove('open')})})();
+</script>
+<script src="pd-data.js"></script>
+<script src="pd-core.js"></script>
+<script>
+(function(){
+ var all=[],rate=0,shown=6,photo='';
+ function card(t,c){return '<article class="tcard '+(c||'')+'"><span class="st" aria-label="'+t.rating+' out of 5">'+PD.stars(t.rating)+'</span>'+(t.photo?'<img class="tp" loading="lazy" src="'+PD.esc(PD.img(t.photo,700))+'" alt="Photo shared by '+PD.esc(t.name)+'">':'')+'<p>&ldquo;'+PD.esc(t.text)+'&rdquo;</p><div class="by"><span class="av">'+(t.photo?'<img loading="lazy" src="'+PD.esc(PD.img(t.photo,120))+'" alt="">':PD.esc(PD.initials(t.name)))+'</span><span><b>'+PD.esc(t.name)+'</b><small>'+PD.esc([t.country,t.trip].filter(Boolean).join(' · '))+'</small></span></div></article>'}
+ function wall(){var l=all.filter(function(t){return!rate||t.rating>=rate});PD.$('#tWall').innerHTML=l.slice(0,shown).map(function(t){return card(t,'pd-rv')}).join('');PD.$('#more').hidden=l.length<=shown;PD.$('#tNone').hidden=!!all.length;PD.reveal(PD.$('#tWall'))}
+ PD.testimonials().then(function(l){all=l;
+  if(l.length){var avg=l.reduce(function(a,t){return a+t.rating},0)/l.length;PD.$('#tsum').innerHTML='<b>'+avg.toFixed(1)+'</b> <span class="st" style="color:var(--sun)">'+PD.stars(Math.round(avg))+'</span><small>from '+l.length+' review'+(l.length>1?'s':'')+'</small>';
+   PD.marquee(PD.$('#tRow'),l.slice(0,14).map(function(t){return card(t)}),{sec:7,gap:18})}else PD.$('#tRow').innerHTML='';
+  wall()},function(){PD.$('#tNone').hidden=false});
+ PD.$('#rf').onclick=function(e){var b=e.target.closest('.chip');if(!b)return;rate=+b.dataset.r;shown=6;PD.$$('#rf .chip').forEach(function(c){c.classList.toggle('on',c===b)});wall()};
+ PD.$('#more').onclick=function(){shown+=6;wall()};
+ var drop=PD.$('#drop'),pf=PD.$('#pf'),tm=PD.$('#tm');
+ function pick(f){if(!f||!/^image\//.test(f.type))return;PD.$('#pv').src=URL.createObjectURL(f);PD.$('#pv').hidden=false;drop.firstChild.textContent='Photo ready. Tap to change.';photo=f}
+ drop.onclick=function(){pf.click()};drop.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pf.click()}};pf.onchange=function(){pick(pf.files[0])};
+ ['dragover','dragenter'].forEach(function(n){drop.addEventListener(n,function(e){e.preventDefault();drop.classList.add('over')})});['dragleave','drop'].forEach(function(n){drop.addEventListener(n,function(e){e.preventDefault();drop.classList.remove('over')})});drop.addEventListener('drop',function(e){pick(e.dataTransfer.files[0])});
+ function note(c,m){tm.className='msg '+c;tm.textContent=m}
+ PD.$('#tf').addEventListener('submit',function(e){e.preventDefault();var f=this;if(f.website.value)return;
+  var name=f.name.value.trim(),text=f.text.value.trim();if(!name||text.length<15){note('err','Please add your name and a few sentences about your trip.');return}
+  if(!PD.$('#ok').checked){note('err','Please tick the box so we may publish your story.');return}
+  var b=PD.$('#tb');b.disabled=true;note('ok',photo?'Uploading your photo...':'Sending...');
+  (photo?PD.upload(photo,{tag:'pearl_testimonials',max:1600,onProgress:function(p){note('ok','Uploading your photo... '+Math.round(p*100)+'%')}}):Promise.resolve('')).then(function(url){
+   note('ok','Sending your story...');
+   return PD.ensureAuth().then(function(){return PD.fb()}).then(function(x){return x.f.addDoc(x.f.collection(x.db,'testimonials'),{name:name,country:f.country.value.trim(),trip:f.trip.value.trim(),rating:+f.rate.value,text:text,photo:url,status:'pending',createdAt:Date.now()})})
+  }).then(function(){note('ok','Thank you, '+name.split(' ')[0]+'! Your story is in and will appear after a quick check.');f.reset();photo='';PD.$('#pv').hidden=true;drop.firstChild.textContent='Tap to add a photo'})
+  .catch(function(er){note('err','Sorry, we could not send your story right now ('+(er&&er.message?er.message:'network')+'). Please try again, or WhatsApp us.')}).then(function(){b.disabled=false});
+ });
+ document.addEventListener('scroll',function(){var b=PD.$('.ph .bg');if(b&&scrollY<900)b.style.transform='translateY('+(scrollY*.18)+'px) scale(1.04)'},{passive:true});
+})();
+</script>
+<script src="bv-ai.js"></script>
+<script src="pd-brand.js" defer></script>
+</body>
+</html>

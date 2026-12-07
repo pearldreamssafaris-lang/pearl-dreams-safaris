@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Website Studio | Pearl Dreams Safaris</title>
+<link rel="icon" href="favicon.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Sora:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font:16px/1.55 Manrope,system-ui,sans-serif;background:#f1f0e1;color:#0e0f0d}
+h1,h2,h3{font-family:Sora,sans-serif;letter-spacing:-.01em}a{color:#2e7d32}
+.top{background:#0e0f0d;color:#f5f5dc;padding:14px 22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:50}.top b{font:800 1rem Sora}.top span{margin-left:auto;font-size:.85rem;opacity:.75}
+button,.b{font:700 .88rem Sora,sans-serif;border:0;border-radius:999px;padding:11px 20px;background:#2e7d32;color:#fff;cursor:pointer;text-decoration:none;display:inline-block}button:hover,.b:hover{background:#17421b}
+button.o{background:transparent;color:inherit;border:1.5px solid currentColor}button.d{background:#b3261e}button[disabled]{opacity:.5}
+nav.t{display:flex;gap:8px;flex-wrap:wrap;padding:16px 22px 0;max-width:1100px;margin:auto}nav.t button{background:#fff;color:#0e0f0d;border:1.5px solid rgba(14,15,13,.15)}nav.t button.on{background:#2e7d32;color:#fff;border-color:#2e7d32}
+main{max-width:1100px;margin:auto;padding:22px}.card{background:#fff;border:1px solid rgba(14,15,13,.12);border-radius:20px;padding:22px;margin-bottom:16px}
+.card h3{margin-bottom:12px}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.f{display:grid;gap:5px;margin-bottom:10px}.f label{font:700 .78rem Sora}.f.w{grid-column:1/-1}
+input,select,textarea{font:inherit;width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid rgba(14,15,13,.2);background:#fff}textarea{min-height:90px;resize:vertical}input[type=checkbox]{width:auto}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}.msg{font-weight:700;font-size:.88rem}.ok{color:#2e7d32}.er{color:#b3261e}.hint{font-size:.85rem;opacity:.7;margin-bottom:12px}
+.th{width:100%;max-height:150px;object-fit:cover;border-radius:12px;background:#ddd;margin-bottom:8px}.badge{display:inline-block;padding:3px 10px;border-radius:99px;font:700 .72rem Sora;background:#e6f2e6;color:#17421b}.badge.p{background:#fff0c9;color:#7a5200}.badge.h{background:#eee;color:#555}
+.login{max-width:380px;margin:12vh auto;background:#fff;padding:30px;border-radius:24px;display:grid;gap:12px}.hp{display:none}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.pg a{display:block;padding:16px;border-radius:16px;background:#f5f5dc;text-decoration:none;color:#0e0f0d;font:700 .95rem Sora;border:1.5px solid transparent}.pg a:hover{border-color:#2e7d32}
+.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}.mg .card{padding:10px;margin:0}.mg img,.mg video{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+</style>
+</head>
+<body>
+<div id="app"><p style="padding:40px;text-align:center">Loading&hellip;</p></div>
+<script src="bv-config.js"></script>
+<script src="bv-secure.js"></script>
+<script src="pd-data.js"></script>
+<script src="pd-core.js"></script>
+<script>
+(function(){
+ var $=PD.$,$$=PD.$$,esc=PD.esc,X,app=$('#app'),tab=location.hash.slice(1)||'hero';
+ var TABS=[['hero','Hero'],['text','Page text'],['dest','Destinations'],['testi','Testimonials'],['team','Team'],['media','Photos & videos'],['book','Bookings'],['set','Settings']];
+ function say(el,c,m){el.className='msg '+c;el.textContent=m}
+ function isAdmin(u){return u&&u.email&&PD.cfg.admins.indexOf(u.email.toLowerCase())>-1}
+ PD.fb().then(function(x){X=x;x.a.onAuthStateChanged(x.auth,function(u){if(isAdmin(u))shell(u);else login(u)})},function(){app.innerHTML='<p style="padding:40px">Could not reach Firebase. Check your connection.</p>'});
+ function login(u){app.innerHTML='<form class="login"><h2>Website Studio</h2><p class="hint">Sign in with the Pearl Dreams admin account.'+(u&&u.email?' <b>'+esc(u.email)+' is not an admin.</b>':'')+'</p><input type="email" placeholder="Admin email" required autocomplete="username"><input type="password" placeholder="Password" required autocomplete="current-password"><button>Sign in</button><div class="msg er" id="le"></div></form>';
+  $('form',app).onsubmit=function(e){e.preventDefault();var i=$$('input',app);X.a.signInWithEmailAndPassword(X.auth,i[0].value.trim(),i[1].value).catch(function(er){$('#le').textContent=er.message})}}
+ function shell(u){app.innerHTML='<div class="top"><b>Website Studio</b><a class="b o" href="index.html" style="padding:7px 16px">View site</a><span>'+esc(u.email)+'</span><button class="o" id="out">Sign out</button></div><nav class="t">'+TABS.map(function(t){return '<button data-t="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</nav><main id="m"></main>';
+  $('#out').onclick=function(){X.a.signOut(X.auth)};$('nav.t').onclick=function(e){var b=e.target.closest('button');if(b)go(b.dataset.t)};go(tab)}
+ function go(t){tab=t;location.hash=t;$$('nav.t button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});var m=$('#m');m.innerHTML='';({hero:hero,text:pages,dest:dest,testi:testi,team:team,media:media,book:book,set:settings})[t](m)}
+ var F=function(){return X.f},DB=function(){return X.db};
+ function col(n){return F().collection(DB(),n)}
+ function getAll(n){return F().getDocs(col(n)).then(function(s){var a=[];s.forEach(function(d){var o=d.data();o.id=d.id;a.push(o)});return a})}
+ function upBtn(host,opts,done){var f=document.createElement('input');f.type='file';f.accept=opts.accept||'image/*';f.onchange=function(){if(!f.files[0])return;var m=$('.msg',host)||{};say(m,'ok','Uploading...');PD.upload(f.files[0],{tag:opts.tag||'pearl_photos',max:2200,onProgress:function(p){m.textContent='Uploading '+Math.round(p*100)+'%'}}).then(function(u){say(m,'ok','Uploaded.');done(u)},function(er){say(m,'er',er.message)})};f.click()}
+ /* ---- hero ---- */
+ function hero(m){var h={};m.innerHTML='<div class="card"><h3>Home page hero</h3><p class="hint">Choose a photo or a video. It is uploaded to Cloudinary and shown behind the headline on the home page. Videos play muted on a loop, so keep them short (10 to 30 seconds) and under 50 MB.</p><div class="row"><label><input type="radio" name="ht" value="image" checked> Photo</label><label><input type="radio" name="ht" value="video"> Video</label></div><div id="pv" style="margin:14px 0"></div><div class="row"><button id="up">Upload new</button><button class="o" id="rs">Use the default look</button><button id="sv">Save hero</button><span class="msg"></span></div></div>';
+  function paint(){$('#pv').innerHTML=!h.url?'<p class="hint">No custom hero yet. The default green landscape is showing.</p>':h.type==='video'?'<video class="th" style="max-height:260px" src="'+esc(h.url)+'" controls muted></video>':'<img class="th" style="max-height:260px" src="'+esc(PD.img(h.url,900))+'" alt="">';$$('[name=ht]').forEach(function(r){r.checked=r.value===(h.type||'image')})}
+  PD.settings().then(function(s){h=Object.assign({},s&&s.hero);paint()},paint);
+  $$('[name=ht]').forEach(function(r){r.onchange=function(){h.type=r.value}});
+  $('#up').onclick=function(){var t=($('[name=ht]:checked')||{}).value||'image';upBtn(m,{accept:t==='video'?'video/*':'image/*'},function(u){h={type:t,url:u};paint()})};
+  $('#rs').onclick=function(){h={};paint()};
+  $('#sv').onclick=function(){F().setDoc(F().doc(DB(),'siteContent','settings'),{hero:{type:h.type||'image',url:h.url||''},_updated:Date.now()},{merge:true}).then(function(){say($('.msg',m),'ok','Saved. The home page updates immediately.')},function(e){say($('.msg',m),'er',e.message)})}}
+ /* ---- page text ---- */
+ function pages(m){var P=[['index.html','Home page'],['about.html','About'],['destination.html','Destinations list'],['testimonial.html','Testimonials'],['get-started.html','Get started']];
+  m.innerHTML='<div class="card"><h3>Edit text and photos right on the page</h3><p class="hint">Open a page in edit mode, click any dashed text to type, click a dashed photo to replace it, then press Save changes. Everything is stored in Firestore and shows for every visitor at once.</p><div class="pg">'+P.map(function(p){return '<a href="'+p[0]+'?edit=1">'+p[1]+' &rarr;</a>'}).join('')+'</div></div><div class="card"><h3>Other things you can change here</h3><p class="hint">Destinations, testimonials, team members, gallery photos and videos, the hero and WeTravel details each have their own tab above.</p></div>'}
+ /* ---- generic list editor ---- */
+ function editor(m,o){
+  m.innerHTML='<div class="card"><h3>'+o.title+'</h3><p class="hint">'+(o.hint||'')+'</p><button id="add">+ Add new</button></div><div id="list"></div>';
+  function render(rows){$('#list').innerHTML='';rows.forEach(function(r){$('#list').appendChild(item(r))});}
+  function load(){return(o.load?o.load():getAll(o.col)).then(function(rows){rows.sort(o.sort||function(a,b){return(a.order||999)-(b.order||999)});render(rows)},function(e){$('#list').innerHTML='<p class="msg er">'+esc(e.message)+'</p>'})}
+  function item(r){var c=document.createElement('div');c.className='card';var isNew=!r.id;
+   c.innerHTML=(o.badge?'<div style="margin-bottom:10px">'+o.badge(r)+'</div>':'')+'<div class="g">'+o.fields.map(function(f){var v=r[f.k];if(f.t==='lines')v=(v||[]).join('\n');if(f.t==='csv')v=(v||[]).join(', ');if(v==null)v='';
+    var inp=f.t==='area'||f.t==='lines'?'<textarea data-k="'+f.k+'">'+esc(v)+'</textarea>':f.t==='select'?'<select data-k="'+f.k+'">'+f.o.map(function(x){return '<option'+(x===v?' selected':'')+'>'+x+'</option>'}).join('')+'</select>':f.t==='check'?'<input type="checkbox" data-k="'+f.k+'"'+(v?' checked':'')+'>':f.t==='img'?'<img class="th" '+(v?'src="'+esc(PD.img(v,500))+'"':'hidden')+' alt=""><input data-k="'+f.k+'" value="'+esc(v)+'" placeholder="Photo link"><button type="button" class="o" data-up style="margin-top:6px;color:#2e7d32">Upload photo</button>':'<input data-k="'+f.k+'" type="'+(f.t==='num'?'number':'text')+'" value="'+esc(v)+'">';
+    return '<div class="f'+(f.w?' w':'')+'"><label>'+f.l+'</label>'+inp+'</div>'}).join('')+'</div><div class="row"><button data-s>Save</button>'+(isNew?'':'<button class="d" data-d>Delete</button>')+'<span class="msg"></span></div>';
+   c.addEventListener('click',function(e){var u=e.target.closest('[data-up]');if(u){var f=u.parentNode;upBtn(c,{tag:o.tag},function(url){var i=$('input',f);i.value=url;var im=$('img',f);im.src=PD.img(url,500);im.hidden=false})}});
+   $('[data-s]',c).onclick=function(){var d={},msg=$('.msg',c);$$('[data-k]',c).forEach(function(el){var k=el.dataset.k,f=o.fields.filter(function(x){return x.k===k})[0],v=f.t==='check'?el.checked:el.value.trim();if(f.t==='num')v=v===''?'':+v;if(f.t==='lines')v=v.split('\n').map(function(s){return s.trim()}).filter(Boolean);if(f.t==='csv')v=v.split(',').map(function(s){return s.trim()}).filter(Boolean);d[k]=v});
+    if(o.req&&!d[o.req]){say(msg,'er','Please fill in: '+o.req);return}if(o.before)o.before(d,r);
+    var id=r.id||(o.idFrom?o.idFrom(d):null),p=id?F().setDoc(F().doc(DB(),o.col,id),d,{merge:true}):F().addDoc(col(o.col),d);
+    say(msg,'ok','Saving...');p.then(function(){say(msg,'ok','Saved.');if(!r.id)load()},function(e){say(msg,'er',e.message)})};
+   var del=$('[data-d]',c);if(del)del.onclick=function(){if(!confirm('Delete this permanently?'))return;var p=o.del?o.del(r):F().deleteDoc(F().doc(DB(),o.col,r.id));p.then(function(){c.remove()},function(e){say($('.msg',c),'er',e.message)})};
+   return c}
+  $('#add').onclick=function(){var n=Object.assign({},o.blank||{});$('#list').insertBefore(item(n),$('#list').firstChild)};
+  load()}
+ var slug=function(s){return String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')};
+ /* ---- destinations ---- */
+ function dest(m){var defs=(PD.data.destinations||[]).map(function(d){return d.slug});
+  editor(m,{title:'Destinations',hint:'Every destination here gets its own page (destination-detail.html) and appears on the Destinations page. Changing a built-in destination overrides its text and photo.',col:'destinations',req:'name',tag:'pearl_destinations',idFrom:function(d){return slug(d.name)},blank:{cc:'ug',order:100},
+   load:function(){return getAll('destinations').then(function(rows){var by={};(PD.data.destinations||[]).forEach(function(d){by[d.slug]=Object.assign({id:d.slug,builtin:1},d)});rows.forEach(function(r){var b=by[r.id]||{id:r.id};Object.keys(r).forEach(function(k){if(r[k]!==''&&r[k]!=null)b[k]=r[k]});by[r.id]=b});return Object.keys(by).map(function(k){return by[k]}).filter(function(d){return!d.deleted})})},
+   before:function(d,r){d.slug=r.id||slug(d.name);d.country=({ug:'Uganda',rw:'Rwanda',ke:'Kenya',tz:'Tanzania'})[d.cc]||'';if(r.id&&r.deleted)d.deleted=false},
+   del:function(r){return defs.indexOf(r.id)>-1?F().setDoc(F().doc(DB(),'destinations',r.id),{slug:r.id,deleted:true},{merge:true}):F().deleteDoc(F().doc(DB(),'destinations',r.id))},
+   badge:function(r){return '<span class="badge">'+esc(r.country||r.cc||'New')+'</span> <b>'+esc(r.name||'New destination')+'</b>'},
+   fields:[{k:'name',l:'Name'},{k:'cc',l:'Country',t:'select',o:['ug','rw','ke','tz']},{k:'tag',l:'Short tagline'},{k:'order',l:'Order',t:'num'},{k:'best',l:'Best time to visit'},{k:'days',l:'Suggested days'},{k:'summary',l:'Summary (one or two sentences)',t:'area',w:1},{k:'about',l:'About (shown on the destination page)',t:'area',w:1},{k:'highlights',l:'Highlights (one per line)',t:'lines',w:1},{k:'activities',l:'Activities (comma separated)',t:'csv',w:1},{k:'img',l:'Cover photo',t:'img',w:1}]})}
+ /* ---- testimonials ---- */
+ function testi(m){editor(m,{title:'Testimonials',hint:'Visitors send stories from the Testimonials page. They stay "pending" until you set them to approved. You can also add and edit stories yourself and upload the guest photo.',col:'testimonials',req:'text',tag:'pearl_testimonials',blank:{status:'approved',rating:5},
+   sort:function(a,b){return(a.status==='pending'?0:1)-(b.status==='pending'?0:1)||PD.tsms(b.createdAt)-PD.tsms(a.createdAt)},
+   before:function(d,r){if(!r.id)d.createdAt=Date.now();d.rating=Math.max(1,Math.min(5,+d.rating||5))},
+   badge:function(r){return '<span class="badge '+(r.status==='pending'?'p':r.status==='hidden'?'h':'')+'">'+esc(r.status||'pending')+'</span> <small>'+(r.createdAt?new Date(PD.tsms(r.createdAt)).toLocaleDateString():'')+'</small>'},
+   fields:[{k:'name',l:'Name'},{k:'country',l:'Country'},{k:'trip',l:'Trip'},{k:'rating',l:'Rating (1-5)',t:'num'},{k:'status',l:'Status',t:'select',o:['pending','approved','hidden']},{k:'featured',l:'Show first (featured)',t:'check'},{k:'text',l:'Story',t:'area',w:1},{k:'photo',l:'Guest photo',t:'img',w:1}]})}
+ /* ---- team ---- */
+ function team(m){editor(m,{title:'Team',hint:'Shown in the sliding staff row on the home page and on the About page. Add real names, roles and photos.',col:'team',req:'name',tag:'pearl_team',blank:{order:100},
+   fields:[{k:'name',l:'Name'},{k:'role',l:'Role'},{k:'order',l:'Order',t:'num'},{k:'bio',l:'Short bio',t:'area',w:1},{k:'photo',l:'Photo',t:'img',w:1}]})}
+ /* ---- media ---- */
+ function media(m){m.innerHTML='<div class="card"><h3>Photos and videos</h3><p class="hint">Uploaded photos slide across the home page gallery and fill the Photos page. Videos appear on the home page and the Video gallery.</p><div class="row"><button id="up1">Upload photos</button><button id="up2">Upload a video</button><span class="msg"></span></div></div><h3 style="margin:10px 0">Photos</h3><div class="mg" id="mp"></div><h3 style="margin:18px 0 10px">Videos</h3><div class="mg" id="mv"></div>';
+  function paint(){getAll('gallery').then(function(r){r.sort(function(a,b){return PD.tsms(b.createdAt)-PD.tsms(a.createdAt)});$('#mp').innerHTML=r.map(function(x){return '<div class="card"><img loading="lazy" src="'+esc(PD.img(x.imageUrl||x.url||'',400))+'" alt=""><div class="row"><button class="d" data-del="gallery:'+x.id+'" style="padding:7px 14px">Remove</button></div></div>'}).join('')||'<p class="hint">None yet.</p>'});
+   getAll('videos').then(function(r){$('#mv').innerHTML=r.map(function(x){return '<div class="card"><video src="'+esc(x.videoUrl||x.url||'')+'" muted controls preload="none"></video><div class="row"><button class="d" data-del="videos:'+x.id+'" style="padding:7px 14px">Remove</button></div></div>'}).join('')||'<p class="hint">None yet.</p>'})}
+  m.onclick=function(e){var b=e.target.closest('[data-del]');if(!b||!confirm('Remove this from the website?'))return;var p=b.dataset.del.split(':');F().deleteDoc(F().doc(DB(),p[0],p[1])).then(paint)};
+  $('#up1').onclick=function(){var f=document.createElement('input');f.type='file';f.accept='image/*';f.multiple=true;f.onchange=function(){var fs=[].slice.call(f.files),n=0,msg=$('.msg',m);(function nx(){if(!fs.length){say(msg,'ok','Done: '+n+' uploaded.');return paint()}say(msg,'ok','Uploading '+(n+1)+' of '+(n+fs.length)+'...');PD.upload(fs.shift(),{tag:'pearl_photos'}).then(function(u){return F().addDoc(col('gallery'),{imageUrl:u,title:'',createdAt:Date.now()})}).then(function(){n++;nx()},function(er){say(msg,'er',er.message)})})()};f.click()};
+  $('#up2').onclick=function(){upBtn(m,{accept:'video/*'},function(u){F().addDoc(col('videos'),{videoUrl:u,title:'',createdAt:Date.now()}).then(paint)})};paint()}
+ /* ---- bookings ---- */
+ function book(m){m.innerHTML='<div class="card"><h3>Booking requests</h3><p class="hint">Plans sent from the Get started page and the home page form.</p></div><div id="bl"></div>';
+  getAll('bookings').then(function(r){r.sort(function(a,b){return PD.tsms(b.createdAt)-PD.tsms(a.createdAt)});$('#bl').innerHTML=r.map(function(b){return '<div class="card"><b>'+esc(b.name)+'</b> <span class="badge">'+esc(b.status||'')+'</span><p>'+esc(b.package||'')+' &middot; '+esc(b.destination||'')+' &middot; '+esc(b.date||'')+' &middot; '+esc(b.travellers||'')+'</p><p><a href="mailto:'+esc(b.email)+'">'+esc(b.email)+'</a> &middot; <a href="tel:'+esc(b.phone)+'">'+esc(b.phone)+'</a> &middot; '+esc(b.country||'')+'</p>'+(b.message?'<p class="hint">'+esc(b.message)+'</p>':'')+'<select data-b="'+b.id+'">'+['Pending','Contacted','Confirmed','Paid','Cancelled','Started WeTravel checkout'].map(function(s){return '<option'+(s===b.status?' selected':'')+'>'+s+'</option>'}).join('')+'</select></div>'}).join('')||'<p class="hint">No bookings yet.</p>'},function(e){$('#bl').innerHTML='<p class="msg er">'+esc(e.message)+'</p>'});
+  m.onchange=function(e){var s=e.target.closest('[data-b]');if(s)F().updateDoc(F().doc(DB(),'bookings',s.dataset.b),{status:s.value})}}
+ /* ---- settings ---- */
+ function settings(m){m.innerHTML='<div class="card"><h3>WeTravel checkout</h3><p class="hint">The Get started page uses these. <b>Use your own Pearl Dreams WeTravel account</b> so payments reach you. Individual package codes (uuid) are in <code>pd-data.js</code>.</p><div class="g"><div class="f"><label>WeTravel address</label><input id="we" placeholder="https://your-company.wetravel.com"></div><div class="f"><label>WeTravel organisation id</label><input id="wo"></div></div><div class="row"><button id="ws">Save</button><span class="msg"></span></div></div>';
+  PD.settings().then(function(s){var w=(s&&s.wetravel)||PD.data.wetravel||{};$('#we').value=w.env||'';$('#wo').value=w.org||''});
+  $('#ws').onclick=function(){F().setDoc(F().doc(DB(),'siteContent','settings'),{wetravel:{env:$('#we').value.trim().replace(/\/$/,''),org:$('#wo').value.trim()}},{merge:true}).then(function(){say($('.msg',m),'ok','Saved.')},function(e){say($('.msg',m),'er',e.message)})}}
+})();
+</script>
+</body>
+</html>

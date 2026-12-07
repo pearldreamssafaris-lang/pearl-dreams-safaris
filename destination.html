@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Destinations | Pearl Dreams Safaris</title>
+<meta name="description" content="Browse 40+ safari destinations across Uganda, Rwanda, Kenya and Tanzania. Read about each park and plan your trip.">
+<meta name="theme-color" content="#2e7d32">
+<link rel="canonical" href="https://www.pearldreamssafari.com/destination.html">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700&family=Sora:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pd-pages.css">
+<script src="bv-config.js"></script>
+<script src="bv-secure.js"></script>
+</head>
+<body>
+<header class="top" id="top"><div class="wrap">
+<a class="brand" href="index.html" aria-label="Pearl Dreams Safaris, home"><img src="pearl-dreams-logo.png" alt="Pearl Dreams Safaris logo" width="58" height="58"><span><b>PEARL DREAMS</b><small>SAFARIS</small></span></a>
+<nav class="nav" id="nav" aria-label="Main"><a href="index.html">Home</a><a href="destination.html" class=on>Destinations</a><a href="about.html">About</a><a href="testimonial.html">Testimonials</a><a href="gallery.html">Gallery</a><a href="itineraries.html">Trips</a><div data-pd-lang></div><a class="btn btn-green" href="get-started.html">Get started</a></nav>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 8h16M4 16h16"/></svg></button>
+</div></header>
+<section class="ph"><div class="bg" data-edit-img="dest-hero" style="background-image:url('f8cda038-b57f-4d6e-8ba5-ee6e476a07d2.jpeg')"></div><div class="wrap"><div class="crumbs"><a href="index.html">Home</a> / <span>Destinations</span></div><span class="eyebrow">Uganda &middot; Rwanda &middot; Kenya &middot; Tanzania</span><h1 data-edit="destination-55104d1e">Where will your <em>safari</em> take you?</h1><p data-edit="destination-693aec1e" data-multi>Parks, reserves, forests and lakes across four countries. Open any destination to read more and start planning.</p></div></section>
+<main><section class="s" style="padding-top:50px"><div class="wrap">
+<div class="tools"><input type="search" id="q" placeholder="Search parks, animals or activities" aria-label="Search destinations"><div class="chips" id="chips" role="group" aria-label="Filter by country"></div></div>
+<p class="chart-note" id="count" aria-live="polite" style="margin-bottom:18px"></p>
+<div class="dgrid" id="grid"></div><p class="empty" id="none" hidden>No destinations match your search. Try a different word or country.</p>
+<p style="text-align:center;margin-top:54px"><a class="btn btn-green" href="get-started.html">Can&rsquo;t decide? Plan a custom trip</a></p></div></section></main>
+<footer><div class="wrap">
+<div class="fg">
+<div><a class="brand" href="index.html" style="margin-bottom:16px"><img src="pearl-dreams-logo.png" alt="Pearl Dreams Safaris logo" width="58" height="58"><span><b>PEARL DREAMS</b><small>SAFARIS</small></span></a><p style="opacity:.75;max-width:34ch;font-size:.95rem" data-edit="destination-26711803" data-multi>Crafting unforgettable safari dreams across Uganda, Rwanda, Kenya and Tanzania.</p></div>
+<div><h4>Explore</h4><a href="destination.html">Destinations</a><a href="itineraries.html">Safari itineraries</a><a href="featuredtrips.html">Featured trips</a><a href="lodge.html">Lodges &amp; prices</a><a href="get-started.html">Get started</a></div>
+<div><h4>Company</h4><a href="about.html">About us</a><a href="testimonial.html">Testimonials</a><a href="gallery.html">Video gallery</a><a href="photos.html">Photos</a><a href="services.html">Services</a><a href="Payments.html">Payments</a></div>
+<div><h4>Talk to us</h4><a href="tel:+256762584996">+256 762 584 996</a><a href="tel:+256770462422">+256 770 462 422</a><a href="mailto:pearldreamssafari@gmail.com">pearldreamssafari@gmail.com</a><a href="https://wa.me/256770462422" target="_blank" rel="noopener">WhatsApp</a></div>
+</div>
+<div class="copy"><span>&copy; <span id="yr">2026</span> Pearl Dreams Safaris. All rights reserved.</span><span><a href="privacy.html" style="display:inline">Privacy</a> &middot; <a href="terms.html" style="display:inline">Terms</a> &middot; <a href="#" data-pd-forget style="display:inline">Forget my saved data</a> &middot; <a href="admin-site.html" style="display:inline">Team login</a></span></div>
+</div></footer>
+<script>
+(function(){var t=document.getElementById('top'),n=document.getElementById('nav'),b=document.getElementById('burger');function s(){t.classList.toggle('scrolled',scrollY>40)}s();addEventListener('scroll',s,{passive:true});
+b.addEventListener('click',function(){var o=!n.classList.contains('open');n.classList.toggle('open',o);t.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o)});
+n.addEventListener('click',function(e){if(e.target.closest('a'))n.classList.remove('open')})})();
+</script>
+<script src="pd-data.js"></script>
+<script src="pd-core.js"></script>
+<script>
+(function(){
+ var cc=new URLSearchParams(location.search).get('c')||'all',q='',all=[];
+ function img(d){return d.img?PD.img(d.img,800):d.fallback}
+ function card(d,i){return '<a class="dc pd-rv" style="transition-delay:'+(i%6)*60+'ms" href="destination-detail.html?d='+encodeURIComponent(d.slug)+'" aria-label="'+PD.esc(d.name)+', read more"><div class="im" style="background-image:url(\''+PD.esc(img(d))+'\')"></div><div class="fl">'+PD.flag(d.cc,24)+'<span translate="no">'+PD.esc(d.country)+'</span></div><div class="bd"><small>'+PD.esc(d.tag||'')+'</small><h3>'+PD.esc(d.name)+'</h3><p>'+PD.esc(d.summary||'')+'</p><div class="wl">'+(d.animals||[]).slice(0,3).map(function(a){return '<i>'+PD.esc(a.replace(/ \(.*\)$/,''))+'</i>'}).join('')+((d.animals||[]).length>3?'<i class="mr">+'+((d.animals||[]).length-3)+' more</i>':'')+'</div><span class="more">Read more &rarr;</span></div></a>'}
+ function draw(){
+  var l=all.filter(function(d){return(cc==='all'||d.cc===cc)&&(!q||(d.name+' '+d.tag+' '+d.summary+' '+(d.activities||[]).join(' ')+' '+(d.highlights||[]).join(' ')+' '+(d.animals||[]).join(' ')).toLowerCase().indexOf(q)>-1)});
+  PD.$('#grid').innerHTML=l.map(card).join('');PD.$('#none').hidden=!!l.length;PD.$('#count').textContent=l.length+' destination'+(l.length===1?'':'s');PD.reveal(PD.$('#grid'));
+  PD.$$('.chip').forEach(function(c){c.classList.toggle('on',c.dataset.c===cc)});
+ }
+ PD.destinations().then(function(d){all=d;
+  var cs=[['all','All countries']].concat(PD.data.countries.map(function(c){return[c.cc,c.name]}));
+  PD.$('#chips').innerHTML=cs.map(function(c){return '<button type="button" class="chip" data-c="'+c[0]+'">'+(c[0]==='all'?'':'<span translate="no">'+PD.flag(c[0],24)+'</span>')+PD.esc(c[1])+'</button>'}).join('');
+  PD.$('#chips').onclick=function(e){var b=e.target.closest('.chip');if(!b)return;cc=b.dataset.c;history.replaceState(null,'',cc==='all'?location.pathname:'?c='+cc);draw()};
+  draw()},function(){PD.$('#count').textContent='Could not load destinations. Please refresh.'});
+ PD.$('#q').addEventListener('input',function(){q=this.value.trim().toLowerCase();draw()});
+ document.addEventListener('scroll',function(){var b=PD.$('.ph .bg');if(b&&scrollY<900)b.style.transform='translateY('+(scrollY*.18)+'px) scale(1.04)'},{passive:true});
+})();
+</script>
+<script src="bv-ai.js"></script>
+<script src="pd-brand.js" defer></script>
+</body>
+</html>

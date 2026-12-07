@@ -1,0 +1,52 @@
+/* Pearl Dreams Safaris - social icons + payment methods strip (added above the footer on every public page).
+   EDIT THE FIVE SOCIAL LINKS HERE. Leave url as '#' until you have the real link. */
+(function () {
+  var SOCIAL = [
+    { name: 'Facebook',  url: '#' },
+    { name: 'Instagram', url: '#' },
+    { name: 'TikTok',    url: '#' },
+    { name: 'YouTube',   url: '#' },
+    { name: 'WhatsApp',  url: 'https://wa.me/256762584996' }
+  ];
+  var G = {
+    Facebook: '<path fill="currentColor" d="M14 8h2.5V5H14c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h2.4l.6-3H13V9c0-.6.4-1 1-1z"/>',
+    Instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/>',
+    TikTok: '<path fill="currentColor" d="M16 3c.3 2.2 1.6 3.7 4 4v3c-1.5 0-2.8-.4-4-1.2V15a6 6 0 1 1-6-6v3.2a2.9 2.9 0 1 0 3 2.9V3z"/>',
+    YouTube: '<rect x="2" y="5" width="20" height="14" rx="4.5" fill="currentColor"/><path d="M10 9l5.2 3L10 15z" fill="#14231a"/>',
+    WhatsApp: '<path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path fill="currentColor" d="M9 8.5c.2 2.8 2.7 5.3 5.5 5.5l1.2-1.2-1.8-1-.8.7c-1-.4-1.9-1.3-2.3-2.3l.7-.8-1-1.8z"/>'
+  };
+  var PAY = [
+    ['Visa', '<rect width="64" height="40" rx="6" fill="#fff"/><text x="32" y="27" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="900" font-style="italic" fill="#1A1F71">VISA</text>'],
+    ['Mastercard', '<rect width="64" height="40" rx="6" fill="#fff"/><circle cx="26" cy="20" r="11" fill="#EB001B"/><circle cx="38" cy="20" r="11" fill="#F79E1B"/><path d="M32 11.2a11 11 0 0 1 0 17.6 11 11 0 0 1 0-17.6z" fill="#FF5F00"/>'],
+    ['American Express', '<rect width="64" height="40" rx="6" fill="#016FD0"/><text x="32" y="25" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12.5" font-weight="900" letter-spacing=".5" fill="#fff">AMEX</text>'],
+    ['MTN Mobile Money', '<rect width="64" height="40" rx="6" fill="#FFCC00"/><text x="32" y="21" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="900" fill="#000">MTN</text><text x="32" y="33" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="700" fill="#004F9F">MoMo</text>'],
+    ['Airtel Money', '<rect width="64" height="40" rx="6" fill="#E40000"/><text x="32" y="21" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13.5" font-weight="800" fill="#fff">airtel</text><text x="32" y="33" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" fill="#fff">money</text>'],
+    ['WeTravel', '<rect width="64" height="40" rx="6" fill="#fff"/><text x="32" y="25" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12.5" font-weight="800" fill="#0B2A4A">We<tspan fill="#1FA67A">Travel</tspan></text>']
+  ];
+  var css = '.pdb{background:#14231a;color:#f5f0dc;padding:34px 20px;font-family:Inter,system-ui,Arial,sans-serif;border-top:1px solid rgba(255,255,255,.1)}' +
+    '.pdb-in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:28px 56px;align-items:center;justify-content:space-between}' +
+    '.pdb h4{margin:0 0 12px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#d7b45a;font-weight:700}' +
+    '.pdb-row{display:flex;flex-wrap:wrap;gap:10px}' +
+    '.pdb-s{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(215,180,90,.7);display:grid;place-items:center;color:#f5f0dc;transition:.2s}' +
+    '.pdb-s:hover{background:#d7b45a;color:#14231a;transform:translateY(-2px)}.pdb-s svg{width:22px;height:22px}' +
+    '.pdb-p{display:block;width:64px;height:40px;border-radius:6px;box-shadow:0 0 0 1px rgba(255,255,255,.18)}' +
+    '.pdb-note{margin:10px 0 0;font-size:.78rem;opacity:.65}' +
+    '@media(max-width:640px){.pdb-in{flex-direction:column;align-items:flex-start}}';
+  function build() {
+    if (document.getElementById('pdBrand')) return;
+    var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    var soc = SOCIAL.map(function (s) {
+      var ext = /^https?:/.test(s.url);
+      return '<a class="pdb-s" href="' + s.url + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + ' aria-label="Pearl Dreams Safaris on ' + s.name + '" title="' + s.name + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + G[s.name] + '</svg></a>';
+    }).join('');
+    var pay = PAY.map(function (p) {
+      return '<svg class="pdb-p" viewBox="0 0 64 40" role="img" aria-label="' + p[0] + '"><title>' + p[0] + '</title>' + p[1] + '</svg>';
+    }).join('');
+    var d = document.createElement('section'); d.id = 'pdBrand'; d.className = 'pdb';
+    d.innerHTML = '<div class="pdb-in"><div><h4>Follow Pearl Dreams Safaris</h4><div class="pdb-row">' + soc + '</div></div>' +
+      '<div><h4>We accept</h4><div class="pdb-row">' + pay + '</div><p class="pdb-note">Secure online checkout with WeTravel.</p></div></div>';
+    var f = document.querySelector('footer');
+    if (f && f.parentNode) f.parentNode.insertBefore(d, f); else document.body.appendChild(d);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+})();
