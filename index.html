@@ -812,6 +812,32 @@ footer{background:var(--ink);color:var(--beige);padding:80px 0 34px}
  });
 })();
 </script>
+  <script>
+(function(){
+  // Hero flags
+  var flags={ug:'IMG_0403.jpeg',rw:'IMG_0407.jpeg',ke:'IMG_0405.png',tz:'IMG_0406.jpeg'};
+  Object.keys(flags).forEach(function(c){
+    var img=document.querySelector('.flagrow a[href$="c='+c+'"] img');
+    if(img)img.src=flags[c];
+  });
+
+  // Hide names on sliding photos and videos
+  var sel=[];
+  ['#galStrip','#galVids'].forEach(function(box){
+    ['figcaption','span','b','small','p','h3','h4'].forEach(function(t){sel.push(box+' '+t)});
+  });
+  var style=document.createElement('style');
+  style.textContent=':is('+sel.join(',')+'):not(:has(img,video,svg,button)){display:none!important}';
+  document.head.appendChild(style);
+
+  // Third number in the footer
+  var second=document.querySelector('footer .fgrid a[href="tel:+256770462422"]');
+  if(second&&!document.querySelector('footer a[href="tel:+256774674861"]')){
+    second.insertAdjacentHTML('afterend','<a href="tel:+256774674861">+256 774 674 861</a>');
+  }
+})();
+</script>
+
   <script src="pd-site.js"></script>
 <script src="pd-data.js"></script>
 <script src="pd-core.js"></script>
