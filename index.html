@@ -574,7 +574,16 @@ footer{background:var(--ink);color:var(--beige);padding:80px 0 34px}
 
 <section id="team" class="team-sec">
  <div class="wrap"><div class="head pd-rv"><div><span class="eyebrow">Our people</span><h2 data-edit="index-325c766a">The team behind <em>your trip</em></h2></div><a class="btn btn-out" href="about.html#team" style="border-color:var(--ink);color:var(--ink)">Meet everyone</a></div></div>
- <div id="teamRow" aria-label="Our team, sliding"></div>
+  <div id="teamRow" style="display:none"></div>
+ <style>.tslide{overflow:hidden}.ttrack{display:flex;width:max-content;animation:tmove 30s linear infinite}.ttrack figure{width:260px;margin:0 18px 0 0}.ttrack img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:22px;display:block}.ttrack figcaption{padding-top:10px}@keyframes tmove{to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){.tslide{overflow-x:auto}}</style>
+ <div class="tslide"><div class="ttrack" id="tTrack"></div></div>
+ <script>
+ (function(){
+  var team=[['Safari Guides','IMG_0449.jpeg'],['Guest Care','cfed4677-814a-4c7f-a0ac-af9b58939f4b.jpeg'],['Reservations','IMG_0447.jpeg']];
+  document.getElementById('tTrack').innerHTML=team.map(function(t){return '<figure><img src="'+t[1]+'" alt="Director, '+t[0]+'"><figcaption><b>Director</b><br>'+t[0]+'</figcaption></figure>'}).join('').repeat(6);
+ })();
+ </script>
+
 </section>
 
 <section id="reviews" class="rev" style="padding-top:0">
