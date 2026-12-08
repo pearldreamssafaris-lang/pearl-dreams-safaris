@@ -1,0 +1,99 @@
+<!-- ===== ADDED: Guide Videos manager (paste just above <script src="pd-admin.js"></script>) ===== -->
+<!-- Also upload guide-videos-data.js next to the admin file and add: <script src="guide-videos-data.js"></script> above this block. -->
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const COL = "safariVideos";
+  let rows = [];
+  const msg = (t, err) => { const e = $("gv-msg"); if (e) { e.textContent = t || ""; e.style.color = err ? "var(--danger)" : "var(--green)"; } };
+  const icon = '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>';
+
+  // navigation entries
+  const sb = document.querySelector('.sidebar .nav-item[data-page="videos"]');
+  if (sb) sb.insertAdjacentHTML("afterend", `<div class="nav-item" data-page="gv" onclick="showPage('gv')">${icon}<span>Guide Videos</span></div>`);
+  const mb = document.querySelector('.mobile-nav-item[data-page="videos"]');
+  if (mb) mb.insertAdjacentHTML("afterend", `<div class="mobile-nav-item" data-page="gv" onclick="showPage('gv')">${icon}Guide Videos</div>`);
+
+  // page
+  document.querySelector("main.main").insertAdjacentHTML("beforeend", `
+    <div id="page-gv" class="page hidden">
+      <header class="top">
+        <div><h1>Guide Videos</h1><p class="ad-sub">Controls the “Meet our guides” video page on the website. Add, edit, hide, reorder or delete any video.</p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-outline" onclick="adGV.importDefaults()">Import original videos</button>
+          <button class="btn btn-primary" onclick="adGV.edit(null)">+ Add video</button>
+        </div>
+      </header>
+      <p id="gv-msg" class="ad-msg"></p>
+      <div id="gv-list" class="ad-grid ad-grid-wide"></div>
+      <p class="ad-note">Stored in the <code>safariVideos</code> collection. Lower “Order” numbers appear first. Hidden videos stay saved but do not show on the website.</p>
+    </div>`);
+
+  const FIELDS = [
+    { key: "guideName", label: "Guide name", type: "text", placeholder: "e.g. Ibra Menya" },
+    { key: "guideRole", label: "Guide role", type: "text", placeholder: "e.g. Experienced Tour Guide" },
+    { key: "guidePhoto", label: "Guide photo (link or upload)", type: "text", accept: "image/*" },
+    { key: "title", label: "Video title", type: "text" },
+    { key: "videoUrl", label: "Video (link or upload)", type: "text", accept: "video/*" },
+    { key: "spoken", label: "What the guide says (description)", type: "longtext" },
+    { key: "order", label: "Order (1 = first)", type: "number" },
+    { key: "active", label: "Show on website", type: "checkbox", hint: "Visible" }
+  ];
+
+  const adGV = {
+    async load() {
+      try {
+        const snap = await db.collection(COL).get();
+        rows = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+        msg(rows.length ? "" : "No videos saved yet. The website is showing the built-in originals. Press “Import original videos” to start editing them.");
+      } catch (e) { rows = []; msg("Could not load: " + e.message + " — add “safariVideos” to your Firestore rules (see notes).", true); }
+      this.render();
+    },
+    render() {
+      $("gv-list").innerHTML = rows.length ? rows.map(r => `
+        <div class="ad-tile ${r.active === false ? "is-hidden" : ""}">
+          <video controls muted preload="metadata" src="${esc(r.videoUrl)}"></video>
+          <div class="ad-tile-t">${esc(r.title || "Untitled")} ${r.active === false ? '<span class="badge badge-outstanding">Hidden</span>' : ""}</div>
+          <div class="ad-tile-d">${esc(r.guideName || "")} · ${esc(r.guideRole || "")} · #${esc(r.order || "-")}</div>
+          <div class="ad-tile-a">
+            <button class="btn btn-outline btn-sm" onclick="adGV.edit('${esc(r.id)}')">Edit</button>
+            <button class="btn btn-outline btn-sm" onclick="adGV.toggle('${esc(r.id)}')">${r.active === false ? "Show" : "Hide"}</button>
+            <button class="btn btn-danger btn-sm" onclick="adGV.remove('${esc(r.id)}')">Delete</button>
+          </div></div>`).join("") : '<div class="empty-state" style="grid-column:1/-1;">Nothing saved yet.</div>';
+    },
+    edit(id) {
+      const r = id ? rows.find(x => x.id === id) : { active: true, order: rows.length + 1 };
+      if (!r) return;
+      adModal.open(id ? "Edit video" : "Add video", FIELDS, { ...r, active: r.active !== false }, async v => {
+        if (!v.videoUrl || !v.title) throw new Error("Title and video are required");
+        if (id) await db.collection(COL).doc(id).update(v);
+        else await db.collection(COL).add({ ...v, createdAt: new Date() });
+        toast("Saved"); adGV.load();
+      });
+    },
+    async toggle(id) {
+      const r = rows.find(x => x.id === id); if (!r) return;
+      try { await db.collection(COL).doc(id).update({ active: r.active === false }); adGV.load(); } catch (e) { toast("Error: " + e.message); }
+    },
+    async remove(id) {
+      if (!confirm("Delete this video from the website? This cannot be undone.")) return;
+      try { await db.collection(COL).doc(id).delete(); toast("Deleted"); adGV.load(); } catch (e) { toast("Error: " + e.message); }
+    },
+    async importDefaults() {
+      const d = window.PD_DEFAULT_GUIDE_VIDEOS || [];
+      if (!d.length) return msg("guide-videos-data.js is not loaded in this page.", true);
+      if (!confirm("Import " + d.length + " original videos so you can edit or delete them? " + (rows.length ? "You already have " + rows.length + " saved; these will be added too." : ""))) return;
+      try {
+        const b = db.batch();
+        d.forEach(v => b.set(db.collection(COL).doc(), { ...v, active: true, createdAt: new Date() }));
+        await b.commit(); toast("Imported " + d.length + " videos"); adGV.load();
+      } catch (e) { msg("Import failed: " + e.message, true); }
+    }
+  };
+  window.adGV = adGV;
+
+  const prev = window.showPage;
+  window.showPage = function (p) { prev(p); if (p === "gv") adGV.load(); };
+})();
+</script>
