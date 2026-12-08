@@ -56,10 +56,12 @@ n.addEventListener('click',function(e){if(e.target.closest('a'))n.classList.remo
 <script src="pd-core.js"></script>
 <script>
 (function(){
- var roles=[['Safari Guides','Know every park by heart'],['Driver-Guides','Safe, calm, always on time'],['Trip Planners','Permits, lodges and routes'],['Guest Care','With you before, during and after']];
- function card(n,r,ph){return '<article class="staff-card"><div class="ph0">'+(ph?'<img loading="lazy" src="'+PD.esc(PD.img(ph,600))+'" alt="'+PD.esc(n)+'">':PD.esc(PD.initials(n)))+'</div><div class="in"><b>'+PD.esc(n)+'</b><small>'+PD.esc(r||'')+'</small></div></article>'}
- function fall(){PD.marquee(PD.$('#teamRow'),roles.map(function(r){return card(r[0],r[1])}),{sec:5,gap:18})}
- PD.docs('team').then(function(rows){rows.sort(function(a,b){return(a.order||999)-(b.order||999)});if(!rows.length)return fall();PD.marquee(PD.$('#teamRow'),rows.map(function(r){return card(r.name,r.role,r.photo)}),{sec:5,gap:18})},fall);
+ var roles=[['Safari Guides','Know every park by heart','cfed4677-814a-4c7f-a0ac-af9b58939f4b.jpeg'],['Driver-Guides','Safe, calm, always on time'],['Trip Planners','Permits, lodges and routes','IMG_0449.jpeg'],['Guest Care','With you before, during and after','IMG_0447.jpeg']];
+ var local={},byRole={};
+ roles.forEach(function(r){if(r[2]){local[r[2]]=1;byRole[r[0].toLowerCase()]=r[2]}});
+ function card(n,r,ph){return '<article class="staff-card"><div class="ph0">'+(ph?'<img loading="lazy" src="'+PD.esc(local[ph]?ph:PD.img(ph,600))+'" alt="'+PD.esc(n)+'">':PD.esc(PD.initials(n)))+'</div><div class="in"><b>'+PD.esc(n)+'</b><small>'+PD.esc(r||'')+'</small></div></article>'}
+ function fall(){PD.marquee(PD.$('#teamRow'),roles.map(function(r){return card(r[0],r[1],r[2])}),{sec:5,gap:18})}
+ PD.docs('team').then(function(rows){rows.sort(function(a,b){return(a.order||999)-(b.order||999)});if(!rows.length)return fall();PD.marquee(PD.$('#teamRow'),rows.map(function(r){return card(r.name,r.role,r.photo||byRole[String(r.role||r.name||'').toLowerCase()])}),{sec:5,gap:18})},fall);
  PD.testimonials().then(function(l){var r=PD.$('#revRow');if(!l.length){r.innerHTML='<div class="wrap"><p class="empty">Be the first to share your story. <a href="testimonial.html" style="color:var(--forest);font-weight:700">Write a testimonial</a></p></div>';return}
   PD.marquee(r,l.slice(0,14).map(function(t){return '<a class="tcard" href="testimonial.html" style="text-decoration:none"><span class="st">'+PD.stars(t.rating)+'</span><p>&ldquo;'+PD.esc(t.text.length>220?t.text.slice(0,217)+'...':t.text)+'&rdquo;</p><div class="by"><span class="av">'+(t.photo?'<img loading="lazy" src="'+PD.esc(PD.img(t.photo,120))+'" alt="">':PD.esc(PD.initials(t.name)))+'</span><span><b>'+PD.esc(t.name)+'</b><small>'+PD.esc(t.country||t.trip||'')+'</small></span></div></a>'}),{sec:6,gap:18})},function(){});
  document.addEventListener('scroll',function(){var b=PD.$('.ph .bg');if(b&&scrollY<900)b.style.transform='translateY('+(scrollY*.18)+'px) scale(1.04)'},{passive:true});
