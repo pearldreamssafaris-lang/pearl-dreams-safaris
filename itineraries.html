@@ -1774,7 +1774,7 @@ function getPublicBinId() {
         const w = await fetch('https://api.jsonbin.io/v3/b/' + binId, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json', 'X-Master-Key': cfg.masterKey, 'X-Bin-Versioning': 'false' },
-          body: JSON.stringify(Array.isArray(list) ? list : [])
+          body: JSON.stringify({ itineraries: Array.isArray(list) ? list : [] })
         });
         const wt = await w.text();
         out.push('WRITE: HTTP ' + w.status + (w.ok ? ' ✓ saving works' : ' ✗ ' + wt.slice(0, 300)));
@@ -1860,7 +1860,7 @@ function getPublicBinId() {
         'X-Master-Key': cfg.masterKey,
         'X-Bin-Versioning': 'false'
       },
-      body: JSON.stringify(items)
+      body: JSON.stringify({ itineraries: items })
     });
 
     if (!res.ok) {
