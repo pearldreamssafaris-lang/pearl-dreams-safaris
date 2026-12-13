@@ -3151,90 +3151,214 @@ Operations Team`;
   }
 
   // ===================== GALLERY & VIDEOS =====================
-  const M = {
-    photo: { col: "gallery", field: "imageUrl", rows: [], sel: new Set(), accept: "image", res: "image" },
-    video: { col: "videos", field: "videoUrl", rows: [], sel: new Set(), accept: "video", res: "video" }
-  };
-  const adMedia = {
-    async load(kind) {
-      const m = M[kind];
-      try { m.rows = newestFirst(await readAll(m.col)); m.sel.clear(); say("ad-" + kind + "-msg", ""); }
-      catch (e) { say("ad-" + kind + "-msg", "Could not load: " + e.message + " (check Firestore rules in Data Center)", true); }
-      this.render(kind);
-    },
-    render(kind) {
-      const m = M[kind], q = ($("ad-" + kind + "-q").value || "").toLowerCase();
-      const rows = m.rows.filter(r => !q || String(r.title || "").toLowerCase().includes(q));
-      $("ad-" + kind + "-count").textContent = rows.length + " of " + m.rows.length;
-      $("ad-" + kind + "-list").innerHTML = rows.length ? rows.map(r => `
-        <div class="ad-tile ${r.hidden ? "is-hidden" : ""}">
-          <label class="ad-tick"><input type="checkbox" ${m.sel.has(r.id) ? "checked" : ""} onchange="adMedia.toggle('${kind}','${esc(r.id)}',this.checked)"></label>
-          ${kind === "photo" ? `<img loading="lazy" src="${esc(r[m.field])}" alt="">` : `<video controls preload="metadata" src="${esc(r[m.field])}"></video>`}
-          <div class="ad-tile-t">${esc(r.title || "Untitled")}${r.hidden ? ' <span class="badge badge-outstanding">Hidden</span>' : ""}</div>
-          <div class="ad-tile-d">${esc(fmt(r.createdAt))}</div>
-          <div class="ad-tile-a">
-            <button class="btn btn-outline btn-sm" onclick="adMedia.edit('${kind}','${esc(r.id)}')">Edit</button>
-            <button class="btn btn-outline btn-sm" onclick="adMedia.hide('${kind}','${esc(r.id)}')">${r.hidden ? "Show" : "Hide"}</button>
-            <button class="btn btn-danger btn-sm" onclick="adMedia.remove('${kind}','${esc(r.id)}')">Delete</button>
-          </div></div>`).join("") : '<div class="empty-state" style="grid-column:1/-1;">Nothing here yet.</div>';
-    },
-    toggle(kind, id, on) { on ? M[kind].sel.add(id) : M[kind].sel.delete(id); },
-    selectAll(kind, on) { const m = M[kind]; m.sel.clear(); if (on) m.rows.forEach(r => m.sel.add(r.id)); this.render(kind); },
-    async upload(kind) {
-      const m = M[kind], files = [...$("ad-" + kind + "-file").files];
-      if (!files.length) return say("ad-" + kind + "-msg", "Choose at least one file first", true);
-      const btn = $("ad-" + kind + "-btn"); btn.disabled = true;
-      let n = 0;
+ // ===================== GALLERY & VIDEOS (Improved) =====================
+const M = {
+  photo: { col: "gallery", field: "imageUrl", rows: [], sel: new Set(), accept: "image", res: "image" },
+  video: { col: "videos",  field: "videoUrl", rows: [], sel: new Set(), accept: "video", res: "video" }
+};
+
+const adMedia = {
+  async load(kind) {
+    const m = M[kind];
+    try {
+      // Always load newest first
+      const snap = await need().collection(m.col)
+        .orderBy("createdAt", "desc")
+        .limit(300)
+        .get();
+
+      m.rows = snap.docs.map(d => ({
+        id: d.id,
+        ...d.data()
+      }));
+      m.sel.clear();
+      say("ad-" + kind + "-msg", "");
+    } catch (e) {
+      // Fallback if createdAt index is missing
       try {
-        for (const f of files) {
-          say("ad-" + kind + "-msg", "Uploading " + (n + 1) + " of " + files.length + " (" + f.name + ")...", false);
-          const url = await upload(f, m.res, "ad-" + kind + "-prog");
-          await need().collection(m.col).add({ title: $("ad-" + kind + "-title").value.trim() || f.name.replace(/\.[^.]+$/, ""), [m.field]: url, createdAt: new Date() });
-          n++;
-        }
-        say("ad-" + kind + "-msg", n + " uploaded");
-        $("ad-" + kind + "-file").value = ""; $("ad-" + kind + "-title").value = "";
-      } catch (e) { say("ad-" + kind + "-msg", n + " uploaded, then an error: " + e.message, true); }
-      btn.disabled = false; this.load(kind);
-    },
-    async addUrl(kind) {
-      const m = M[kind], u = $("ad-" + kind + "-url").value.trim();
-      if (!/^https?:\/\//i.test(u)) return say("ad-" + kind + "-msg", "Paste a full link starting with https://", true);
-      try {
-        await need().collection(m.col).add({ title: $("ad-" + kind + "-title").value.trim() || "Untitled", [m.field]: u, createdAt: new Date() });
-        $("ad-" + kind + "-url").value = ""; say("ad-" + kind + "-msg", "Added"); this.load(kind);
-      } catch (e) { say("ad-" + kind + "-msg", "Error: " + e.message, true); }
-    },
-    edit(kind, id) {
-      const m = M[kind], r = m.rows.find(x => x.id === id); if (!r) return;
-      adModal.open("Edit " + (kind === "photo" ? "photo" : "video"), [
-        { key: "title", label: "Title", type: "text" },
-        { key: m.field, label: kind === "photo" ? "Photo link" : "Video link", type: "text", accept: kind === "photo" ? "image/*" : "video/*" }
-      ], r, async v => { await need().collection(m.col).doc(id).update(v); toast("Saved"); adMedia.load(kind); });
-    },
-    async hide(kind, id) {
-      const m = M[kind], r = m.rows.find(x => x.id === id); if (!r) return;
-      try { await need().collection(m.col).doc(id).update({ hidden: !r.hidden }); toast(r.hidden ? "Visible again" : "Hidden (field “hidden” = true)"); this.load(kind); }
-      catch (e) { toast("Error: " + e.message); }
-    },
-    async remove(kind, id) {
-      if (!ok("Delete this " + kind + " from the website? This cannot be undone.")) return;
-      try { await need().collection(M[kind].col).doc(id).delete(); toast("Deleted"); this.load(kind); } catch (e) { toast("Error: " + e.message); }
-    },
-    async deleteSelected(kind) {
-      const m = M[kind], ids = [...m.sel];
-      if (!ids.length) return toast("Tick the items to delete first");
-      if (!ok("Delete " + ids.length + " selected item(s) from the website? This cannot be undone.")) return;
-      try {
-        for (let i = 0; i < ids.length; i += 400) {
-          const b = need().batch(); ids.slice(i, i + 400).forEach(id => b.delete(db.collection(m.col).doc(id))); await b.commit();
-        }
-        toast(ids.length + " deleted");
-      } catch (e) { toast("Error: " + e.message); }
-      this.load(kind);
+        m.rows = newestFirst(await readAll(m.col));
+      } catch (err) {
+        say("ad-" + kind + "-msg", "Could not load: " + err.message, true);
+        m.rows = [];
+      }
     }
-  };
-  window.adMedia = adMedia;
+    this.render(kind);
+  },
+
+  render(kind) {
+    const m = M[kind];
+    const q = ($("ad-" + kind + "-q")?.value || "").toLowerCase();
+
+    const rows = m.rows.filter(r => {
+      if (r.hidden === true) return false;          // hide hidden items from admin list? (change if you want to see them)
+      if (!q) return true;
+      return String(r.title || "").toLowerCase().includes(q);
+    });
+
+    $("ad-" + kind + "-count").textContent = rows.length + " of " + m.rows.length;
+
+    $("ad-" + kind + "-list").innerHTML = rows.length ? rows.map(r => `
+      <div class="ad-tile ${r.hidden ? "is-hidden" : ""}">
+        <label class="ad-tick">
+          <input type="checkbox" ${m.sel.has(r.id) ? "checked" : ""} 
+                 onchange="adMedia.toggle('${kind}','${esc(r.id)}',this.checked)">
+        </label>
+        ${kind === "photo" 
+          ? `<img loading="lazy" src="${esc(r[m.field])}" alt="">` 
+          : `<video controls preload="metadata" src="${esc(r[m.field])}"></video>`}
+        <div class="ad-tile-t">${esc(r.title || "Untitled")}${r.hidden ? ' <span class="badge badge-outstanding">Hidden</span>' : ""}</div>
+        <div class="ad-tile-d">${esc(fmt(r.createdAt))}</div>
+        <div class="ad-tile-a">
+          <button class="btn btn-outline btn-sm" onclick="adMedia.edit('${kind}','${esc(r.id)}')">Edit</button>
+          <button class="btn btn-outline btn-sm" onclick="adMedia.hide('${kind}','${esc(r.id)}')">${r.hidden ? "Show" : "Hide"}</button>
+          <button class="btn btn-danger btn-sm" onclick="adMedia.remove('${kind}','${esc(r.id)}')">Delete</button>
+        </div>
+      </div>
+    `).join("") : '<div class="empty-state" style="grid-column:1/-1;">Nothing here yet.</div>';
+  },
+
+  toggle(kind, id, on) {
+    on ? M[kind].sel.add(id) : M[kind].sel.delete(id);
+  },
+
+  selectAll(kind, on) {
+    const m = M[kind];
+    m.sel.clear();
+    if (on) m.rows.forEach(r => m.sel.add(r.id));
+    this.render(kind);
+  },
+
+  async upload(kind) {
+    const m = M[kind];
+    const files = [...($("ad-" + kind + "-file")?.files || [])];
+    if (!files.length) {
+      return say("ad-" + kind + "-msg", "Choose at least one file first", true);
+    }
+
+    const btn = $("ad-" + kind + "-btn");
+    btn.disabled = true;
+    let success = 0;
+
+    try {
+      for (const file of files) {
+        say("ad-" + kind + "-msg", `Uploading ${success + 1} of ${files.length} (${file.name})...`);
+
+        const url = await upload(file, m.res, "ad-" + kind + "-prog");
+
+        // Clean and correct data structure
+        const data = {
+          title: ($("ad-" + kind + "-title")?.value || "").trim() || file.name.replace(/\.[^.]+$/, ""),
+          [m.field]: url,
+          createdAt: new Date(),          // important for sorting
+          hidden: false,
+          uploadedBy: (auth.currentUser && auth.currentUser.email) || "admin"
+        };
+
+        await need().collection(m.col).add(data);
+        success++;
+      }
+
+      say("ad-" + kind + "-msg", `${success} uploaded successfully`);
+      $("ad-" + kind + "-file").value = "";
+      if ($("ad-" + kind + "-title")) $("ad-" + kind + "-title").value = "";
+    } catch (e) {
+      say("ad-" + kind + "-msg", `${success} uploaded, then error: ${e.message}`, true);
+    }
+
+    btn.disabled = false;
+    this.load(kind);   // refresh list (newest first)
+  },
+
+  async addUrl(kind) {
+    const m = M[kind];
+    const u = ($("ad-" + kind + "-url")?.value || "").trim();
+    if (!/^https?:\/\//i.test(u)) {
+      return say("ad-" + kind + "-msg", "Paste a full link starting with https://", true);
+    }
+
+    try {
+      await need().collection(m.col).add({
+        title: ($("ad-" + kind + "-title")?.value || "").trim() || "Untitled",
+        [m.field]: u,
+        createdAt: new Date(),
+        hidden: false
+      });
+      $("ad-" + kind + "-url").value = "";
+      say("ad-" + kind + "-msg", "Added successfully");
+      this.load(kind);
+    } catch (e) {
+      say("ad-" + kind + "-msg", "Error: " + e.message, true);
+    }
+  },
+
+  edit(kind, id) {
+    const m = M[kind];
+    const r = m.rows.find(x => x.id === id);
+    if (!r) return;
+
+    adModal.open("Edit " + (kind === "photo" ? "photo" : "video"), [
+      { key: "title", label: "Title (optional)", type: "text" },
+      { key: m.field, label: kind === "photo" ? "Photo link" : "Video link", type: "text", accept: kind === "photo" ? "image/*" : "video/*" }
+    ], r, async (v) => {
+      await need().collection(m.col).doc(id).update({
+        title: v.title || "",
+        [m.field]: v[m.field]
+      });
+      toast("Saved");
+      adMedia.load(kind);
+    });
+  },
+
+  async hide(kind, id) {
+    const m = M[kind];
+    const r = m.rows.find(x => x.id === id);
+    if (!r) return;
+
+    try {
+      await need().collection(m.col).doc(id).update({ hidden: !r.hidden });
+      toast(r.hidden ? "Now visible" : "Hidden from website");
+      this.load(kind);
+    } catch (e) {
+      toast("Error: " + e.message);
+    }
+  },
+
+  async remove(kind, id) {
+    if (!confirm("Delete this " + kind + " permanently from the website?")) return;
+
+    try {
+      await need().collection(M[kind].col).doc(id).delete();
+      toast("Deleted");
+      this.load(kind);
+    } catch (e) {
+      toast("Error: " + e.message);
+    }
+  },
+
+  async deleteSelected(kind) {
+    const m = M[kind];
+    const ids = [...m.sel];
+    if (!ids.length) return toast("Select items first");
+
+    if (!confirm(`Delete ${ids.length} selected item(s)? This cannot be undone.`)) return;
+
+    try {
+      for (let i = 0; i < ids.length; i += 400) {
+        const batch = need().batch();
+        ids.slice(i, i + 400).forEach(id => {
+          batch.delete(db.collection(m.col).doc(id));
+        });
+        await batch.commit();
+      }
+      toast(ids.length + " deleted");
+    } catch (e) {
+      toast("Error: " + e.message);
+    }
+    this.load(kind);
+  }
+};
+
+window.adMedia = adMedia;
 
   // ===================== REVIEWS =====================
   const adReviews = {
