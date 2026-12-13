@@ -1,618 +1,502 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pearl Dreams Safaris – Gallery</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-<style>
-:root{--green:#2e7d32;--green-dark:#235e26;--gold:#c9b98a;--beige:#f5f5dc;--black:#111;--white:#fff;--text:#222}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--beige);color:var(--text);line-height:1.6}
-.top-bar{background:var(--green);text-align:center;padding:12px}
-.top-bar a{display:inline-block;background:var(--gold);color:var(--black);text-decoration:none;padding:10px 26px;font-weight:600;border-radius:50px;transition:.3s}
-.top-bar a:hover{background:var(--green-dark);color:#fff;transform:translateY(-2px)}
-.slideshow-container{position:relative;width:100%;height:100vh;overflow:hidden;background:var(--black)}
-.slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 2s ease-in-out,transform 8s ease-in-out}
-.slide.active{opacity:1;transform:scale(1)}
-.overlay{position:absolute;inset:0;background:rgba(0,0,0,.4);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#fff;z-index:10;padding:20px}
-.overlay h1{font-size:clamp(2rem,6vw,3.8rem);margin-bottom:12px;animation:fadeUp 1.8s ease}
-.overlay p{font-size:clamp(1.1rem,3vw,1.5rem);margin-bottom:28px;color:#f0e6d0;animation:fadeUp 2.4s ease}
-.overlay .btn{display:inline-block;background:var(--gold);color:var(--black);padding:14px 32px;border-radius:50px;text-decoration:none;font-weight:600;transition:.3s}
-.overlay .btn:hover{background:var(--green);color:#fff;transform:translateY(-3px)}
-@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
-.section{max-width:1200px;margin:0 auto;padding:60px 20px}
-.admin-bar{background:var(--black);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.admin-bar span{font-size:.9rem;color:#ccc}
-.admin-btn{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:8px 18px;border-radius:6px;cursor:pointer;font-size:.9rem;transition:.25s}
-.admin-btn:hover,.admin-btn.active{background:var(--gold);color:var(--black)}
-#adminPanel{display:none;background:#1a1a1a;padding:30px 20px;border-bottom:3px solid var(--gold)}
-#adminPanel.visible{display:block}
-.upload-box{max-width:700px;margin:0 auto;border:2px dashed #444;border-radius:14px;padding:36px 20px;text-align:center;background:#222;transition:.25s}
-.upload-box.dragover{border-color:var(--gold);background:#2a2a2a}
-.upload-box p{color:#bbb;margin-bottom:6px}
-.upload-box .hint{font-size:.85rem;color:#777;margin-bottom:18px}
-#fileInput{display:none}
-.upload-btn{background:var(--green);color:#fff;border:none;padding:12px 28px;border-radius:8px;font-size:1rem;cursor:pointer;transition:.25s}
-.upload-btn:hover:not(:disabled){background:var(--green-dark)}
-.upload-btn:disabled{opacity:.6;cursor:not-allowed}
-#status{margin-top:14px;min-height:24px;font-size:.95rem}
-.status-success{color:#3ea843}.status-error{color:#f87171}.status-info{color:#aaa}
-.gallery-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:10px}
-.gallery-header h3{font-size:1.35rem;color:var(--green)}
-.count{font-size:.9rem;color:#666}
-.clear-btn{background:transparent;border:1px solid #999;color:#666;padding:5px 12px;border-radius:5px;font-size:.8rem;cursor:pointer;display:none}
-.clear-btn.visible{display:inline-block}
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
-.gallery-item{position:relative;border-radius:12px;overflow:hidden;background:#ddd;cursor:pointer;aspect-ratio:1;border:2px solid transparent;transition:.3s}
-.gallery-item:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 10px 25px rgba(0,0,0,.15)}
-.gallery-item img{width:100%;height:100%;object-fit:cover;display:block}
-.video-badge{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.75);color:#fff;font-size:.72rem;padding:4px 9px;border-radius:4px}
-.empty-state{grid-column:1/-1;text-align:center;padding:50px 20px;color:#888;border:1px dashed #ccc;border-radius:12px;background:#f9f6f0}
-.gallery-item.video-item,.gallery-item.video-item img,#lightbox-media video{opacity:1!important;transition:none!important;transform:none!important}
-.gallery-item.video-item:hover{transform:none!important}
-#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.95);display:none;justify-content:center;align-items:center;z-index:99999;flex-direction:column;padding:20px}
-#lightbox.open{display:flex}
-#lightbox-media img,#lightbox-media video{max-width:92vw;max-height:76vh;border-radius:14px;object-fit:contain;box-shadow:0 25px 70px rgba(0,0,0,.6)}
-.lightbox-btn{position:absolute;top:50%;transform:translateY(-50%);width:58px;height:58px;border:none;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:28px;cursor:pointer;transition:.3s;z-index:20}
-.lightbox-btn:hover{background:var(--gold);color:var(--black)}
-.prev{left:20px}.next{right:20px}
-.close{position:absolute;top:20px;right:28px;color:#fff;font-size:40px;cursor:pointer;line-height:1;z-index:20}
-.close:hover{color:var(--gold)}
-#counter{margin-top:14px;background:rgba(255,255,255,.12);color:#fff;padding:8px 20px;border-radius:30px;font-size:.95rem}
-.dl-btn{margin-top:12px;background:var(--gold);color:var(--black);padding:9px 22px;border-radius:30px;text-decoration:none;font-weight:600;font-size:.9rem}
-.about{background:#fff;border-radius:16px;padding:40px 30px;box-shadow:0 8px 30px rgba(0,0,0,.06);text-align:center}
-.about h2{color:var(--green);margin-bottom:18px;font-size:1.8rem}
-.about p{max-width:800px;margin:0 auto;color:#444;font-size:1.05rem}
-footer{background:linear-gradient(135deg,var(--green),var(--green-dark));color:#fff;text-align:center;padding:55px 20px 25px;margin-top:60px;border-top:4px solid var(--gold)}
-footer p{margin:10px 0;color:#f0f0f0}
-footer a{color:#fff;text-decoration:none;transition:.3s}
-footer a:hover{color:var(--gold)}
-.footer-social{display:flex;justify-content:center;gap:14px;margin:22px 0}
-.footer-social a{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.12);display:flex;justify-content:center;align-items:center;font-size:20px;transition:.35s}
-.footer-social a:hover{background:var(--gold);color:var(--green-dark);transform:translateY(-5px)}
-.footer-bottom{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.2);font-size:.9rem;color:#e0e0e0}
-#loginModal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:100000}
-#loginModal.open{display:flex}
-.login-box{background:var(--beige);border-radius:14px;padding:32px;width:90%;max-width:360px;text-align:center;border:2px solid var(--gold)}
-.login-box h2{color:var(--green);margin-bottom:8px}
-.login-box p{color:#666;margin-bottom:18px;font-size:.95rem}
-.login-box input{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;font-size:1rem;margin-bottom:16px;outline:none}
-.login-actions{display:flex;gap:10px}
-.login-actions button{flex:1;padding:11px;border-radius:8px;font-size:.95rem;cursor:pointer;border:none}
-.btn-primary{background:var(--green);color:#fff}
-.btn-secondary{background:transparent;border:1px solid #999!important;color:#555}
-@media(max-width:768px){.slideshow-container{height:70vh}.gallery{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.lightbox-btn{width:46px;height:46px;font-size:22px}.prev{left:8px}.next{right:8px}}
-.vwrap{position:relative;display:inline-block;line-height:0}
-.vlogo{position:absolute;top:12px;right:12px;width:18%;max-width:140px;opacity:.8;pointer-events:none}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pearl Dreams Safaris – Photos & Videos</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
+  <style>
+    :root {
+      --green: #2e7d32;
+      --green-dark: #235e26;
+      --gold: #c9b98a;
+      --beige: #f5f5dc;
+      --black: #111;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--beige);
+      color: #222;
+      line-height: 1.5;
+    }
+    .top-bar {
+      background: var(--green);
+      text-align: center;
+      padding: 12px;
+    }
+    .top-bar a {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--black);
+      text-decoration: none;
+      padding: 10px 26px;
+      font-weight: 600;
+      border-radius: 50px;
+      transition: .25s;
+    }
+    .top-bar a:hover {
+      background: var(--green-dark);
+      color: #fff;
+    }
+    .header {
+      text-align: center;
+      padding: 40px 20px 16px;
+    }
+    .header h1 {
+      color: var(--green);
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+      margin-bottom: 6px;
+    }
+    .header p { color: #555; font-size: 1.05rem; }
+
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 20px 50px;
+    }
+    .section-title {
+      font-size: 1.3rem;
+      color: var(--green);
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .item {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ddd;
+      cursor: pointer;
+      aspect-ratio: 1;
+      border: 2px solid transparent;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .item:hover {
+      border-color: var(--gold);
+      box-shadow: 0 8px 22px rgba(0,0,0,.13);
+    }
+    .item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+    .video-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(0,0,0,.78);
+      color: #fff;
+      font-size: .72rem;
+      padding: 4px 9px;
+      border-radius: 4px;
+      pointer-events: none;
+    }
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 50px 20px;
+      color: #888;
+      border: 1px dashed #ccc;
+      border-radius: 12px;
+      background: #f9f6f0;
+    }
+
+    /* Lightbox */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.96);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      z-index: 99999;
+      padding: 20px;
+    }
+    #lightbox.open { display: flex; }
+    #lightbox-media {
+      position: relative;
+      max-width: 92vw;
+      max-height: 76vh;
+    }
+    #lightbox-media img,
+    #lightbox-media video {
+      max-width: 92vw;
+      max-height: 74vh;
+      border-radius: 12px;
+      object-fit: contain;
+      box-shadow: 0 20px 60px rgba(0,0,0,.55);
+      opacity: 1 !important;
+      transition: none !important;
+    }
+    .vwrap {
+      position: relative;
+      display: inline-block;
+      line-height: 0;
+    }
+    .vlogo {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 15%;
+      max-width: 130px;
+      opacity: 0.88;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,.4));
+    }
+    .lb-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 52px;
+      height: 52px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255,255,255,.18);
+      color: #fff;
+      font-size: 24px;
+      cursor: pointer;
+      z-index: 20;
+    }
+    .lb-btn:hover { background: var(--gold); color: #111; }
+    .prev { left: 16px; }
+    .next { right: 16px; }
+    .close {
+      position: absolute;
+      top: 16px;
+      right: 22px;
+      color: #fff;
+      font-size: 36px;
+      cursor: pointer;
+      line-height: 1;
+      z-index: 20;
+    }
+    .close:hover { color: var(--gold); }
+    #counter {
+      margin-top: 12px;
+      background: rgba(255,255,255,.12);
+      color: #fff;
+      padding: 7px 18px;
+      border-radius: 30px;
+      font-size: .9rem;
+    }
+    .dl-btn {
+      margin-top: 12px;
+      background: var(--gold);
+      color: #111;
+      padding: 10px 24px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: .9rem;
+      display: inline-block;
+    }
+    .dl-btn:hover { background: #d4c49a; }
+
+    footer {
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      color: #fff;
+      text-align: center;
+      padding: 40px 20px 20px;
+      margin-top: 30px;
+      border-top: 4px solid var(--gold);
+    }
+    footer p { margin: 7px 0; color: #f0f0f0; }
+    .footer-bottom {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,.2);
+      font-size: .85rem;
+      color: #ddd;
+    }
+
+    @media (max-width: 700px) {
+      .gallery { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+      .lb-btn { width: 44px; height: 44px; font-size: 20px; }
+      .prev { left: 8px; } .next { right: 8px; }
+    }
+  </style>
 </head>
 <body>
 
-<div class="top-bar"><a href="index.html">← Back to Home</a></div>
+  <div class="top-bar">
+    <a href="index.html">← Back to Home</a>
+  </div>
 
-<div class="slideshow-container" id="slideshow">
-  <img class="slide active" src="b977c291-7f69-4eed-9030-2ba699e3433f.jpeg" alt="Safari">
-  <img class="slide" src="IMG_0571.jpeg" alt="Safari">
-  <img class="slide" src="IMG_0566.jpeg" alt="Safari">
-  <img class="slide" src="IMG_0605.jpeg" alt="Safari">
-  <img class="slide" src="07abd0b2-85af-4dbf-abe9-93353c71af38.jpeg" alt="Safari">
-  <img class="slide" src="IMG_0964.jpeg" alt="Safari">
-  <img class="slide" src="IMG_1037.jpeg" alt="Safari">
-  <img class="slide" src="IMG_2520.jpeg" alt="Safari">
-  <img class="slide" src="IMG_3105.jpeg" alt="Safari">
-  <img class="slide" src="IMG_3106.jpeg" alt="Safari">
-  <img class="slide" src="IMG_3108.jpeg" alt="Safari">
-  <img class="slide" src="IMG_3109.jpeg" alt="Safari">
-  <img class="slide" src="IMG_3134.jpeg" alt="Safari">
-  <img class="slide" src="IMG_3135.jpeg" alt="Safari">
-  <img class="slide" src="IMG_3136.jpeg" alt="Safari">
-  <img class="slide" src="IMG_3138.jpeg" alt="Safari">
-  <img class="slide" src="IMG_3139.jpeg" alt="Safari">
-  <img class="slide" src="IMG_3144.jpeg" alt="Safari">
-  <img class="slide" src="IMG_3146.jpeg" alt="Safari">
-  <div class="overlay">
+  <div class="header">
     <h1>Pearl Dreams Safaris</h1>
-    <p>“Discover Nature's Majesty”</p>
-    <a href="#about" class="btn">Explore More</a>
+    <p>Photos & Videos from the wild</p>
   </div>
-</div>
 
-<div class="admin-bar">
-  <span>Media Gallery · Only admin can upload</span>
-  <button class="admin-btn" id="adminToggle">Admin Login</button>
-</div>
-
-<div id="adminPanel">
-  <div class="upload-box" id="uploadBox">
-    <p><strong style="color:#c9b98a">Admin Upload</strong></p>
-    <p>Drag & drop photos or videos here</p>
-    <p class="hint">JPG, PNG, WEBP, GIF, MP4, MOV, WEBM</p>
-    <input type="file" id="fileInput" accept="image/*,video/*" multiple>
-    <button class="upload-btn" id="uploadBtn">Choose Files</button>
-    <div id="status" class="status-info"></div>
-  </div>
-</div>
-
-<section class="section">
-  <div class="gallery-header">
-    <h3>📷 Photos</h3>
-    <div><span class="count" id="photoCount">0 photos</span> <button class="clear-btn" id="clearPhotosBtn">Clear</button></div>
-  </div>
-  <div class="gallery" id="photoGallery"><div class="empty-state">No photos uploaded yet.</div></div>
-</section>
-
-<section class="section" style="padding-top:0">
-  <div class="gallery-header">
-    <h3>🎬 Videos</h3>
-    <div><span class="count" id="videoCount">0 videos</span> <button class="clear-btn" id="clearVideosBtn">Clear</button></div>
-  </div>
-  <div class="gallery" id="videoGallery"><div class="empty-state">No videos uploaded yet.</div></div>
-</section>
-
-<section class="section" id="about">
-  <div class="about">
-    <h2>Welcome to Pearl Dreams Safaris</h2>
-    <p>Pearl Dreams Safaris is your trusted safari partner for unforgettable adventures across Uganda, Kenya, Tanzania, and Rwanda. We specialize in gorilla trekking, wildlife safaris, bird watching, cultural tours, mountain hiking, and customized holiday packages. Our mission is to provide exceptional travel experiences while showcasing the beauty of East Africa's wildlife, landscapes, and cultures.</p>
-  </div>
-</section>
-
-<footer>
-  <p>📞 +256 770 462 422</p>
-  <p>📧 info@pearldreamssafari.com</p>
-  <p>📍 Kampala, Uganda</p>
-  <div class="footer-social">
-    <a href="#"><i class="fab fa-facebook-f"></i></a>
-    <a href="#"><i class="fab fa-instagram"></i></a>
-    <a href="#"><i class="fab fa-tiktok"></i></a>
-    <a href="#"><i class="fab fa-youtube"></i></a>
-  </div>
-  <div class="footer-bottom">© 2026 Pearl Dreams Safaris • Where Your Dreams Meet Reality</div>
-</footer>
-
-<div id="lightbox">
-  <span class="close" id="lightboxClose">&times;</span>
-  <button class="lightbox-btn prev" id="prevBtn">&#10094;</button>
-  <div id="lightbox-media"></div>
-  <button class="lightbox-btn next" id="nextBtn">&#10095;</button>
-  <div id="counter"></div>
-  <a id="dlBtn" class="dl-btn" href="#" target="_blank" rel="noopener">⬇ Download</a>
-</div>
-
-<div id="loginModal">
-  <div class="login-box">
-    <h2>Admin Access</h2>
-    <p>Enter password to unlock uploading</p>
-    <input type="password" id="adminPassword" placeholder="Password" autocomplete="off">
-    <div class="login-actions">
-      <button class="btn-secondary" id="loginCancel">Cancel</button>
-      <button class="btn-primary" id="loginSubmit">Unlock</button>
+  <section class="section">
+    <div class="section-title">📷 Photos</div>
+    <div class="gallery" id="photoGallery">
+      <div class="empty">Loading photos…</div>
     </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="section-title">🎬 Videos</div>
+    <div class="gallery" id="videoGallery">
+      <div class="empty">Loading videos…</div>
+    </div>
+  </section>
+
+  <footer>
+    <p>📞 +256 770 462 422</p>
+    <p>📧 info@pearldreamssafari.com</p>
+    <p>📍 Kampala, Uganda</p>
+    <div class="footer-bottom">© 2026 Pearl Dreams Safaris • Where Your Dreams Meet Reality</div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div id="lightbox">
+    <span class="close" id="lbClose">&times;</span>
+    <button class="lb-btn prev" id="lbPrev">&#10094;</button>
+    <div id="lightbox-media"></div>
+    <button class="lb-btn next" id="lbNext">&#10095;</button>
+    <div id="counter"></div>
+    <a id="dlBtn" class="dl-btn" href="#" target="_blank" rel="noopener">⬇ Download with Logo</a>
   </div>
-</div>
 
-<script>
-// ===== CONFIG =====
-const CLOUD_NAME     = "jhxsn43g";
-const UPLOAD_PRESET  = "Pearl_Gallery";
-const ADMIN_PASSWORD = "namarisha";
-const PHOTO_TAG      = "brendava_photos";
-const VIDEO_TAG      = "brendava_videos";
-const LOGO_ID        = "wwi8eysywfvphx6hwgub";
-const LOGO_IMG       = `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/w_300/${LOGO_ID}`;
+  <script>
+    // ================== CONFIG ==================
+    const CLOUD_NAME = "jhxsn43g";
 
-// Your real public JSONBin ID
-const VIDEO_BIN_ID   = "6b1ea8169ae09061bbabbd65";
+    // ★★★ REPLACE THIS with the Public ID of the logo you just uploaded ★★★
+    const LOGO_ID = "wwi8eysywfvphx6hwgub";   // ← change this after uploading IMG_0408.jpg
 
-// Watermark helpers
-const WM = `l_${LOGO_ID}/c_scale,w_0.18,fl_relative/o_75/fl_layer_apply,g_south_east,x_20,y_20`;
-const wmUrl = url => url.replace("/upload/", "/upload/" + WM + "/");
-const dlUrl = url => url.replace("/upload/", "/upload/fl_attachment:PearlDreams/" + WM + "/");
+    const LOGO_IMG = `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/w_280/${LOGO_ID}`;
 
-const $ = id => document.getElementById(id);
-const adminToggle = $("adminToggle"),
-      adminPanel = $("adminPanel"),
-      loginModal = $("loginModal"),
-      adminPassword = $("adminPassword"),
-      loginSubmit = $("loginSubmit"),
-      loginCancel = $("loginCancel"),
-      fileInput = $("fileInput"),
-      uploadBtn = $("uploadBtn"),
-      uploadBox = $("uploadBox"),
-      statusEl = $("status"),
-      photoGallery = $("photoGallery"),
-      videoGallery = $("videoGallery"),
-      photoCountEl = $("photoCount"),
-      videoCountEl = $("videoCount"),
-      clearPhotosBtn = $("clearPhotosBtn"),
-      clearVideosBtn = $("clearVideosBtn"),
-      lightbox = $("lightbox"),
-      lightboxMedia = $("lightbox-media"),
-      counterEl = $("counter"),
-      closeBtn = $("lightboxClose"),
-      prevBtn = $("prevBtn"),
-      nextBtn = $("nextBtn");
+    // Beautiful watermark (bottom-right, good size & opacity)
+    const WM = `l_${LOGO_ID}/c_scale,w_0.18,fl_relative/o_85/fl_layer_apply,g_south_east,x_18,y_18`;
 
-let isAdmin = false, currentList = [], currentIndex = 0, currentType = "photo";
+    // Photo with logo
+    const wmUrl = url => {
+      if (!url || !url.includes("res.cloudinary.com")) return url;
+      return url.replace("/upload/", "/upload/" + WM + "/");
+    };
 
-// ===== Fetch from Cloudinary =====
-async function fetchList(tag, resourceType) {
-  const url = `https://res.cloudinary.com/${CLOUD_NAME}/${resourceType}/list/${tag}.json?_=${Date.now()}`;
-  try {
-    const res = await fetch(url);
-    if (res.status === 404) return [];
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    const data = await res.json();
-    return (data.resources || []).map(r => {
-      const format = r.format || (resourceType === "video" ? "mp4" : "jpg");
-      const version = r.version ? `v${r.version}/` : "";
-      return {
-        url: `https://res.cloudinary.com/${CLOUD_NAME}/${resourceType}/upload/${version}${r.public_id}.${format}`,
-        title: r.public_id || "",
-        addedAt: new Date(r.created_at).getTime()
-      };
-    }).sort((a, b) => b.addedAt - a.addedAt);
-  } catch (err) {
-    console.error("List fetch failed:", err);
-    return [];
-  }
-}
+    // Download version (forces download + logo)
+    const dlUrl = url => {
+      if (!url || !url.includes("res.cloudinary.com")) return url;
+      return url.replace("/upload/", "/upload/fl_attachment:PearlDreams/" + WM + "/");
+    };
 
-// ===== Video list (JSONBin + Cloudinary backup) =====
-async function fetchVideos() {
-  let bin = [];
-  try {
-    const r = await fetch(
-      `https://api.jsonbin.io/v3/b/${VIDEO_BIN_ID}/latest?nocache=${Date.now()}`,
-      { headers: { "X-Bin-Meta": "false" }, cache: "no-store" }
-    );
-    if (r.ok) {
-      const d = await r.json();
-      bin = Array.isArray(d) ? d : (d.videos || (d.record && d.record.videos) || []);
+    // Video plays well on every device
+    const playUrl = url => {
+      if (!url || !url.includes("res.cloudinary.com")) return url;
+      return url.replace("/upload/", "/upload/f_auto,q_auto/");
+    };
+
+    // Nice square thumbnails
+    function thumbUrl(url, isVideo) {
+      if (!url) return "";
+      if (isVideo) {
+        return url.replace("/upload/", "/upload/so_0,w_500,h_500,c_fill,q_auto,f_jpg/")
+                  .replace(/\.(mp4|mov|webm|m4v)(\?|$)/i, ".jpg$2");
+      }
+      return url.replace("/upload/", "/upload/c_fill,w_500,h_500,q_auto,f_auto/");
     }
-  } catch (e) {
-    console.warn("Video list read failed", e);
-  }
 
-  // Also include any tagged videos from Cloudinary
-  const tagged = await fetchList(VIDEO_TAG, "video");
-  const seen = new Set(bin.map(v => v.title));
-  tagged.forEach(v => {
-    if (!seen.has(v.title)) bin.push(v);
-  });
+    // Firebase (same as your admin console)
+    const firebaseConfig = {
+      apiKey: "AIzaSyAm3w6yrzOWzNpqNgKpGqjwaweqJaC0sXo",
+      authDomain: "pearldreamssafaris-ab35b.firebaseapp.com",
+      projectId: "pearldreamssafaris-ab35b",
+      storageBucket: "pearldreamssafaris-ab35b.appspot.com",
+      messagingSenderId: "732800395999",
+      appId: "1:732800395999:web:e2925b1c7ee4bd818ad76a"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
 
-  return bin.sort((a, b) => b.addedAt - a.addedAt);
-}
+    // ================== STATE ==================
+    let photos = [];
+    let videos = [];
+    let currentList = [];
+    let currentIndex = 0;
+    let currentType = "photo";
 
-function getBinKey() {
-  let k = localStorage.getItem("pd_video_key");
-  if (!k) {
-    k = (prompt("Paste your JSONBin Master Key (asked only once on this browser):") || "").trim();
-    if (k) localStorage.setItem("pd_video_key", k);
-  }
-  return k;
-}
+    // ================== LOAD ==================
+    async function loadMedia() {
+      try {
+        const photoSnap = await db.collection("gallery")
+          .orderBy("createdAt", "desc")
+          .limit(200)
+          .get();
 
-async function saveVideo(entry) {
-  const key = getBinKey();
-  if (!key) throw new Error("JSONBin Master Key is required to save videos");
+        photos = photoSnap.docs
+          .map(d => {
+            const data = d.data();
+            return {
+              id: d.id,
+              url: data.imageUrl || data.url || "",
+              createdAt: data.createdAt?.toDate?.() || data.createdAt || 0,
+              hidden: data.hidden === true
+            };
+          })
+          .filter(p => p.url && !p.hidden);
 
-  const list = (await fetchVideos()).filter(v => v.title !== entry.title);
-  list.unshift(entry);
+        const videoSnap = await db.collection("videos")
+          .orderBy("createdAt", "desc")
+          .limit(100)
+          .get();
 
-  const r = await fetch(`https://api.jsonbin.io/v3/b/${VIDEO_BIN_ID}`, {
-    method: "PUT",
-    headers: {
-      "Content-Type": "application/json",
-      "X-Master-Key": key,
-      "X-Bin-Versioning": "false"
-    },
-    body: JSON.stringify({ videos: list })
-  });
+        videos = videoSnap.docs
+          .map(d => {
+            const data = d.data();
+            return {
+              id: d.id,
+              url: data.videoUrl || data.url || "",
+              createdAt: data.createdAt?.toDate?.() || data.createdAt || 0,
+              hidden: data.hidden === true
+            };
+          })
+          .filter(v => v.url && !v.hidden);
 
-  if (!r.ok) {
-    localStorage.removeItem("pd_video_key");
-    throw new Error("Saving video list failed (" + r.status + ")");
-  }
-}
-
-// ===== Admin =====
-function setAdmin(on) {
-  isAdmin = on;
-  adminPanel.classList.toggle("visible", on);
-  adminToggle.textContent = on ? "Logout Admin" : "Admin Login";
-  adminToggle.classList.toggle("active", on);
-  clearPhotosBtn.classList.toggle("visible", on);
-  clearVideosBtn.classList.toggle("visible", on);
-}
-
-adminToggle.addEventListener("click", () => {
-  if (isAdmin) {
-    setAdmin(false);
-    setStatus("Admin logged out", "info");
-  } else {
-    loginModal.classList.add("open");
-    adminPassword.value = "";
-    adminPassword.focus();
-  }
-});
-
-loginCancel.addEventListener("click", () => loginModal.classList.remove("open"));
-
-loginSubmit.addEventListener("click", () => {
-  if (adminPassword.value === ADMIN_PASSWORD) {
-    setAdmin(true);
-    loginModal.classList.remove("open");
-    setStatus("Admin unlocked – you can upload", "success");
-  } else {
-    alert("Incorrect password");
-  }
-});
-
-adminPassword.addEventListener("keydown", e => {
-  if (e.key === "Enter") loginSubmit.click();
-});
-
-function setStatus(msg, type = "info") {
-  statusEl.className = "status-" + type;
-  statusEl.textContent = msg;
-}
-
-// ===== Thumbnails =====
-function thumbUrl(url, isVideo) {
-  if (isVideo) {
-    return url.replace("/upload/", "/upload/so_0,w_400,h_400,c_fill,q_auto,f_jpg/")
-              .replace(/\.(mp4|mov|webm|avi)$/i, ".jpg");
-  }
-  return url.replace("/upload/", "/upload/c_fill,w_400,h_400,q_auto,f_auto/");
-}
-
-function createItem(item, type) {
-  const el = document.createElement("div");
-  const isVideo = type === "video";
-  el.className = "gallery-item" + (isVideo ? " video-item" : "");
-  el.innerHTML = `<img src="${thumbUrl(item.url, isVideo)}" alt="${item.title || ""}" loading="lazy">${isVideo ? '<div class="video-badge">▶ Video</div>' : ""}`;
-  el.addEventListener("click", () => openViewer(type, item.url));
-  return el;
-}
-
-async function renderGallery(tag, resType, type, gallery, countEl, word) {
-  const list = await fetchList(tag, resType);
-  gallery.innerHTML = "";
-  countEl.textContent = list.length + " " + word + (list.length === 1 ? "" : "s");
-  if (!list.length) {
-    gallery.innerHTML = `<div class="empty-state">No ${word}s uploaded yet.</div>`;
-    return;
-  }
-  list.forEach(item => gallery.appendChild(createItem(item, type)));
-}
-
-const renderPhotos = () => renderGallery(PHOTO_TAG, "image", "photo", photoGallery, photoCountEl, "photo");
-
-async function renderVideos() {
-  const list = await fetchVideos();
-  videoGallery.innerHTML = "";
-  videoCountEl.textContent = list.length + (list.length === 1 ? " video" : " videos");
-  if (!list.length) {
-    videoGallery.innerHTML = '<div class="empty-state">No videos uploaded yet.</div>';
-    return;
-  }
-  list.forEach(item => videoGallery.appendChild(createItem(item, "video")));
-}
-
-// ===== Upload =====
-async function uploadFile(file) {
-  const isVideo = file.type.startsWith("video/");
-  const isImage = file.type.startsWith("image/");
-  if (!isImage && !isVideo) {
-    setStatus("Only images and videos allowed", "error");
-    return;
-  }
-
-  setStatus("Uploading " + file.name + "…", "info");
-  uploadBtn.disabled = true;
-
-  const fd = new FormData();
-  fd.append("file", file);
-  fd.append("upload_preset", UPLOAD_PRESET);
-  fd.append("tags", isVideo ? VIDEO_TAG : PHOTO_TAG);
-
-  try {
-    const res = await fetch(
-      `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/${isVideo ? "video" : "image"}/upload`,
-      { method: "POST", body: fd }
-    );
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error?.message || "Upload failed");
-
-    if (isVideo) {
-      await saveVideo({
-        url: data.secure_url,
-        title: data.public_id,
-        addedAt: Date.now()
-      });
-      await renderVideos();
-    } else {
-      await renderPhotos();
+        renderPhotos();
+        renderVideos();
+      } catch (err) {
+        console.error(err);
+        document.getElementById("photoGallery").innerHTML = `<div class="empty">Could not load photos.</div>`;
+        document.getElementById("videoGallery").innerHTML = `<div class="empty">Could not load videos.</div>`;
+      }
     }
-    setStatus("Uploaded successfully!", "success");
-  } catch (err) {
-    console.error(err);
-    setStatus("Error: " + err.message, "error");
-  } finally {
-    uploadBtn.disabled = false;
-    fileInput.value = "";
-  }
-}
 
-async function handleFiles(files) {
-  const valid = Array.from(files).filter(f =>
-    f.type.startsWith("image/") || f.type.startsWith("video/")
-  );
-  if (!valid.length) {
-    setStatus("No valid files selected", "error");
-    return;
-  }
-  for (const f of valid) await uploadFile(f);
-}
-
-// ===== Lightbox / Viewer =====
-function openViewer(type, url) {
-  currentType = type;
-  const load = type === "video" ? fetchVideos() : fetchList(PHOTO_TAG, "image");
-  load.then(list => {
-    currentList = list;
-    currentIndex = Math.max(0, list.findIndex(i => i.url === url));
-    showCurrent();
-    lightbox.classList.add("open");
-    document.body.style.overflow = "hidden";
-  });
-}
-
-function showCurrent() {
-  if (!currentList.length) return;
-  const item = currentList[currentIndex];
-  lightboxMedia.innerHTML = "";
-
-  if (currentType === "video") {
-    const wrap = document.createElement("div");
-    wrap.className = "vwrap";
-
-    const v = document.createElement("video");
-    // Better playback on PC + mobile
-    v.src = item.url.replace("/upload/", "/upload/f_auto,q_auto/");
-    v.controls = true;
-    v.autoplay = true;
-    v.playsInline = true;
-    v.preload = "metadata";
-    v.addEventListener("ended", nextItem);
-
-    const logo = document.createElement("img");
-    logo.className = "vlogo";
-    logo.src = LOGO_IMG;
-
-    wrap.appendChild(v);
-    wrap.appendChild(logo);
-    lightboxMedia.appendChild(wrap);
-  } else {
-    const img = document.createElement("img");
-    img.src = wmUrl(item.url);
-    img.alt = item.title || "";
-    lightboxMedia.appendChild(img);
-  }
-
-  $("dlBtn").href = dlUrl(item.url);
-  counterEl.textContent = (currentIndex + 1) + " / " + currentList.length;
-}
-
-function nextItem() {
-  if (currentList.length) {
-    currentIndex = (currentIndex + 1) % currentList.length;
-    showCurrent();
-  }
-}
-
-function prevItem() {
-  if (currentList.length) {
-    currentIndex = (currentIndex - 1 + currentList.length) % currentList.length;
-    showCurrent();
-  }
-}
-
-function closeViewer() {
-  lightbox.classList.remove("open");
-  document.body.style.overflow = "";
-  const v = lightboxMedia.querySelector("video");
-  if (v) v.pause();
-  lightboxMedia.innerHTML = "";
-}
-
-closeBtn.addEventListener("click", closeViewer);
-nextBtn.addEventListener("click", nextItem);
-prevBtn.addEventListener("click", prevItem);
-lightbox.addEventListener("click", e => {
-  if (e.target === lightbox) closeViewer();
-});
-
-document.addEventListener("keydown", e => {
-  if (!lightbox.classList.contains("open")) return;
-  if (e.key === "Escape") closeViewer();
-  if (e.key === "ArrowRight") nextItem();
-  if (e.key === "ArrowLeft") prevItem();
-});
-
-// Swipe support
-let touchX = null;
-lightbox.addEventListener("touchstart", e => { touchX = e.touches[0].clientX; });
-lightbox.addEventListener("touchend", e => {
-  if (touchX === null) return;
-  const dx = e.changedTouches[0].clientX - touchX;
-  if (Math.abs(dx) > 60) (dx < 0 ? nextItem : prevItem)();
-  touchX = null;
-});
-
-// ===== Clear buttons =====
-clearPhotosBtn.addEventListener("click", () => {
-  if (confirm("This only refreshes the view.\nTo permanently delete photos, use the Cloudinary Media Library.")) {
-    renderPhotos();
-  }
-});
-clearVideosBtn.addEventListener("click", () => {
-  if (confirm("This only refreshes the view.\nTo permanently delete videos, use the Cloudinary Media Library.")) {
-    renderVideos();
-  }
-});
-
-// ===== Upload events =====
-uploadBtn.addEventListener("click", () => fileInput.click());
-fileInput.addEventListener("change", () => {
-  if (fileInput.files.length) handleFiles(fileInput.files);
-});
-
-["dragenter", "dragover", "dragleave", "drop"].forEach(evt => {
-  uploadBox.addEventListener(evt, e => {
-    e.preventDefault();
-    e.stopPropagation();
-  });
-});
-uploadBox.addEventListener("dragover", () => uploadBox.classList.add("dragover"));
-uploadBox.addEventListener("dragleave", () => uploadBox.classList.remove("dragover"));
-uploadBox.addEventListener("drop", e => {
-  uploadBox.classList.remove("dragover");
-  if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
-});
-
-// ===== Slideshow =====
-(function () {
-  const slides = document.querySelectorAll(".slide");
-  if (!slides.length) return;
-  let idx = 0;
-  setInterval(() => {
-    slides[idx].classList.remove("active");
-    idx = (idx + 1) % slides.length;
-    slides[idx].classList.add("active");
-  }, 5000);
-})();
-
-// Download button special handling for videos
-$("dlBtn").addEventListener("click", async e => {
-  if (currentType !== "video") return;
-  e.preventDefault();
-  const link = $("dlBtn").href;
-  try {
-    const r = await fetch(link, { method: "HEAD" });
-    if (r.ok) {
-      window.open(link, "_blank");
-      return;
+    // ================== RENDER ==================
+    function renderPhotos() {
+      const box = document.getElementById("photoGallery");
+      if (!photos.length) {
+        box.innerHTML = `<div class="empty">No photos yet.</div>`;
+        return;
+      }
+      box.innerHTML = photos.map((p, i) => `
+        <div class="item" onclick="openViewer('photo', ${i})">
+          <img src="${thumbUrl(p.url, false)}" alt="" loading="lazy">
+        </div>
+      `).join("");
     }
-  } catch (err) {}
-  alert("The logo version of this video is still being prepared. Please try again in a minute or two.");
-});
 
-// ===== Start =====
-renderPhotos();
-renderVideos();
-</script>
+    function renderVideos() {
+      const box = document.getElementById("videoGallery");
+      if (!videos.length) {
+        box.innerHTML = `<div class="empty">No videos yet.</div>`;
+        return;
+      }
+      box.innerHTML = videos.map((v, i) => `
+        <div class="item" onclick="openViewer('video', ${i})">
+          <img src="${thumbUrl(v.url, true)}" alt="" loading="lazy">
+          <div class="video-badge">▶ Video</div>
+        </div>
+      `).join("");
+    }
 
+    // ================== LIGHTBOX ==================
+    function openViewer(type, index) {
+      currentType = type;
+      currentList = type === "photo" ? photos : videos;
+      currentIndex = index;
+      showCurrent();
+      document.getElementById("lightbox").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function showCurrent() {
+      if (!currentList.length) return;
+      const item = currentList[currentIndex];
+      const media = document.getElementById("lightbox-media");
+      media.innerHTML = "";
+
+      if (currentType === "video") {
+        const wrap = document.createElement("div");
+        wrap.className = "vwrap";
+
+        const v = document.createElement("video");
+        v.src = playUrl(item.url);
+        v.controls = true;
+        v.autoplay = true;
+        v.playsInline = true;
+        v.preload = "metadata";
+
+        const logo = document.createElement("img");
+        logo.className = "vlogo";
+        logo.src = LOGO_IMG;
+        logo.alt = "Pearl Dreams Safaris";
+
+        wrap.appendChild(v);
+        wrap.appendChild(logo);
+        media.appendChild(wrap);
+      } else {
+        const img = document.createElement("img");
+        img.src = wmUrl(item.url);          // logo is already on the photo
+        img.alt = "";
+        media.appendChild(img);
+      }
+
+      // Download button always gives the logo version
+      document.getElementById("dlBtn").href = dlUrl(item.url);
+      document.getElementById("counter").textContent =
+        (currentIndex + 1) + " / " + currentList.length;
+    }
+
+    function nextItem() {
+      if (!currentList.length) return;
+      currentIndex = (currentIndex + 1) % currentList.length;
+      showCurrent();
+    }
+    function prevItem() {
+      if (!currentList.length) return;
+      currentIndex = (currentIndex - 1 + currentList.length) % currentList.length;
+      showCurrent();
+    }
+    function closeViewer() {
+      document.getElementById("lightbox").classList.remove("open");
+      document.body.style.overflow = "";
+      const v = document.querySelector("#lightbox-media video");
+      if (v) v.pause();
+      document.getElementById("lightbox-media").innerHTML = "";
+    }
+
+    // Events
+    document.getElementById("lbClose").onclick = closeViewer;
+    document.getElementById("lbNext").onclick = nextItem;
+    document.getElementById("lbPrev").onclick = prevItem;
+    document.getElementById("lightbox").onclick = e => {
+      if (e.target.id === "lightbox") closeViewer();
+    };
+    document.addEventListener("keydown", e => {
+      if (!document.getElementById("lightbox").classList.contains("open")) return;
+      if (e.key === "Escape") closeViewer();
+      if (e.key === "ArrowRight") nextItem();
+      if (e.key === "ArrowLeft") prevItem();
+    });
+
+    // Swipe on mobile
+    let touchX = null;
+    document.getElementById("lightbox").addEventListener("touchstart", e => {
+      touchX = e.touches[0].clientX;
+    });
+    document.getElementById("lightbox").addEventListener("touchend", e => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 60) (dx < 0 ? nextItem : prevItem)();
+      touchX = null;
+    });
+
+    // Start
+    loadMedia();
+  </script>
 </body>
 </html>
