@@ -1564,16 +1564,12 @@ footer p { margin: 4px 0; font-size: 13.5px; opacity: 0.9; }
 
 <script>
    const CLOUD_NAME     = "jhxsn43g";
-  const UPLOAD_PRESET  = "Pearl_Gallery";
-  // Shared library via JSONBin (works in Safari + every visitor)
-  // ★★★ Bin ID set – Safari & all visitors will load the shared list from this bin ★★★
- const CLOUD_NAME     = "jhxsn43g";
 const UPLOAD_PRESET  = "Pearl_Gallery";
 // Shared library via JSONBin (works in Safari + every visitor)
 const PUBLIC_JSONBIN_ID = "6b1ea8169ae09061bbabbd65";
 const JSONBIN_MASTER_KEY = "$2a$10$YYzlZ/NCslLIaKYAMKa/luMLdF8n9BlmDob8n0/8OdXVBy2spHXZC";
-const LOCAL_KEY = "brendava_uploaded_itineraries_v4";
-const JSONBIN_CFG_KEY = "brendava_jsonbin_cfg_v4";
+const LOCAL_KEY = "pearldreams_uploaded_itineraries_v4";
+const JSONBIN_CFG_KEY = "pearldreams_jsonbin_cfg_v4";
 
   function sortItineraries(sortType) {
     const containers = [
@@ -1627,7 +1623,7 @@ const JSONBIN_CFG_KEY = "brendava_jsonbin_cfg_v4";
     const input = document.getElementById('adminPassword');
     const err = document.getElementById('adminError');
     if (input.value === ADMIN_PASSWORD) {
-      sessionStorage.setItem('brendava_admin', '1');
+      sessionStorage.setItem('pearl_admin', '1');
       document.getElementById('adminLoginPanel').style.display = 'none';
       document.getElementById('adminUploadPanel').style.display = 'block';
       err.style.display = 'none';
@@ -1640,7 +1636,7 @@ const JSONBIN_CFG_KEY = "brendava_jsonbin_cfg_v4";
   }
 
   function adminLogout() {
-    sessionStorage.removeItem('brendava_admin');
+    sessionStorage.removeItem('pearl_admin');
     document.getElementById('adminUploadPanel').style.display = 'none';
     document.getElementById('adminLoginPanel').style.display = 'block';
     document.getElementById('uploadStatus').innerHTML = '';
@@ -1657,6 +1653,12 @@ const JSONBIN_CFG_KEY = "brendava_jsonbin_cfg_v4";
   if (!cfg.masterKey && JSONBIN_MASTER_KEY) cfg.masterKey = JSONBIN_MASTER_KEY;
   if (!cfg.binId) cfg.binId = PUBLIC_JSONBIN_ID;
   return cfg;
+}
+
+function getPublicBinId() {
+  if (PUBLIC_JSONBIN_ID && PUBLIC_JSONBIN_ID.length > 5) return PUBLIC_JSONBIN_ID;
+  const cfg = getJsonbinConfig();
+  return cfg.binId || '';
 }
 
   function saveJsonbinConfig() {
@@ -1882,7 +1884,7 @@ const JSONBIN_CFG_KEY = "brendava_jsonbin_cfg_v4";
   function renderLibrary(items) {
     const grid = document.getElementById('libraryGrid');
     if (!grid) return;
-    const isAdmin = sessionStorage.getItem('brendava_admin') === '1';
+    const isAdmin = sessionStorage.getItem('pearl_admin') === '1';
     const publicId = getPublicBinId();
 
     // Filter out invalid / broken items that cannot be shown (no url or no title)
@@ -1947,7 +1949,7 @@ const JSONBIN_CFG_KEY = "brendava_jsonbin_cfg_v4";
   }
 
   async function removeLibraryItem(id) {
-    if (sessionStorage.getItem('brendava_admin') !== '1') return;
+    if (sessionStorage.getItem('pearl_admin') !== '1') return;
     if (!confirm('Remove this itinerary from the dashboard for everyone?')) return;
     try {
       const items = await fetchLibrary(); // FIX: always start from the shared list
@@ -1960,7 +1962,7 @@ const JSONBIN_CFG_KEY = "brendava_jsonbin_cfg_v4";
   }
 
   async function editLibraryItem(id) {
-    if (sessionStorage.getItem('brendava_admin') !== '1') return;
+    if (sessionStorage.getItem('pearl_admin') !== '1') return;
     try {
       const items = await fetchLibrary(); // FIX: always start from the shared list
       const item = items.find(x => x.id === id);
@@ -2004,7 +2006,7 @@ const JSONBIN_CFG_KEY = "brendava_jsonbin_cfg_v4";
   }
 
   async function clearLibrary() {
-    if (sessionStorage.getItem('brendava_admin') !== '1') return;
+    if (sessionStorage.getItem('pearl_admin') !== '1') return;
     if (!confirm('Clear ALL uploaded itineraries for everyone?')) return;
     try {
       await saveLibraryToShared([]);
@@ -2017,7 +2019,7 @@ const JSONBIN_CFG_KEY = "brendava_jsonbin_cfg_v4";
 
   // ===== MULTI PDF UPLOAD (max 15) → shared Cloudinary library =====
   async function uploadPDFs() {
-    if (sessionStorage.getItem('brendava_admin') !== '1') {
+    if (sessionStorage.getItem('pearl_admin') !== '1') {
       alert('Admin login required.');
       return;
     }
@@ -2349,7 +2351,7 @@ const JSONBIN_CFG_KEY = "brendava_jsonbin_cfg_v4";
   });
 // Init – load shared library for everyone
   document.addEventListener('DOMContentLoaded', async () => {
-    if (sessionStorage.getItem('brendava_admin') === '1') {
+    if (sessionStorage.getItem('pearl_admin') === '1') {
       document.getElementById('adminLoginPanel').style.display = 'none';
       document.getElementById('adminUploadPanel').style.display = 'block';
     }
