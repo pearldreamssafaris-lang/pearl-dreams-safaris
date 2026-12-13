@@ -84,6 +84,8 @@ footer a:hover{color:var(--gold)}
 .btn-primary{background:var(--green);color:#fff}
 .btn-secondary{background:transparent;border:1px solid #999!important;color:#555}
 @media(max-width:768px){.slideshow-container{height:70vh}.gallery{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.lightbox-btn{width:46px;height:46px;font-size:22px}.prev{left:8px}.next{right:8px}}
+.vwrap{position:relative;display:inline-block;line-height:0}
+.vlogo{position:absolute;top:12px;right:12px;width:18%;max-width:140px;opacity:.8;pointer-events:none}
 </style>
 </head>
 <body>
@@ -197,7 +199,10 @@ const UPLOAD_PRESET  = "Pearl_Gallery";
 const ADMIN_PASSWORD = "namarisha";
 const PHOTO_TAG      = "brendava_photos";   // kept so existing uploads still show
 const VIDEO_TAG      = "brendava_videos";
-const LOGO_ID        = "pearl-dreams-logo"; // public ID of your logo in Cloudinary
+const LOGO_ID        = "wwi8eysywfvphx6hwgub"; // public ID of your logo in Cloudinary
+const LOGO_IMG       = `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/w_300/${LOGO_ID}`;
+// Shared video list (JSONBin). Create a PUBLIC bin with {"videos": []} and paste its ID here:
+const VIDEO_BIN_ID   = "PASTE_VIDEO_BIN_ID_HERE";
 
 // ===== LOGO (added by Cloudinary in the link; originals stay untouched) =====
 const WM = `l_${LOGO_ID}/c_scale,w_0.18,fl_relative/o_75/fl_layer_apply,g_south_east,x_20,y_20`;
@@ -237,6 +242,38 @@ async function fetchList(tag, resourceType) {
     console.error("List fetch failed:", err);
     return [];
   }
+}
+
+// ===== Shared video list (Cloudinary cannot list videos by tag, so we keep our own list) =====
+async function fetchVideos() {
+  let bin = [];
+  if (VIDEO_BIN_ID && !VIDEO_BIN_ID.startsWith("PASTE")) {
+    try {
+      const r = await fetch("https://api.jsonbin.io/v3/b/" + VIDEO_BIN_ID + "/latest?nocache=" + Date.now(), { headers: { "X-Bin-Meta": "false" }, cache: "no-store" });
+      if (r.ok) { const d = await r.json(); bin = Array.isArray(d) ? d : (d.videos || (d.record && d.record.videos) || []); }
+    } catch (e) { console.warn("Video list read failed", e); }
+  }
+  const tagged = await fetchList(VIDEO_TAG, "video");   // older videos, if Cloudinary allows it
+  const seen = new Set(bin.map(v => v.title));
+  tagged.forEach(v => { if (!seen.has(v.title)) bin.push(v); });
+  return bin.sort((a, b) => b.addedAt - a.addedAt);
+}
+function getBinKey() {
+  let k = localStorage.getItem("pd_video_key");
+  if (!k) { k = (prompt("Paste your JSONBin X-Master-Key (asked once on this browser):") || "").trim(); if (k) localStorage.setItem("pd_video_key", k); }
+  return k;
+}
+async function saveVideo(entry) {
+  const key = getBinKey();
+  if (!key) throw new Error("JSONBin key missing");
+  const list = (await fetchVideos()).filter(v => v.title !== entry.title);
+  list.unshift(entry);
+  const r = await fetch("https://api.jsonbin.io/v3/b/" + VIDEO_BIN_ID, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json", "X-Master-Key": key, "X-Bin-Versioning": "false" },
+    body: JSON.stringify({ videos: list })
+  });
+  if (!r.ok) { localStorage.removeItem("pd_video_key"); throw new Error("Saving video list failed (" + r.status + ")"); }
 }
 
 // ===== Admin =====
@@ -286,7 +323,13 @@ async function renderGallery(tag, resType, type, gallery, countEl, word) {
   list.forEach(item => gallery.appendChild(createItem(item, type)));
 }
 const renderPhotos = () => renderGallery(PHOTO_TAG, "image", "photo", photoGallery, photoCountEl, "photo");
-const renderVideos = () => renderGallery(VIDEO_TAG, "video", "video", videoGallery, videoCountEl, "video");
+async function renderVideos() {
+  const list = await fetchVideos();
+  videoGallery.innerHTML = "";
+  videoCountEl.textContent = list.length + (list.length === 1 ? " video" : " videos");
+  if (!list.length) { videoGallery.innerHTML = '<div class="empty-state">No videos uploaded yet.</div>'; return; }
+  list.forEach(item => videoGallery.appendChild(createItem(item, "video")));
+}
 
 // ===== Upload =====
 async function uploadFile(file) {
@@ -302,7 +345,10 @@ async function uploadFile(file) {
     const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/${isVideo ? "video" : "image"}/upload`, { method: "POST", body: fd });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error?.message || "Upload failed");
-    if (isVideo) await renderVideos(); else await renderPhotos();
+    if (isVideo) {
+      await saveVideo({ url: data.secure_url, title: data.public_id, addedAt: Date.now() });
+      await renderVideos();
+    } else await renderPhotos();
     setStatus("Uploaded successfully!", "success");
   } catch (err) {
     console.error(err);
@@ -321,7 +367,7 @@ async function handleFiles(files) {
 // ===== Lightbox / viewer =====
 function openViewer(type, url) {
   currentType = type;
-  const load = type === "video" ? fetchList(VIDEO_TAG, "video") : fetchList(PHOTO_TAG, "image");
+  const load = type === "video" ? fetchVideos() : fetchList(PHOTO_TAG, "image");
   load.then(list => {
     currentList = list;
     currentIndex = Math.max(0, list.findIndex(i => i.url === url));
@@ -333,16 +379,21 @@ function openViewer(type, url) {
 function showCurrent() {
   if (!currentList.length) return;
   const item = currentList[currentIndex];
-  const src = wmUrl(item.url);
   lightboxMedia.innerHTML = "";
   if (currentType === "video") {
+    const wrap = document.createElement("div");
+    wrap.className = "vwrap";
     const v = document.createElement("video");
-    v.src = src; v.controls = true; v.autoplay = true; v.playsInline = true;
-    v.addEventListener("ended", nextItem);   // auto-play next video
-    lightboxMedia.appendChild(v);
+    v.src = item.url;                       // original file: plays instantly
+    v.controls = true; v.autoplay = true; v.playsInline = true;
+    v.addEventListener("ended", nextItem);
+    const logo = document.createElement("img");
+    logo.className = "vlogo"; logo.src = LOGO_IMG;
+    wrap.appendChild(v); wrap.appendChild(logo);
+    lightboxMedia.appendChild(wrap);
   } else {
     const img = document.createElement("img");
-    img.src = src; img.alt = item.title || "";
+    img.src = wmUrl(item.url); img.alt = item.title || "";
     lightboxMedia.appendChild(img);
   }
   $("dlBtn").href = dlUrl(item.url);
@@ -400,6 +451,14 @@ uploadBox.addEventListener("drop", e => { uploadBox.classList.remove("dragover")
     slides[idx].classList.add("active");
   }, 5000);
 })();
+
+$("dlBtn").addEventListener("click", async e => {
+  if (currentType !== "video") return;
+  e.preventDefault();
+  const link = $("dlBtn").href;
+  try { const r = await fetch(link, { method: "HEAD" }); if (r.ok) { window.open(link, "_blank"); return; } } catch (err) {}
+  alert("The logo version of this video is still being prepared. Please try again in a minute or two.");
+});
 
 // ===== Start =====
 renderPhotos();
