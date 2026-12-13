@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pearl Dreams Safaris – Photos & Videos</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
   <style>
@@ -22,11 +21,7 @@
       color: #222;
       line-height: 1.5;
     }
-    .top-bar {
-      background: var(--green);
-      text-align: center;
-      padding: 12px;
-    }
+    .top-bar { background: var(--green); text-align: center; padding: 12px; }
     .top-bar a {
       display: inline-block;
       background: var(--gold);
@@ -37,32 +32,13 @@
       border-radius: 50px;
       transition: .25s;
     }
-    .top-bar a:hover {
-      background: var(--green-dark);
-      color: #fff;
-    }
-    .header {
-      text-align: center;
-      padding: 40px 20px 16px;
-    }
-    .header h1 {
-      color: var(--green);
-      font-size: clamp(1.8rem, 5vw, 2.5rem);
-      margin-bottom: 6px;
-    }
+    .top-bar a:hover { background: var(--green-dark); color: #fff; }
+    .header { text-align: center; padding: 40px 20px 16px; }
+    .header h1 { color: var(--green); font-size: clamp(1.8rem, 5vw, 2.5rem); margin-bottom: 6px; }
     .header p { color: #555; font-size: 1.05rem; }
 
-    .section {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 20px 20px 50px;
-    }
-    .section-title {
-      font-size: 1.3rem;
-      color: var(--green);
-      margin-bottom: 16px;
-      font-weight: 600;
-    }
+    .section { max-width: 1200px; margin: 0 auto; padding: 20px 20px 50px; }
+    .section-title { font-size: 1.3rem; color: var(--green); margin-bottom: 16px; font-weight: 600; }
     .gallery {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
@@ -78,18 +54,12 @@
       border: 2px solid transparent;
       transition: border-color .2s, box-shadow .2s;
     }
-    .item:hover {
-      border-color: var(--gold);
-      box-shadow: 0 8px 22px rgba(0,0,0,.13);
-    }
+    .item:hover { border-color: var(--gold); box-shadow: 0 8px 22px rgba(0,0,0,.13); }
     .item img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      opacity: 1 !important;
-      transform: none !important;
-      transition: none !important;
     }
     .video-badge {
       position: absolute;
@@ -125,26 +95,16 @@
       padding: 20px;
     }
     #lightbox.open { display: flex; }
-    #lightbox-media {
-      position: relative;
-      max-width: 92vw;
-      max-height: 76vh;
-    }
-    #lightbox-media img,
+    #lightbox-media { position: relative; max-width: 92vw; max-height: 76vh; }
+    #lightbox-media img.main,
     #lightbox-media video {
       max-width: 92vw;
       max-height: 74vh;
       border-radius: 12px;
       object-fit: contain;
       box-shadow: 0 20px 60px rgba(0,0,0,.55);
-      opacity: 1 !important;
-      transition: none !important;
     }
-    .vwrap {
-      position: relative;
-      display: inline-block;
-      line-height: 0;
-    }
+    .vwrap { position: relative; display: inline-block; line-height: 0; }
     .vlogo {
       position: absolute;
       top: 14px;
@@ -274,44 +234,63 @@
     // ================== CONFIG ==================
     const CLOUD_NAME = "jhxsn43g";
 
-    // ★★★ PASTE YOUR LOGO PUBLIC ID HERE ★★★
-    // After uploading IMG_0408.jpg to Cloudinary, copy the Public ID and put it below
-    const LOGO_ID = "IMG_0408.png";
+    // Public ID of the logo in Cloudinary, WITHOUT the ".png" extension.
+    // (If the logo sits in a folder, e.g. "logos/IMG_0408", write it as "logos:IMG_0408")
+    const LOGO_ID = "IMG_0408";
 
-    const LOGO_IMG = `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/w_280/${LOGO_ID}`;
+    // Logo shown over videos while they play (PNG keeps its transparency)
+    const LOGO_IMG = `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/f_png,w_280/${LOGO_ID}.png`;
 
-    // Beautiful watermark (bottom-right)
-    const WM = `l_${LOGO_ID}/c_scale,w_0.18,fl_relative/o_85/fl_layer_apply,g_south_east,x_18,y_18`;
+    // Watermark layers (the logo is a PNG, so transparency is kept)
+    // Photos: bottom-right
+    const WM_PHOTO = `l_${LOGO_ID}/c_scale,w_0.18,fl_relative/o_85/fl_layer_apply,g_south_east,x_18,y_18`;
+    // Videos: top-right
+    const WM_VIDEO = `l_${LOGO_ID}/c_scale,w_0.15,fl_relative/o_85/fl_layer_apply,g_north_east,x_20,y_20`;
 
-    // Photo with logo
+    // ================== URL HELPERS ==================
+    const isCld = url => !!url && url.includes("res.cloudinary.com");
+
+    // Make sure a video URL uses the video resource type
+    const asVideoUrl = url => url.replace("/image/upload/", "/video/upload/");
+
+    // Photo shown in lightbox (with logo)
     const wmUrl = url => {
-      if (!url || !url.includes("res.cloudinary.com")) return url;
-      return url.replace("/upload/", "/upload/" + WM + "/");
+      if (!isCld(url)) return url;
+      return url.replace("/upload/", "/upload/" + WM_PHOTO + "/");
     };
 
-    // Download version (forces download + logo)
-    const dlUrl = url => {
-      if (!url || !url.includes("res.cloudinary.com")) return url;
-      return url.replace("/upload/", "/upload/fl_attachment:PearlDreams/" + WM + "/");
+    // Download link
+    const dlUrl = (url, isVideo) => {
+      if (!isCld(url)) return url;
+      if (isVideo) {
+        return asVideoUrl(url)
+          .replace("/upload/", "/upload/f_mp4,vc_h264,q_auto/" + WM_VIDEO + "/fl_attachment:PearlDreams/")
+          .replace(/\.(mov|m4v|webm|mp4|avi|mkv)(\?.*)?$/i, ".mp4");
+      }
+      return url.replace("/upload/", "/upload/" + WM_PHOTO + "/fl_attachment:PearlDreams/");
     };
 
-    // Video plays well on PC + mobile
+    // Video playback: H.264 MP4 plays on every phone and PC
     const playUrl = url => {
-      if (!url || !url.includes("res.cloudinary.com")) return url;
-      return url.replace("/upload/", "/upload/f_auto,q_auto/");
+      if (!isCld(url)) return url;
+      return asVideoUrl(url)
+        .replace("/upload/", "/upload/f_mp4,vc_h264,q_auto/")
+        .replace(/\.(mov|m4v|webm|mp4|avi|mkv)(\?.*)?$/i, ".mp4");
     };
 
-    // Nice square thumbnails
+    // Square thumbnails
     function thumbUrl(url, isVideo) {
       if (!url) return "";
+      if (!isCld(url)) return url;
       if (isVideo) {
-        return url.replace("/upload/", "/upload/so_0,w_500,h_500,c_fill,q_auto,f_jpg/")
-                  .replace(/\.(mp4|mov|webm|m4v)(\?|$)/i, ".jpg$2");
+        return asVideoUrl(url)
+          .replace("/upload/", "/upload/so_0,w_500,h_500,c_fill,q_auto,f_jpg/")
+          .replace(/\.(mp4|mov|webm|m4v|avi|mkv)(\?.*)?$/i, ".jpg");
       }
       return url.replace("/upload/", "/upload/c_fill,w_500,h_500,q_auto,f_auto/");
     }
 
-    // Firebase (same as your admin console)
+    // ================== FIREBASE ==================
     const firebaseConfig = {
       apiKey: "AIzaSyAm3w6yrzOWzNpqNgKpGqjwaweqJaC0sXo",
       authDomain: "pearldreamssafaris-ab35b.firebaseapp.com",
@@ -331,74 +310,75 @@
     let currentType = "photo";
 
     // ================== LOAD ==================
+    // No server-side orderBy: documents without "createdAt" are NOT dropped.
+    function toMillis(v) {
+      if (!v) return 0;
+      if (typeof v.toMillis === "function") return v.toMillis();
+      if (typeof v.toDate === "function") return v.toDate().getTime();
+      if (v.seconds) return v.seconds * 1000;
+      const t = new Date(v).getTime();
+      return isNaN(t) ? 0 : t;
+    }
+
+    function mapDocs(snap, urlKeys) {
+      return snap.docs
+        .map(d => {
+          const data = d.data();
+          let url = "";
+          for (const k of urlKeys) { if (data[k]) { url = data[k]; break; } }
+          return { id: d.id, url: url, time: toMillis(data.createdAt), hidden: data.hidden === true };
+        })
+        .filter(x => x.url && !x.hidden)
+        .sort((a, b) => b.time - a.time);
+    }
+
     async function loadMedia() {
+      const photoBox = document.getElementById("photoGallery");
+      const videoBox = document.getElementById("videoGallery");
+
       try {
-        const photoSnap = await db.collection("gallery")
-          .orderBy("createdAt", "desc")
-          .limit(200)
-          .get();
-
-        photos = photoSnap.docs
-          .map(d => {
-            const data = d.data();
-            return {
-              id: d.id,
-              url: data.imageUrl || data.url || "",
-              createdAt: data.createdAt?.toDate?.() || data.createdAt || 0,
-              hidden: data.hidden === true
-            };
-          })
-          .filter(p => p.url && !p.hidden);
-
-        const videoSnap = await db.collection("videos")
-          .orderBy("createdAt", "desc")
-          .limit(100)
-          .get();
-
-        videos = videoSnap.docs
-          .map(d => {
-            const data = d.data();
-            return {
-              id: d.id,
-              url: data.videoUrl || data.url || "",
-              createdAt: data.createdAt?.toDate?.() || data.createdAt || 0,
-              hidden: data.hidden === true
-            };
-          })
-          .filter(v => v.url && !v.hidden);
-
+        const photoSnap = await db.collection("gallery").limit(300).get();
+        photos = mapDocs(photoSnap, ["imageUrl", "url", "secure_url", "image", "src"]);
         renderPhotos();
+      } catch (err) {
+        console.error("Photos error:", err);
+        photoBox.innerHTML = `<div class="empty">Could not load photos.</div>`;
+      }
+
+      try {
+        const videoSnap = await db.collection("videos").limit(200).get();
+        videos = mapDocs(videoSnap, ["videoUrl", "url", "secure_url", "video", "src"]);
         renderVideos();
       } catch (err) {
-        console.error(err);
-        document.getElementById("photoGallery").innerHTML = `<div class="empty">Could not load photos.</div>`;
-        document.getElementById("videoGallery").innerHTML = `<div class="empty">Could not load videos.</div>`;
+        console.error("Videos error:", err);
+        videoBox.innerHTML = `<div class="empty">Could not load videos.</div>`;
       }
     }
 
     // ================== RENDER ==================
+    // If a thumbnail transformation fails, fall back to the original file once
+    function thumbFallback(img) {
+      if (img.dataset.fb) { img.style.display = "none"; return; }
+      img.dataset.fb = "1";
+      img.src = img.dataset.orig;
+    }
+
     function renderPhotos() {
       const box = document.getElementById("photoGallery");
-      if (!photos.length) {
-        box.innerHTML = `<div class="empty">No photos yet.</div>`;
-        return;
-      }
+      if (!photos.length) { box.innerHTML = `<div class="empty">No photos yet.</div>`; return; }
       box.innerHTML = photos.map((p, i) => `
         <div class="item" onclick="openViewer('photo', ${i})">
-          <img src="${thumbUrl(p.url, false)}" alt="" loading="lazy">
+          <img src="${thumbUrl(p.url, false)}" data-orig="${p.url}" onerror="thumbFallback(this)" alt="" loading="lazy">
         </div>
       `).join("");
     }
 
     function renderVideos() {
       const box = document.getElementById("videoGallery");
-      if (!videos.length) {
-        box.innerHTML = `<div class="empty">No videos yet.</div>`;
-        return;
-      }
+      if (!videos.length) { box.innerHTML = `<div class="empty">No videos yet.</div>`; return; }
       box.innerHTML = videos.map((v, i) => `
         <div class="item" onclick="openViewer('video', ${i})">
-          <img src="${thumbUrl(v.url, true)}" alt="" loading="lazy">
+          <img src="${thumbUrl(v.url, true)}" data-orig="${thumbUrl(v.url, true)}" onerror="this.style.display='none'" alt="" loading="lazy">
           <div class="video-badge">▶ Video</div>
         </div>
       `).join("");
@@ -425,29 +405,46 @@
         wrap.className = "vwrap";
 
         const v = document.createElement("video");
-        v.src = playUrl(item.url);
         v.controls = true;
         v.autoplay = true;
+        v.muted = true;            // lets autoplay work on phones; user can unmute
         v.playsInline = true;
-        v.preload = "metadata";
+        v.preload = "auto";
+        v.src = playUrl(item.url);
+        // If the converted MP4 fails, try the original file
+        let tried = false;
+        v.onerror = () => {
+          if (tried) return;
+          tried = true;
+          v.src = item.url;
+          v.load();
+        };
 
         const logo = document.createElement("img");
         logo.className = "vlogo";
         logo.src = LOGO_IMG;
         logo.alt = "Pearl Dreams Safaris";
+        logo.onerror = () => logo.remove();
 
         wrap.appendChild(v);
         wrap.appendChild(logo);
         media.appendChild(wrap);
       } else {
         const img = document.createElement("img");
-        img.src = wmUrl(item.url);          // logo already applied
+        img.className = "main";
         img.alt = "";
+        // If the logo overlay fails, show the plain photo instead
+        let tried = false;
+        img.onerror = () => {
+          if (tried) return;
+          tried = true;
+          img.src = item.url;
+        };
+        img.src = wmUrl(item.url);
         media.appendChild(img);
       }
 
-      // Download always includes the logo
-      document.getElementById("dlBtn").href = dlUrl(item.url);
+      document.getElementById("dlBtn").href = dlUrl(item.url, currentType === "video");
       document.getElementById("counter").textContent =
         (currentIndex + 1) + " / " + currentList.length;
     }
