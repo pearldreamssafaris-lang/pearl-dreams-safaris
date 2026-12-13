@@ -1567,9 +1567,13 @@ footer p { margin: 4px 0; font-size: 13.5px; opacity: 0.9; }
   const UPLOAD_PRESET  = "Pearl_Gallery";
   // Shared library via JSONBin (works in Safari + every visitor)
   // ★★★ Bin ID set – Safari & all visitors will load the shared list from this bin ★★★
-  const PUBLIC_JSONBIN_ID = "6ac1a023ac6210605a111365";
-  const LOCAL_KEY = "brendava_uploaded_itineraries_v3";
-  const JSONBIN_CFG_KEY = "brendava_jsonbin_cfg";
+ const CLOUD_NAME     = "jhxsn43g";
+const UPLOAD_PRESET  = "Pearl_Gallery";
+// Shared library via JSONBin (works in Safari + every visitor)
+const PUBLIC_JSONBIN_ID = "6b1ea8169ae09061bbabbd65";
+const JSONBIN_MASTER_KEY = "$2a$10$YYzlZ/NCslLIaKYAMKa/luMLdF8n9BlmDob8n0/8OdXVBy2spHXZC";
+const LOCAL_KEY = "brendava_uploaded_itineraries_v4";
+const JSONBIN_CFG_KEY = "brendava_jsonbin_cfg_v4";
 
   function sortItineraries(sortType) {
     const containers = [
@@ -1645,20 +1649,15 @@ footer p { margin: 4px 0; font-size: 13.5px; opacity: 0.9; }
   }
 
   // ===== SHARED LIBRARY via JSONBin (visible in Safari + every visitor) =====
-  function getJsonbinConfig() {
-    try {
-      return JSON.parse(localStorage.getItem(JSONBIN_CFG_KEY) || '{}');
-    } catch (e) {
-      return {};
-    }
-  }
-
-  // FIX: one single source of truth for the bin ID, used for BOTH reading and saving
-  function getPublicBinId() {
-    if (PUBLIC_JSONBIN_ID && PUBLIC_JSONBIN_ID.length > 5) return PUBLIC_JSONBIN_ID;
-    const cfg = getJsonbinConfig();
-    return cfg.binId || '';
-  }
+ function getJsonbinConfig() {
+  let cfg = {};
+  try {
+    cfg = JSON.parse(localStorage.getItem(JSONBIN_CFG_KEY) || '{}');
+  } catch (e) {}
+  if (!cfg.masterKey && JSONBIN_MASTER_KEY) cfg.masterKey = JSONBIN_MASTER_KEY;
+  if (!cfg.binId) cfg.binId = PUBLIC_JSONBIN_ID;
+  return cfg;
+}
 
   function saveJsonbinConfig() {
     // FIX: falls back to the hardcoded bin ID so you only need to paste the Master Key
