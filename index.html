@@ -721,8 +721,8 @@ footer{background:var(--ink);color:var(--beige);padding:80px 0 34px}
 </footer>
 
 <div class="fab">
- <a class="wa" href="https://wa.me/256770462422?text=Hello%20Pearl%20Dreams%20Safaris!%20I%20would%20like%20to%20plan%20a%20safari." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg><use href="#i-chat"/></svg></a>
- <a class="tel" href="tel:+256770462422" aria-label="Call +256 770 462 422"><svg><use href="#i-phone"/></svg></a>
+ <a class="wa" href="https://wa.me/+256774674861?text=Hello%20Pearl%20Dreams%20Safaris!%20I%20would%20like%20to%20plan%20a%20safari." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg><use href="#i-chat"/></svg></a>
+ <a class="tel" href="tel:+256774674861" aria-label="Call +256 770 462 422"><svg><use href="#i-phone"/></svg></a>
 </div>
 
 <script>
@@ -785,7 +785,7 @@ footer{background:var(--ink);color:var(--beige);padding:80px 0 34px}
  fb().then(function(x){return x.f.getDocs(x.f.collection(x.db,'reviews'))}).then(function(snap){
    snap.forEach(function(d){var r=d.data(),t=String(r.comment||r.text||'').trim(),n=Math.max(1,Math.min(5,parseInt(r.rating,10)||5)),ts=typeof r.createdAt==='number'?r.createdAt:(r.createdAt&&r.createdAt.seconds?r.createdAt.seconds*1000:0);if(t&&r.name)rv.push({text:t.slice(0,400),name:String(r.name).slice(0,80),rating:n,ts:ts})});
    rv.sort(function(a,b){return b.ts-a.ts});build()}).catch(function(){});
- function note(el,cls,text,withPhones){el.className='msg '+cls;el.textContent=text;if(withPhones){el.appendChild(document.createTextNode(' '));var a=document.createElement('a');a.href='tel:+256770462422';a.textContent='+256 770 462 422';el.appendChild(a)}}
+ function note(el,cls,text,withPhones){el.className='msg '+cls;el.textContent=text;if(withPhones){el.appendChild(document.createTextNode(' '));var a=document.createElement('a');a.href='tel:+256774674861';a.textContent='+256 770 462 422';el.appendChild(a)}}
  /* review submit */
  $('#reviewForm').addEventListener('submit',function(e){e.preventDefault();var name=$('#rname').value.trim(),text=$('#rtext').value.trim(),rate=+$('input[name=rrate]:checked').value,m=$('#rmsg'),b=$('#rbtn');
   if(!name||!text){note(m,'err','Please add your name and a short review.');return}
@@ -831,7 +831,7 @@ footer{background:var(--ink);color:var(--beige);padding:80px 0 34px}
   document.head.appendChild(style);
 
   // Third number in the footer
-  var second=document.querySelector('footer .fgrid a[href="tel:+256770462422"]');
+  var second=document.querySelector('footer .fgrid a[href="tel:+256774674861"]');
   if(second&&!document.querySelector('footer a[href="tel:+256774674861"]')){
     second.insertAdjacentHTML('afterend','<a href="tel:+256774674861">+256 774 674 861</a>');
   }
