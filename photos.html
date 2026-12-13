@@ -274,12 +274,13 @@
     // ================== CONFIG ==================
     const CLOUD_NAME = "jhxsn43g";
 
-    // ★★★ REPLACE THIS with the Public ID of the logo you just uploaded ★★★
-    const LOGO_ID = "IMG_0408.png";   // ← change this after uploading IMG_0408.jpg
+    // ★★★ PASTE YOUR LOGO PUBLIC ID HERE ★★★
+    // After uploading IMG_0408.jpg to Cloudinary, copy the Public ID and put it below
+    const LOGO_ID = "YOUR_LOGO_PUBLIC_ID_HERE";
 
     const LOGO_IMG = `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/w_280/${LOGO_ID}`;
 
-    // Beautiful watermark (bottom-right, good size & opacity)
+    // Beautiful watermark (bottom-right)
     const WM = `l_${LOGO_ID}/c_scale,w_0.18,fl_relative/o_85/fl_layer_apply,g_south_east,x_18,y_18`;
 
     // Photo with logo
@@ -294,7 +295,7 @@
       return url.replace("/upload/", "/upload/fl_attachment:PearlDreams/" + WM + "/");
     };
 
-    // Video plays well on every device
+    // Video plays well on PC + mobile
     const playUrl = url => {
       if (!url || !url.includes("res.cloudinary.com")) return url;
       return url.replace("/upload/", "/upload/f_auto,q_auto/");
@@ -440,12 +441,12 @@
         media.appendChild(wrap);
       } else {
         const img = document.createElement("img");
-        img.src = wmUrl(item.url);          // logo is already on the photo
+        img.src = wmUrl(item.url);          // logo already applied
         img.alt = "";
         media.appendChild(img);
       }
 
-      // Download button always gives the logo version
+      // Download always includes the logo
       document.getElementById("dlBtn").href = dlUrl(item.url);
       document.getElementById("counter").textContent =
         (currentIndex + 1) + " / " + currentList.length;
@@ -483,7 +484,7 @@
       if (e.key === "ArrowLeft") prevItem();
     });
 
-    // Swipe on mobile
+    // Swipe support
     let touchX = null;
     document.getElementById("lightbox").addEventListener("touchstart", e => {
       touchX = e.touches[0].clientX;
