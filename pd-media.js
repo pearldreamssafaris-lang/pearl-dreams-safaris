@@ -151,18 +151,80 @@
   }
 
   var xo = XMLHttpRequest.prototype.open, xs = XMLHttpRequest.prototype.send;
+
+  /* ---------- big files: chunked upload (6 MB pieces, each retried up to 4 times) ---------- */
+  var CHUNK = 6 * 1024 * 1024;   // Cloudinary needs 5 MB minimum per piece (the last one may be smaller)
+  var BIG = 8 * 1024 * 1024;     // files larger than this are sent in pieces
+
+  function def(x, name, val) {
+    try { Object.defineProperty(x, name, { value: val, configurable: true }); } catch (e) {}
+  }
+  function finish(xhr, status, text) {
+    def(xhr, "readyState", 4); def(xhr, "status", status);
+    def(xhr, "responseText", text); def(xhr, "response", text);
+    if (typeof xhr.onload === "function") xhr.onload({ type: "load" });
+  }
+  function fail(xhr) {
+    if (typeof xhr.onerror === "function") xhr.onerror({ type: "error" });
+  }
+
+  function chunked(xhr, fd, file) {
+    var url = xhr._pdUrl, size = file.size, start = 0, aborted = false;
+    var uid = Date.now().toString(36) + Math.random().toString(36).slice(2);
+    xhr.abort = function () { aborted = true; };
+
+    function next(attempt) {
+      if (aborted) return;
+      var end = Math.min(start + CHUNK, size), f = new FormData();
+      fd.forEach(function (v, k) { if (k !== "file") f.append(k, v); });
+      f.append("file", file.slice(start, end), file.name || "video");
+
+      var x = new XMLHttpRequest();
+      xo.call(x, "POST", url, true);
+      x.setRequestHeader("X-Unique-Upload-Id", uid);
+      x.setRequestHeader("Content-Range", "bytes " + start + "-" + (end - 1) + "/" + size);
+      x.timeout = 300000;
+      x.upload.onprogress = function (e) {
+        if (e.lengthComputable && xhr.upload && typeof xhr.upload.onprogress === "function") {
+          xhr.upload.onprogress({ lengthComputable: true, loaded: start + e.loaded, total: size });
+        }
+      };
+      function retry() {
+        if (aborted) return;
+        if (attempt < 4) setTimeout(function () { next(attempt + 1); }, 1500 * attempt);
+        else fail(xhr);
+      }
+      x.onerror = retry;
+      x.ontimeout = retry;
+      x.onload = function () {
+        if (x.status >= 200 && x.status < 300) {
+          if (end >= size) return finish(xhr, x.status, x.responseText);   // last piece: full answer
+          start = end; next(1);
+        } else if (x.status >= 500) retry();
+        else finish(xhr, x.status, x.responseText);                         // real Cloudinary error message
+      };
+      xs.call(x, f);
+    }
+    next(1);
+  }
+
   XMLHttpRequest.prototype.open = function (method, url) {
     var a = arguments;
     if (typeof url === "string" && UP.test(url)) {
       a[1] = url.replace(/\/(image|video)\/upload/i, "/auto/upload");
       this._pdCld = true;
+      this._pdUrl = a[1];
     }
     return xo.apply(this, a);
   };
   XMLHttpRequest.prototype.send = function (body) {
     if (this._pdCld) {
-      try { if (!this.timeout || this.timeout < 900000) this.timeout = 900000; } catch (e) {}  // big videos
       tagBody(body);
+      try {
+        var f = body instanceof FormData ? body.get("file") : null;
+        if (f && f.size > BIG) return chunked(this, body, f);
+      } catch (e) {}
+      try { if (!this.timeout || this.timeout < 900000) this.timeout = 900000; } catch (e) {}
     }
     return xs.call(this, body);
   };
