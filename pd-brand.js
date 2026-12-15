@@ -2,10 +2,10 @@
    EDIT THE FIVE SOCIAL LINKS HERE. Leave url as '#' until you have the real link. */
 (function () {
   var SOCIAL = [
-    { name: 'Facebook',  url: '#' },
-    { name: 'Instagram', url: '#' },
-    { name: 'TikTok',    url: '#' },
-    { name: 'YouTube',   url: '#' },
+    { name: 'Facebook',  url: 'https://www.facebook.com/share/18U9PJ6kcF/?mibextid=wwXIfr' },
+    { name: 'Instagram', url: 'https://www.instagram.com/brendava_tours_and_travel' },
+    { name: 'TikTok',    url: 'www.tiktok.com/@pearldremssafaris' },
+    { name: 'YouTube',   url: 'https://youtube.com/@pearldreamssafaris?si=fwEO5GNNVRMF6XxR' },
     { name: 'WhatsApp',  url: 'https://wa.me/256762584996' }
   ];
   var G = {
