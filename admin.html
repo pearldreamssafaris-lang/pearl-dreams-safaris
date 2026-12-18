@@ -1019,7 +1019,7 @@
 <div id="page-globalai" class="page hidden">
   <header class="top">
     <h1>Global AI</h1>
-    <a id="x-ai-open" href="https://www.pearldreamssafari.com/BRENDAVA_SITE/global-ai/" target="_blank" rel="noopener" class="btn btn-primary">Open in a new tab</a>
+    <a id="x-ai-open" href="https://www.pearldreamssafari.com/pearl_SITE/global-ai/" target="_blank" rel="noopener" class="btn btn-primary">Open in a new tab</a>
   </header>
   <div class="card">
     <div class="card-body" style="padding:0;">
@@ -1398,18 +1398,18 @@
   }
 
   function loadLocalData() {
-    bookings = JSON.parse(localStorage.getItem("brendava_bookings") || "[]");
-    guides = JSON.parse(localStorage.getItem("brendava_guides") || "[]");
-    itineraries = JSON.parse(localStorage.getItem("brendava_itineraries") || "[]");
-    alertsLog = JSON.parse(localStorage.getItem("brendava_alerts") || "[]");
+    bookings = JSON.parse(localStorage.getItem("pearl_bookings") || "[]");
+    guides = JSON.parse(localStorage.getItem("pearl_guides") || "[]");
+    itineraries = JSON.parse(localStorage.getItem("pearl_itineraries") || "[]");
+    alertsLog = JSON.parse(localStorage.getItem("pearl_alerts") || "[]");
     renderAll();
   }
 
   function saveLocal() {
-    localStorage.setItem("brendava_bookings", JSON.stringify(bookings));
-    localStorage.setItem("brendava_guides", JSON.stringify(guides));
-    localStorage.setItem("brendava_itineraries", JSON.stringify(itineraries));
-    localStorage.setItem("brendava_alerts", JSON.stringify(alertsLog));
+    localStorage.setItem("pearl_bookings", JSON.stringify(bookings));
+    localStorage.setItem("pearl_guides", JSON.stringify(guides));
+    localStorage.setItem("pearl_itineraries", JSON.stringify(itineraries));
+    localStorage.setItem("pearl_alerts", JSON.stringify(alertsLog));
   }
 
   async function loadAllData() {
@@ -2001,7 +2001,7 @@ Operations Team`;
     if (fileInput.files && fileInput.files[0]) {
       statusEl.textContent = "Uploading receipt to Cloudinary...";
       try {
-        const result = await uploadToCloudinary(fileInput.files[0], "brendava_receipts");
+        const result = await uploadToCloudinary(fileInput.files[0], "pearl_receipts");
         if (result.secure_url) {
           receiptUrl = result.secure_url;
           statusEl.textContent = "Receipt uploaded ✓";
@@ -2589,7 +2589,7 @@ Operations Team`;
     setMsg("x-sig-msg", "Saving...");
     try {
       const blob = await (await fetch(cv.toDataURL("image/png"))).blob();
-      const url = await xUpload(blob, "brendava_signatures", "image");
+      const url = await xUpload(blob, "pearl_signatures", "image");
       await need().collection("signatures").add({ name: $("x-sig-name").value.trim() || "Signature", role: $("x-sig-role").value, imageUrl: url, createdAt: new Date().toISOString() });
       setMsg("x-sig-msg", "Signature saved successfully");
       window.xClearSig(); xLoadSignatures();
@@ -2600,7 +2600,7 @@ Operations Team`;
     const f = input.files[0]; if (!f) return;
     setMsg("x-sig-msg", "Uploading...");
     try {
-      const url = await xUpload(f, "brendava_signatures", "image");
+      const url = await xUpload(f, "pearl_signatures", "image");
       await need().collection("signatures").add({ name: $("x-sig-name").value.trim() || f.name.split(".")[0], role: $("x-sig-role").value, imageUrl: url, createdAt: new Date().toISOString() });
       setMsg("x-sig-msg", "Signature uploaded successfully");
       input.value = ""; xLoadSignatures();
@@ -2801,7 +2801,7 @@ Operations Team`;
     doc.setFont("helvetica", "normal"); doc.setFontSize(7);
     doc.text("This is a computer-generated invoice. For queries contact info@pearldreamssafari.com", W / 2, y + 30, { align: "center" });
 
-    const fn = "Brendava_Invoice_" + ($("x-client").value || "Client").replace(/[^a-z0-9]/gi, "_") + "_" + $("x-inv-no").value.replace(/\//g, "-") + ".pdf";
+    const fn = "pearl_Invoice_" + ($("x-client").value || "Client").replace(/[^a-z0-9]/gi, "_") + "_" + $("x-inv-no").value.replace(/\//g, "-") + ".pdf";
     doc.save(fn); setMsg("x-inv-msg", "Invoice generated: " + fn);
   };
 
@@ -2811,7 +2811,7 @@ Operations Team`;
     baseShowPage(page);
     if (page === "invoices") { if (!invInit) { invInit = true; resetInvoice(); } xLoadSignatures(); xLoadInvoices(); }
     if (page === "signatures") xLoadSignatures();
-    if (page === "globalai" && !$("x-ai-frame").getAttribute("src")) $("x-ai-frame").src = "https://www.pearldreamssafari.com/BRENDAVA_SITE/global-ai/";
+    if (page === "globalai" && !$("x-ai-frame").getAttribute("src")) $("x-ai-frame").src = "https://www.pearldreamssafari.com/pearl_SITE/global-ai/";
   };
 })();
 </script>
@@ -2958,7 +2958,7 @@ Operations Team`;
     const f = input.files[0]; if (!f) return;
     const row = input.closest(".xm-row"), msg = row.querySelector(".xm-up-msg");
     const isVid = f.type.startsWith("video"), isImg = f.type.startsWith("image");
-    const tag = isVid ? VIDEO_TAG : isImg ? PHOTO_TAG : "brendava_documents";
+    const tag = isVid ? VIDEO_TAG : isImg ? PHOTO_TAG : "pearl_documents";
     msg.textContent = "Uploading..."; msg.style.color = "var(--muted)";
     const fd = new FormData(); fd.append("file", f); fd.append("upload_preset", UPLOAD_PRESET); fd.append("tags", tag);
     const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), isVid ? 180000 : 60000);
@@ -3077,7 +3077,7 @@ Operations Team`;
   // ---- Cloudinary upload with progress ----
   function upload(file, resource, progId) {
     return new Promise((resolve, reject) => {
-      const tag = file.type.startsWith("video") ? VIDEO_TAG : file.type.startsWith("image") ? PHOTO_TAG : "brendava_documents";
+      const tag = file.type.startsWith("video") ? VIDEO_TAG : file.type.startsWith("image") ? PHOTO_TAG : "pearl_documents";
       const fd = new FormData();
       fd.append("file", file); fd.append("upload_preset", UPLOAD_PRESET); fd.append("tags", tag);
       const xhr = new XMLHttpRequest();
@@ -3617,7 +3617,7 @@ window.adMedia = adMedia;
         for (const c of adData.cols()) {
           try { const snap = await need().collection(c[0]).get(); out[c[0]] = {}; snap.docs.forEach(d => { out[c[0]][d.id] = ser(d.data()); n++; }); } catch (e) { out[c[0]] = { __error: e.message }; }
         }
-        download("brendava-backup-" + stamp() + ".json", JSON.stringify(out, null, 2)); toast("Backup saved (" + n + " items)");
+        download("pearl-backup-" + stamp() + ".json", JSON.stringify(out, null, 2)); toast("Backup saved (" + n + " items)");
       } catch (e) { toast("Backup failed: " + e.message); }
     },
     async restore() {
