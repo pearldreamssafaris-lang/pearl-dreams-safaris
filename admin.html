@@ -2614,7 +2614,7 @@ Operations Team`;
 
   // ---------- INVOICES ----------
   let invCache = [], invInit = false;
-  const makeNo = () => { const t = new Date(), p = n => String(n).padStart(2, "0"); return "BT/" + t.getFullYear() + "/" + p(t.getMonth() + 1) + p(t.getDate()) + "-" + p(t.getHours()) + p(t.getMinutes()); };
+  const makeNo = () => { const t = new Date(), p = n => String(n).padStart(2, "0"); return "PDS/" + t.getFullYear() + "/" + p(t.getMonth() + 1) + p(t.getDate()) + "-" + p(t.getHours()) + p(t.getMinutes()); };
 
   window.xAddRow = (desc, qty, price) => {
     const row = document.createElement("div");
