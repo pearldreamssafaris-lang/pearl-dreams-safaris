@@ -3,91 +3,184 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Safari Destinations in Uganda, Rwanda, Kenya & Tanzania | Pearl Dreams Safaris</title>
-<meta name="description" content="Explore gorilla trekking in Bwindi, Murchison Falls, Queen Elizabeth, Serengeti, Masai Mara and more. Compare parks by country, wildlife and activities, then request a free custom quote.">
-
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Pearl Dreams Safaris">
-<meta property="og:title" content="Safari Destinations in East Africa | Pearl Dreams Safaris">
-<meta property="og:description" content="Parks, forests and lakes across Uganda, Rwanda, Kenya and Tanzania. Plan your safari with a local team.">
-<meta property="og:url" content="https://www.pearldreamssafari.com/destination.html">
-<meta property="og:image" content="https://www.pearldreamssafari.com/images/destinations-share.jpg">
-<meta name="twitter:card" content="summary_large_image">
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {"@type":"ListItem","position":1,"name":"Home","item":"https://www.pearldreamssafari.com/"},
-    {"@type":"ListItem","position":2,"name":"Destinations","item":"https://www.pearldreamssafari.com/destination.html"}
-  ]
-}
-</script>
-<meta name="theme-color" content="#2e7d32">
-<link rel="canonical" href="https://www.pearldreamssafari.com/destination.html">
-<link rel="icon" href="favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700&family=Sora:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="pd-pages.css">
-<script src="bv-config.js"></script>
-<script src="bv-secure.js"></script>
+<title>East Africa safari map and route planner</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;font-family:Manrope,system-ui,sans-serif;color:#1d2a1f}
+body{display:flex}
+aside{width:340px;flex:none;overflow:auto;padding:14px;background:#f3f7f1;border-right:1px solid #d5e3d2}
+#map{flex:1;min-width:0}
+h2{font-size:1.05rem;margin-bottom:10px;color:#1b5e20}
+label{display:block;font-size:.78rem;font-weight:700;margin:10px 0 4px}
+input,select,button{font:inherit}
+input,select{width:100%;padding:10px;border:1px solid #b9cdb5;border-radius:8px;background:#fff}
+.btn{width:100%;margin-top:12px;padding:12px;border:0;border-radius:8px;background:#2e7d32;color:#fff;font-weight:700;cursor:pointer}
+.btn.alt{background:#fff;color:#2e7d32;border:1px solid #2e7d32;margin-top:8px}
+.btn:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid #2e7d32;outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{display:flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid #b9cdb5;border-radius:999px;background:#fff;font-size:.8rem;cursor:pointer}
+.chip i{width:10px;height:10px;border-radius:50%}
+.chip[aria-pressed=false]{opacity:.45}
+hr{border:0;border-top:1px solid #d5e3d2;margin:16px 0}
+#res .row{display:flex;gap:8px;margin-top:10px}
+#res .box{flex:1;background:#fff;border-radius:10px;padding:10px;text-align:center;border:1px solid #d5e3d2}
+#res .box b{display:block;font-size:1.15rem;color:#1b5e20}
+#res .box span{font-size:.72rem;color:#555}
+#res .note{font-size:.75rem;color:#666;margin-top:8px}
+#res .err{color:#b3261e;font-size:.88rem}
+.note{font-size:.75rem;color:#555;margin-top:6px}
+.cnt{font-size:.78rem;color:#4b5d4d;margin-top:8px}
+.pop b{display:block;font-size:1rem;margin-bottom:2px}
+.pop span{display:block;color:#555;font-size:.85rem}
+.pop button{margin-top:8px;margin-right:6px;padding:7px 11px;border:0;border-radius:8px;background:#2e7d32;color:#fff;font-weight:700;font-size:.82rem;cursor:pointer}
+.pop a{font-size:.82rem;color:#2e7d32;font-weight:700}
+@media(max-width:760px){body{flex-direction:column-reverse}aside{width:100%;max-height:48%;border-right:0;border-top:1px solid #d5e3d2}#map{min-height:340px}}
+</style>
 </head>
 <body>
-<header class="top" id="top"><div class="wrap">
-<a class="brand" href="index.html" aria-label="Pearl Dreams Safaris, home"><img src="pearl-dreams-logo.png" alt="Pearl Dreams Safaris logo" width="58" height="58"><span><b>PEARL DREAMS</b><small>SAFARIS</small></span></a>
-<nav class="nav" id="nav" aria-label="Main"><a href="index.html">Home</a><a href="destination.html" class=on>Destinations</a><a href="about.html">About</a><a href="testimonial.html">Testimonials</a><a href="gallery.html">Gallery</a><a href="itineraries.html">Trips</a><div data-pd-lang></div><a class="btn btn-green" href="get-started.html">Get started</a></nav>
-<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 8h16M4 16h16"/></svg></button>
-</div></header>
-<section class="ph"><div class="bg" data-edit-img="dest-hero" style="background-image:url('f8cda038-b57f-4d6e-8ba5-ee6e476a07d2.jpeg')"></div><div class="wrap"><div class="crumbs"><a href="index.html">Home</a> / <span>Destinations</span></div><span class="eyebrow">Uganda &middot; Rwanda &middot; Kenya &middot; Tanzania</span><h1 data-edit="destination-55104d1e">Where will your <em>safari</em> take you?</h1><p data-edit="destination-693aec1e" data-multi>Parks, reserves, forests and lakes across four countries. Open any destination to read more and start planning.</p></div></section>
-<main>
-<section class="s" style="padding-top:50px;padding-bottom:0"><div class="wrap">
-<h2 style="font-family:Sora,sans-serif;margin-bottom:8px">Map of East Africa&rsquo;s game parks</h2>
-<p class="chart-note" style="margin-bottom:18px">Find any park or reserve, then pick where you are starting from to see the route, distance and drive time.</p>
-<iframe src="parks-map.html" title="Map of East Africa game parks with route, distance and drive time" loading="lazy" style="display:block;width:100%;height:720px;border:0;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.12)"></iframe>
-</div></section>
-<section class="s" style="padding-top:50px"><div class="wrap">
-<div class="tools"><input type="search" id="q" placeholder="Search parks, animals or activities" aria-label="Search destinations"><div class="chips" id="chips" role="group" aria-label="Filter by country"></div></div>
-<p class="chart-note" id="count" aria-live="polite" style="margin-bottom:18px"></p>
-<div class="dgrid" id="grid"></div><p class="empty" id="none" hidden>No destinations match your search. Try a different word or country.</p>
-<p style="text-align:center;margin-top:54px"><a class="btn btn-green" href="get-started.html">Can&rsquo;t decide? Plan a custom trip</a></p></div></section></main>
-<footer><div class="wrap">
-<div class="fg">
-<div><a class="brand" href="index.html" style="margin-bottom:16px"><img src="pearl-dreams-logo.png" alt="Pearl Dreams Safaris logo" width="58" height="58"><span><b>PEARL DREAMS</b><small>SAFARIS</small></span></a><p style="opacity:.75;max-width:34ch;font-size:.95rem" data-edit="destination-26711803" data-multi>Crafting unforgettable safari dreams across Uganda, Rwanda, Kenya and Tanzania.</p></div>
-<div><h4>Explore</h4><a href="destination.html">Destinations</a><a href="itineraries.html">Safari itineraries</a><a href="featuredtrips.html">Featured trips</a><a href="lodge.html">Lodges &amp; prices</a><a href="get-started.html">Get started</a></div>
-<div><h4>Company</h4><a href="about.html">About us</a><a href="testimonial.html">Testimonials</a><a href="gallery.html">Video gallery</a><a href="photos.html">Photos</a><a href="services.html">Services</a><a href="Payments.html">Payments</a></div>
-<div><h4>Talk to us</h4><a href="tel:+256762584996">+256 762 584 996</a><a href="tel:+256770462422">+256 770 462 422</a><a href="mailto:pearldreamssafari@gmail.com">pearldreamssafari@gmail.com</a><a href="https://wa.me/256770462422" target="_blank" rel="noopener">WhatsApp</a></div>
-</div>
-<div class="copy"><span>&copy; <span id="yr">2026</span> Pearl Dreams Safaris. All rights reserved.</span><span><a href="privacy.html" style="display:inline">Privacy</a> &middot; <a href="terms.html" style="display:inline">Terms</a> &middot; <a href="#" data-pd-forget style="display:inline">Forget my saved data</a> &middot; <a href="admin-site.html" style="display:inline">Team login</a></span></div>
-</div></footer>
+<aside>
+ <h2>Route planner</h2>
+ <label for="from">Starting from</label>
+ <select id="from"></select>
+ <div id="orow" hidden><label for="other">Your starting place</label><input id="other" placeholder="e.g. Gulu, Uganda"></div>
+ <button class="btn alt" id="loc" type="button">Use my current location</button>
+ <label for="to">Park or reserve</label>
+ <select id="to"></select>
+ <div id="srow" hidden><label for="sec">Sector or area to visit</label><select id="sec"></select><p class="note" id="shint"></p></div>
+ <button class="btn" id="go" type="button">Show route, distance and time</button>
+ <div id="res" aria-live="polite"></div>
+ <hr>
+ <h2>Find parks</h2>
+ <input id="q" type="search" placeholder="Search by park name" aria-label="Search parks">
+ <div class="chips" id="chips" role="group" aria-label="Filter by country"></div>
+ <p class="cnt" id="cnt" aria-live="polite"></p>
+</aside>
+<div id="map" role="application" aria-label="Map of East Africa with game parks and route planner"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
-(function(){var t=document.getElementById('top'),n=document.getElementById('nav'),b=document.getElementById('burger');function s(){t.classList.toggle('scrolled',scrollY>40)}s();addEventListener('scroll',s,{passive:true});
-b.addEventListener('click',function(){var o=!n.classList.contains('open');n.classList.toggle('open',o);t.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o)});
-n.addEventListener('click',function(e){if(e.target.closest('a'))n.classList.remove('open')})})();
+var PARKS=[{"n": "Bwindi Impenetrable National Park", "t": "National park", "c": "UG", "la": -1.05, "ln": 29.7}, {"n": "Mgahinga Gorilla National Park", "t": "National park", "c": "UG", "la": -1.38, "ln": 29.64}, {"n": "Queen Elizabeth National Park", "t": "National park", "c": "UG", "la": -0.2, "ln": 29.95}, {"n": "Murchison Falls National Park", "t": "National park", "c": "UG", "la": 2.28, "ln": 31.69}, {"n": "Kibale National Park", "t": "National park", "c": "UG", "la": 0.45, "ln": 30.38}, {"n": "Kidepo Valley National Park", "t": "National park", "c": "UG", "la": 3.9, "ln": 33.85}, {"n": "Lake Mburo National Park", "t": "National park", "c": "UG", "la": -0.62, "ln": 30.95}, {"n": "Rwenzori Mountains National Park", "t": "National park", "c": "UG", "la": 0.38, "ln": 29.95}, {"n": "Semuliki National Park", "t": "National park", "c": "UG", "la": 0.83, "ln": 30.12}, {"n": "Mount Elgon National Park (Uganda)", "t": "National park", "c": "UG", "la": 1.13, "ln": 34.55}, {"n": "Toro-Semliki Wildlife Reserve", "t": "Wildlife reserve", "c": "UG", "la": 1.17, "ln": 30.5}, {"n": "Budongo Forest Reserve", "t": "Forest reserve", "c": "UG", "la": 1.75, "ln": 31.55}, {"n": "Bugungu Wildlife Reserve", "t": "Wildlife reserve", "c": "UG", "la": 2.15, "ln": 31.7}, {"n": "Volcanoes National Park", "t": "National park", "c": "RW", "la": -1.47, "ln": 29.53}, {"n": "Akagera National Park", "t": "National park", "c": "RW", "la": -1.88, "ln": 30.72}, {"n": "Nyungwe Forest National Park", "t": "National park", "c": "RW", "la": -2.48, "ln": 29.2}, {"n": "Gishwati-Mukura National Park", "t": "National park", "c": "RW", "la": -1.87, "ln": 29.37}, {"n": "Maasai Mara National Reserve", "t": "Wildlife reserve", "c": "KE", "la": -1.5, "ln": 35.15}, {"n": "Amboseli National Park", "t": "National park", "c": "KE", "la": -2.65, "ln": 37.25}, {"n": "Tsavo East National Park", "t": "National park", "c": "KE", "la": -3.0, "ln": 38.75}, {"n": "Tsavo West National Park", "t": "National park", "c": "KE", "la": -3.1, "ln": 38.0}, {"n": "Nairobi National Park", "t": "National park", "c": "KE", "la": -1.37, "ln": 36.85}, {"n": "Lake Nakuru National Park", "t": "National park", "c": "KE", "la": -0.37, "ln": 36.08}, {"n": "Samburu National Reserve", "t": "Wildlife reserve", "c": "KE", "la": 0.57, "ln": 37.55}, {"n": "Buffalo Springs National Reserve", "t": "Wildlife reserve", "c": "KE", "la": 0.62, "ln": 37.6}, {"n": "Shaba National Reserve", "t": "Wildlife reserve", "c": "KE", "la": 0.75, "ln": 37.85}, {"n": "Aberdare National Park", "t": "National park", "c": "KE", "la": -0.4, "ln": 36.7}, {"n": "Mount Kenya National Park", "t": "National park", "c": "KE", "la": -0.15, "ln": 37.31}, {"n": "Hell's Gate National Park", "t": "National park", "c": "KE", "la": -0.9, "ln": 36.32}, {"n": "Mount Longonot National Park", "t": "National park", "c": "KE", "la": -0.92, "ln": 36.45}, {"n": "Ol Pejeta Conservancy", "t": "Conservancy", "c": "KE", "la": 0.0, "ln": 36.9}, {"n": "Lewa Wildlife Conservancy", "t": "Conservancy", "c": "KE", "la": 0.2, "ln": 37.42}, {"n": "Meru National Park", "t": "National park", "c": "KE", "la": 0.18, "ln": 38.2}, {"n": "Kora National Park", "t": "National park", "c": "KE", "la": -0.25, "ln": 38.75}, {"n": "Lake Bogoria National Reserve", "t": "Wildlife reserve", "c": "KE", "la": 0.27, "ln": 36.1}, {"n": "Chyulu Hills National Park", "t": "National park", "c": "KE", "la": -2.6, "ln": 37.9}, {"n": "Shimba Hills National Reserve", "t": "Wildlife reserve", "c": "KE", "la": -4.22, "ln": 39.43}, {"n": "Marsabit National Park", "t": "National park", "c": "KE", "la": 2.33, "ln": 37.99}, {"n": "Ruma National Park", "t": "National park", "c": "KE", "la": -0.62, "ln": 34.28}, {"n": "Saiwa Swamp National Park", "t": "National park", "c": "KE", "la": 1.13, "ln": 35.1}, {"n": "Kakamega Forest National Reserve", "t": "Forest reserve", "c": "KE", "la": 0.28, "ln": 34.86}, {"n": "Arabuko Sokoke National Park", "t": "National park", "c": "KE", "la": -3.35, "ln": 39.97}, {"n": "Sibiloi National Park", "t": "National park", "c": "KE", "la": 3.85, "ln": 36.6}, {"n": "Mwea National Reserve", "t": "Wildlife reserve", "c": "KE", "la": -0.75, "ln": 37.65}, {"n": "Serengeti National Park", "t": "National park", "c": "TZ", "la": -2.33, "ln": 34.83}, {"n": "Ngorongoro Conservation Area", "t": "Conservation area", "c": "TZ", "la": -3.2, "ln": 35.5}, {"n": "Tarangire National Park", "t": "National park", "c": "TZ", "la": -3.85, "ln": 36.0}, {"n": "Lake Manyara National Park", "t": "National park", "c": "TZ", "la": -3.5, "ln": 35.77}, {"n": "Ruaha National Park", "t": "National park", "c": "TZ", "la": -7.5, "ln": 34.5}, {"n": "Nyerere National Park (Selous)", "t": "National park", "c": "TZ", "la": -8.1, "ln": 37.9}, {"n": "Mikumi National Park", "t": "National park", "c": "TZ", "la": -7.4, "ln": 37.0}, {"n": "Katavi National Park", "t": "National park", "c": "TZ", "la": -6.9, "ln": 31.2}, {"n": "Mahale Mountains National Park", "t": "National park", "c": "TZ", "la": -6.1, "ln": 29.8}, {"n": "Gombe Stream National Park", "t": "National park", "c": "TZ", "la": -4.67, "ln": 29.63}, {"n": "Arusha National Park", "t": "National park", "c": "TZ", "la": -3.25, "ln": 36.85}, {"n": "Kilimanjaro National Park", "t": "National park", "c": "TZ", "la": -3.07, "ln": 37.35}, {"n": "Saadani National Park", "t": "National park", "c": "TZ", "la": -6.1, "ln": 38.7}, {"n": "Udzungwa Mountains National Park", "t": "National park", "c": "TZ", "la": -7.8, "ln": 36.7}, {"n": "Rubondo Island National Park", "t": "National park", "c": "TZ", "la": -2.28, "ln": 31.83}, {"n": "Kitulo National Park", "t": "National park", "c": "TZ", "la": -9.1, "ln": 33.9}, {"n": "Jozani Chwaka Bay National Park (Zanzibar)", "t": "National park", "c": "TZ", "la": -6.25, "ln": 39.4}];
+var C={UG:["Uganda","#e65100"],RW:["Rwanda","#1565c0"],KE:["Kenya","#6a1b9a"],TZ:["Tanzania","#00838f"]};
+var ORIGINS=[["Kampala, Uganda",0.3476,32.5825],["Entebbe Airport, Uganda",0.0446,32.4435],["Jinja, Uganda",0.4244,33.2041],["Kigali, Rwanda",-1.9441,30.0619],["Nairobi, Kenya",-1.2921,36.8219],["Arusha, Tanzania",-3.3869,36.683],["Dar es Salaam, Tanzania",-6.7924,39.2083],["Mombasa, Kenya",-4.0435,39.6682],["Other place (type it)",null,null]];
+var SAFARI=1.25;
+var SECTORS={
+"Bwindi Impenetrable National Park":[["Buhoma (north)",-1.0507,29.6180],["Ruhija (east)",-1.0150,29.7700],["Rushaga (south)",-1.1700,29.6900],["Nkuringo (south-west)",-1.2500,29.7000]],
+"Queen Elizabeth National Park":[["Mweya peninsula",-0.1900,29.8900],["Ishasha (south)",-0.6700,29.6300],["Kasenyi plains",-0.1000,29.9800],["Kyambura Gorge",-0.3000,30.0700]],
+"Murchison Falls National Park":[["Paraa (Nile ferry)",2.2800,31.5500],["Top of the Falls",2.2767,31.6869]],
+"Kibale National Park":[["Kanyanchu",0.4700,30.3600],["Sebitoli",0.5700,30.4200],["Ngogo",0.5000,30.4200]],
+"Kidepo Valley National Park":[["Apoka",3.8800,33.7700],["Narus Valley",3.9200,33.8500]],
+"Serengeti National Park":[["Seronera (central)",-2.4300,34.8300],["Ndutu (south)",-3.0000,34.9500],["Western Corridor (Grumeti)",-2.1500,34.2000],["Northern Serengeti (Kogatende)",-1.6700,34.7800]],
+"Ngorongoro Conservation Area":[["Crater floor",-3.1700,35.5800],["Olduvai Gorge",-2.9900,35.3500],["Empakaai Crater",-2.9100,35.9000]],
+"Volcanoes National Park":[["Kinigi (park headquarters)",-1.4300,29.5800]]
+};
+var secLayer=null,pin=null,pinMarker=null;
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+
+var street=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"&copy; OpenStreetMap contributors"});
+var sat=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:17,attribution:"Imagery &copy; Esri, Maxar, Earthstar Geographics"});
+var map=L.map("map",{layers:[street],scrollWheelZoom:false}).setView([-1.5,34.5],6);
+L.control.layers({"Street map":street,"Satellite":sat},null,{position:"topright"}).addTo(map);
+L.control.scale().addTo(map);
+map.on("click",function(){map.scrollWheelZoom.enable()});
+
+var on={UG:1,RW:1,KE:1,TZ:1},layer=L.layerGroup().addTo(map),routeLayer=L.layerGroup().addTo(map),q="",ms={};
+function draw(){
+ layer.clearLayers();ms={};
+ var list=PARKS.filter(function(p){return on[p.c]&&(!q||p.n.toLowerCase().indexOf(q)>-1)});
+ list.forEach(function(p){
+  var i=PARKS.indexOf(p);
+  var m=L.circleMarker([p.la,p.ln],{radius:8,color:"#fff",weight:2,fillColor:C[p.c][1],fillOpacity:.95}).addTo(layer);
+  m.bindPopup('<div class="pop"><b>'+esc(p.n)+'</b><span>'+esc(p.t)+', '+C[p.c][0]+'</span><button type="button" data-route="'+i+'">Route to this park</button><a href="get-started.html" target="_top">Plan a trip</a></div>');
+  m.bindTooltip(esc(p.n));ms[i]=m;
+ });
+ $("cnt").textContent=list.length+" of "+PARKS.length+" parks shown";
+ if(q&&list.length){map.fitBounds(L.latLngBounds(list.map(function(p){return[p.la,p.ln]})).pad(.4),{maxZoom:9});if(list.length===1)ms[PARKS.indexOf(list[0])].openPopup()}
+}
+$("chips").innerHTML=Object.keys(C).map(function(k){return'<button type="button" class="chip" data-c="'+k+'" aria-pressed="true"><i style="background:'+C[k][1]+'"></i>'+C[k][0]+'</button>'}).join("");
+$("chips").onclick=function(e){var b=e.target.closest(".chip");if(!b)return;var k=b.dataset.c;on[k]=on[k]?0:1;b.setAttribute("aria-pressed",!!on[k]);draw()};
+$("q").addEventListener("input",function(){q=this.value.trim().toLowerCase();draw()});
+
+$("from").innerHTML=ORIGINS.map(function(o,i){return'<option value="'+i+'">'+esc(o[0])+'</option>'}).join("");
+$("to").innerHTML='<option value="">Choose a park</option>'+PARKS.map(function(p,i){return'<option value="'+i+'">'+esc(p.n)+' ('+C[p.c][0]+')</option>'}).join("");
+$("from").onchange=function(){$("orow").hidden=ORIGINS[this.value][1]!==null;usingGPS=null};
+var usingGPS=null;
+$("loc").onclick=function(){
+ if(!navigator.geolocation){$("res").innerHTML='<p class="err">Your browser cannot share location. Choose a starting place instead.</p>';return}
+ $("res").textContent="Finding your location...";
+ navigator.geolocation.getCurrentPosition(function(pos){usingGPS=[pos.coords.latitude,pos.coords.longitude];$("from").value=ORIGINS.length-1;$("orow").hidden=true;$("res").innerHTML='<p class="note">Using your current location. Now choose a park and press the route button.</p>'},
+  function(){$("res").innerHTML='<p class="err">Location was blocked. Allow it in your browser or choose a starting place.</p>'},{timeout:10000});
+};
+document.addEventListener("click",function(e){var b=e.target.closest("[data-route]");if(!b)return;$("to").value=b.dataset.route;fillSectors();map.closePopup();route()});
+$("go").onclick=route;
+
+function fmt(s){var m=Math.round(s/60),h=Math.floor(m/60),r=m%60;return h?h+" h"+(r?" "+r+" min":""):r+" min"}
+function hav(a,b,c,d){var R=6371,t=Math.PI/180,x=(c-a)*t,y=(d-b)*t,z=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*t)*Math.cos(c*t)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.sqrt(z))}
+async function geocode(t){
+ var r=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ug,rw,ke,tz,bi,cd,ss&q="+encodeURIComponent(t));
+ var j=await r.json();if(!j.length)throw new Error('We could not find "'+t+'". Check the spelling or add the country.');
+ return{n:j[0].display_name.split(",").slice(0,2).join(","),la:+j[0].lat,ln:+j[0].lon};
+}
+async function route(){
+ var res=$("res"),btn=$("go"),ti=$("to").value;
+ if(ti===""){res.innerHTML='<p class="err">Please choose a park.</p>';return}
+ var park=PARKS[ti],o=ORIGINS[$("from").value],from;
+ var sv=$("sec").value,list=SECTORS[park.n]||[],p={n:park.n,la:park.la,ln:park.ln};
+ if(sv==="pin"){if(!pin){res.innerHTML='<p class="err">Click the map to drop your pin first.</p>';return}p.la=pin[0];p.ln=pin[1];p.n=park.n+" (your chosen spot)"}
+ else if(sv!=="c"&&list[sv]){p.la=list[sv][1];p.ln=list[sv][2];p.n=park.n+", "+list[sv][0]}
+ btn.disabled=true;res.textContent="Calculating...";
+ try{
+  if(o[1]!==null){from={n:o[0],la:o[1],ln:o[2]}}
+  else if(usingGPS){from={n:"Your location",la:usingGPS[0],ln:usingGPS[1]}}
+  else{var t=$("other").value.trim();if(!t)throw new Error("Type your starting place, or use your current location.");from=await geocode(t)}
+  routeLayer.clearLayers();
+  L.circleMarker([from.la,from.ln],{radius:9,color:"#111",weight:3,fillColor:"#fff",fillOpacity:1}).bindTooltip(esc(from.n),{permanent:false}).addTo(routeLayer);
+  var km,sec,line=null,approx=false;
+  try{
+   var u="https://router.project-osrm.org/route/v1/driving/"+from.ln+","+from.la+";"+p.ln+","+p.la+"?overview=full&geometries=geojson";
+   var r=await fetch(u),j=await r.json();
+   if(j.code!=="Ok"||!j.routes.length)throw 0;
+   km=j.routes[0].distance/1000;sec=j.routes[0].duration;line=j.routes[0].geometry;
+  }catch(x){approx=true;km=hav(from.la,from.ln,p.la,p.ln)*1.3;sec=km/50*3600}
+  if(line){L.geoJSON(line,{style:{color:"#2e7d32",weight:6,opacity:.9}}).addTo(routeLayer);map.fitBounds(L.geoJSON(line).getBounds().pad(.12))}
+  else{L.polyline([[from.la,from.ln],[p.la,p.ln]],{color:"#2e7d32",weight:4,dashArray:"8 8"}).addTo(routeLayer);map.fitBounds([[from.la,from.ln],[p.la,p.ln]],{padding:[40,40]})}
+  res.innerHTML='<strong>'+esc(from.n)+' to '+esc(p.n)+'</strong><div class="row"><div class="box"><b>'+Math.round(km)+' km</b><span>'+(approx?"Estimated distance":"Driving distance")+'</span></div><div class="box"><b>'+fmt(sec)+'</b><span>Drive time</span></div><div class="box"><b>~'+fmt(sec*SAFARI)+'</b><span>Safari vehicle</span></div></div>'+
+   '<p class="note">'+(approx?"The route service did not respond, so this is an estimate from straight-line distance. Try again shortly. ":"")+'Safari estimate adds about 25% for park roads, stops and traffic. Some parks need a boat or flight for part of the trip. <a href="get-started.html" target="_top">Request a custom quote</a>.</p>';
+ }catch(e){res.innerHTML='<p class="err">'+esc(e.message||"Something went wrong. Please try again.")+'</p>'}
+ btn.disabled=false;
+}
+
+function curPark(){var v=$("to").value;return v===""?null:PARKS[v]}
+function fillSectors(){
+ var p=curPark(),row=$("srow");
+ if(secLayer){secLayer.clearLayers()}else{secLayer=L.layerGroup().addTo(map)}
+ if(pinMarker){map.removeLayer(pinMarker);pinMarker=null}pin=null;
+ if(!p){row.hidden=true;return}
+ var list=SECTORS[p.n]||[];
+ $("sec").innerHTML='<option value="c">Park centre (default)</option>'+list.map(function(x,i){return'<option value="'+i+'">'+esc(x[0])+'</option>'}).join("")+'<option value="pin">Choose my own spot on the map</option>';
+ $("shint").textContent=list.length?"Pick a sector, or drop your own pin anywhere in the park.":"Pick the park centre, or drop your own pin anywhere in the park.";
+ row.hidden=false;
+ list.forEach(function(x,i){
+  var m=L.circleMarker([x[1],x[2]],{radius:6,color:"#111",weight:2,fillColor:"#ffd54f",fillOpacity:1}).addTo(secLayer);
+  m.bindTooltip(esc(x[0]),{permanent:map.getZoom()>=9,direction:"top"});
+  m.on("click",function(){$("sec").value=i});
+ });
+ map.setView([p.la,p.ln],9);
+}
+$("to").addEventListener("change",fillSectors);
+$("sec").addEventListener("change",function(){
+ if(this.value==="pin")$("shint").textContent="Now click the map where you want to go.";
+});
+map.on("click",function(e){
+ if($("sec").value!=="pin")return;
+ pin=[e.latlng.lat,e.latlng.lng];
+ if(pinMarker)map.removeLayer(pinMarker);
+ pinMarker=L.circleMarker(e.latlng,{radius:8,color:"#fff",weight:3,fillColor:"#d81b60",fillOpacity:1}).addTo(map).bindTooltip("Your chosen spot");
+ $("shint").textContent="Spot set. Press the route button, or click again to move it.";
+});
+draw();
 </script>
-<script src="pd-data.js"></script>
-<script src="pd-core.js"></script>
-<script>
-(function(){
- var cc=new URLSearchParams(location.search).get('c')||'all',q='',all=[];
- function img(d){return d.img?PD.img(d.img,800):d.fallback}
- function card(d,i){return '<a class="dc pd-rv" style="transition-delay:'+(i%6)*60+'ms" href="destination-detail.html?d='+encodeURIComponent(d.slug)+'" aria-label="'+PD.esc(d.name)+', read more"><div class="im" style="background-image:url(\''+PD.esc(img(d))+'\')"></div><div class="fl">'+PD.flag(d.cc,24)+'<span translate="no">'+PD.esc(d.country)+'</span></div><div class="bd"><small>'+PD.esc(d.tag||'')+'</small><h3>'+PD.esc(d.name)+'</h3><p>'+PD.esc(d.summary||'')+'</p><div class="wl">'+(d.animals||[]).slice(0,3).map(function(a){return '<i>'+PD.esc(a.replace(/ \(.*\)$/,''))+'</i>'}).join('')+((d.animals||[]).length>3?'<i class="mr">+'+((d.animals||[]).length-3)+' more</i>':'')+'</div><span class="more">Read more &rarr;</span></div></a>'}
- function draw(){
-  var l=all.filter(function(d){return(cc==='all'||d.cc===cc)&&(!q||(d.name+' '+d.tag+' '+d.summary+' '+(d.activities||[]).join(' ')+' '+(d.highlights||[]).join(' ')+' '+(d.animals||[]).join(' ')).toLowerCase().indexOf(q)>-1)});
-  PD.$('#grid').innerHTML=l.map(card).join('');PD.$('#none').hidden=!!l.length;PD.$('#count').textContent=l.length+' destination'+(l.length===1?'':'s');PD.reveal(PD.$('#grid'));
-  PD.$$('.chip').forEach(function(c){c.classList.toggle('on',c.dataset.c===cc)});
- }
- PD.destinations().then(function(d){all=d;
-  var cs=[['all','All countries']].concat(PD.data.countries.map(function(c){return[c.cc,c.name]}));
-  PD.$('#chips').innerHTML=cs.map(function(c){return '<button type="button" class="chip" data-c="'+c[0]+'">'+(c[0]==='all'?'':'<span translate="no">'+PD.flag(c[0],24)+'</span>')+PD.esc(c[1])+'</button>'}).join('');
-  PD.$('#chips').onclick=function(e){var b=e.target.closest('.chip');if(!b)return;cc=b.dataset.c;history.replaceState(null,'',cc==='all'?location.pathname:'?c='+cc);draw()};
-  draw()},function(){PD.$('#count').textContent='Could not load destinations. Please refresh.'});
- PD.$('#q').addEventListener('input',function(){q=this.value.trim().toLowerCase();draw()});
- document.addEventListener('scroll',function(){var b=PD.$('.ph .bg');if(b&&scrollY<900)b.style.transform='translateY('+(scrollY*.18)+'px) scale(1.04)'},{passive:true});
-})();
-</script>
-<script src="bv-ai.js"></script>
-<script src="pd-brand.js" defer></script>
 </body>
 </html>
