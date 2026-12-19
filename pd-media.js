@@ -1,4 +1,4 @@
-/* pd-media.js - Pearl Dreams Safaris
+/* pd-media.js - Pearl Dreams Safaris (v2)
  * Makes every photo and video format upload and play on every browser/phone.
  *
  * Add this ONE line just before </body> on every page that shows or uploads media
@@ -9,12 +9,23 @@
  *  1. PLAYING: any Cloudinary video is delivered as H.264 + AAC MP4 (fixes "sound only, no picture"
  *     caused by iPhone HEVC/H.265 .mov/.mp4 files). If that ever fails it falls back to the original file.
  *  2. PHOTOS: HEIC/HEIF/TIFF/BMP/AVIF/etc. are delivered as JPG so every browser can show them.
- *  3. UPLOADING: file pickers accept every photo/video extension, and uploads are sent to Cloudinary's
- *     "auto" endpoint so any file type is accepted whichever section it is chosen in.
+ *  3. UPLOADING: file pickers accept every photo/video extension. Small files go to Cloudinary's "auto"
+ *     endpoint. Big files are sent in pieces to the endpoint that matches the file (video or image).
  *  4. Works for content added later (lists, lightboxes, modals) and for pages whose code we don't edit.
+ *
+ * Settings (all optional, put BEFORE this script tag):
+ *   <script>
+ *     window.PD_MAX_IMAGE_MB = 10;    // your Cloudinary plan's photo limit (Free 10, Plus 20, Advanced 40). 0 = don't check
+ *     window.PD_MAX_VIDEO_MB = 100;   // your plan's video limit (Free 100, Plus 2000, Advanced 4000). 0 = don't check
+ *     window.PD_MEDIA_SKIP_UPLOADS = true;  // use on a page that already does its own chunked uploads (upload-media.html)
+ *   </script>
  */
 (function () {
   "use strict";
+
+  var MAX_IMG_MB = Number(window.PD_MAX_IMAGE_MB) || 0;
+  var MAX_VID_MB = Number(window.PD_MAX_VIDEO_MB) || 0;
+  var SKIP_UPLOADS = window.PD_MEDIA_SKIP_UPLOADS === true || document.documentElement.hasAttribute("data-pd-own-uploader");
 
   var CLD = /^https?:\/\/res\.cloudinary\.com\/[^\/]+\/(image|video|raw)\/upload\//i;
   var WEB_IMG = /^(jpe?g|png|gif|webp|svg)$/i;
@@ -29,7 +40,7 @@
     return q < 0 ? [u, ""] : [u.slice(0, q), u.slice(q)];
   }
   function extOf(b) {
-    var m = b.match(/\.([a-z0-9]+)$/i);
+    var m = String(b || "").match(/\.([a-z0-9]+)$/i);
     return m ? m[1] : "";
   }
 
@@ -134,8 +145,15 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 
-  /* ---------- uploads: accept every type ---------- */
+  /* ---------- uploads ---------- */
   var UP = /api\.cloudinary\.com\/v1_1\/[^\/]+\/(image|video)\/upload/i;
+
+  function kindOf(file) {
+    var e = extOf(file && file.name), t = (file && file.type) || "";
+    if (t.indexOf("video/") === 0 || VID_EXT.test(e)) return "video";
+    if (t.indexOf("image/") === 0 || IMG_EXT.test(e)) return "image";
+    return "auto";
+  }
 
   function tagBody(body) {
     try {
@@ -152,24 +170,51 @@
 
   var xo = XMLHttpRequest.prototype.open, xs = XMLHttpRequest.prototype.send;
 
-  /* ---------- big files: chunked upload (6 MB pieces, each retried up to 4 times) ---------- */
   var CHUNK = 6 * 1024 * 1024;   // Cloudinary needs 5 MB minimum per piece (the last one may be smaller)
   var BIG = 8 * 1024 * 1024;     // files larger than this are sent in pieces
 
   function def(x, name, val) {
     try { Object.defineProperty(x, name, { value: val, configurable: true }); } catch (e) {}
   }
+  function fire(target, type, init) {
+    try { target.dispatchEvent(new ProgressEvent(type, init || {})); } catch (e) {}
+  }
+  // Finish a request ourselves. dispatchEvent reaches onload=... handlers AND addEventListener listeners.
   function finish(xhr, status, text) {
     def(xhr, "readyState", 4); def(xhr, "status", status);
     def(xhr, "responseText", text); def(xhr, "response", text);
-    if (typeof xhr.onload === "function") xhr.onload({ type: "load" });
+    fire(xhr, "readystatechange");
+    fire(xhr, "load");
+    fire(xhr, "loadend");
   }
   function fail(xhr) {
-    if (typeof xhr.onerror === "function") xhr.onerror({ type: "error" });
+    def(xhr, "readyState", 4); def(xhr, "status", 0);
+    fire(xhr, "readystatechange");
+    fire(xhr, "error");
+    fire(xhr, "loadend");
+  }
+  function reject(xhr, message) {
+    var body = JSON.stringify({ error: { message: message } });
+    setTimeout(function () { finish(xhr, 400, body); }, 0);
+  }
+
+  function limitMessage(file) {
+    var k = kindOf(file), mb = file.size / 1048576;
+    if (k === "video" && MAX_VID_MB && mb > MAX_VID_MB)
+      return "This video is " + Math.round(mb) + " MB. Your Cloudinary plan allows " + MAX_VID_MB + " MB per video. Upgrade the plan or compress the video first.";
+    if (k === "image" && MAX_IMG_MB && mb > MAX_IMG_MB)
+      return "This photo is " + mb.toFixed(1) + " MB. Your Cloudinary plan allows " + MAX_IMG_MB + " MB per photo. Resize it or upgrade the plan.";
+    return "";
+  }
+
+  // Big files go to the endpoint that matches the file, not "auto"
+  function typedUrl(url, file) {
+    var k = kindOf(file);
+    return k === "auto" ? url : url.replace(/\/(auto|image|video)\/upload/i, "/" + k + "/upload");
   }
 
   function chunked(xhr, fd, file) {
-    var url = xhr._pdUrl, size = file.size, start = 0, aborted = false;
+    var url = typedUrl(xhr._pdUrl, file), size = file.size, start = 0, aborted = false;
     var uid = Date.now().toString(36) + Math.random().toString(36).slice(2);
     xhr.abort = function () { aborted = true; };
 
@@ -177,7 +222,7 @@
       if (aborted) return;
       var end = Math.min(start + CHUNK, size), f = new FormData();
       fd.forEach(function (v, k) { if (k !== "file") f.append(k, v); });
-      f.append("file", file.slice(start, end), file.name || "video");
+      f.append("file", file.slice(start, end), file.name || "upload");
 
       var x = new XMLHttpRequest();
       xo.call(x, "POST", url, true);
@@ -185,9 +230,7 @@
       x.setRequestHeader("Content-Range", "bytes " + start + "-" + (end - 1) + "/" + size);
       x.timeout = 300000;
       x.upload.onprogress = function (e) {
-        if (e.lengthComputable && xhr.upload && typeof xhr.upload.onprogress === "function") {
-          xhr.upload.onprogress({ lengthComputable: true, loaded: start + e.loaded, total: size });
-        }
+        if (e.lengthComputable) fire(xhr.upload, "progress", { lengthComputable: true, loaded: start + e.loaded, total: size });
       };
       function retry() {
         if (aborted) return;
@@ -208,37 +251,43 @@
     next(1);
   }
 
-  XMLHttpRequest.prototype.open = function (method, url) {
-    var a = arguments;
-    if (typeof url === "string" && UP.test(url)) {
-      a[1] = url.replace(/\/(image|video)\/upload/i, "/auto/upload");
-      this._pdCld = true;
-      this._pdUrl = a[1];
-    }
-    return xo.apply(this, a);
-  };
-  XMLHttpRequest.prototype.send = function (body) {
-    if (this._pdCld) {
-      tagBody(body);
-      try {
-        var f = body instanceof FormData ? body.get("file") : null;
-        if (f && f.size > BIG) return chunked(this, body, f);
-      } catch (e) {}
-      try { if (!this.timeout || this.timeout < 900000) this.timeout = 900000; } catch (e) {}
-    }
-    return xs.call(this, body);
-  };
-
-  if (window.fetch) {
-    var of = window.fetch;
-    window.fetch = function (url, opts) {
+  if (!SKIP_UPLOADS) {
+    XMLHttpRequest.prototype.open = function (method, url) {
+      var a = arguments;
       if (typeof url === "string" && UP.test(url)) {
-        url = url.replace(/\/(image|video)\/upload/i, "/auto/upload");
-        if (opts) tagBody(opts.body);
+        a[1] = url.replace(/\/(image|video)\/upload/i, "/auto/upload");
+        this._pdCld = true;
+        this._pdUrl = a[1];
       }
-      return of.call(this, url, opts);
+      return xo.apply(this, a);
     };
+    XMLHttpRequest.prototype.send = function (body) {
+      if (this._pdCld) {
+        tagBody(body);
+        try {
+          var f = body instanceof FormData ? body.get("file") : null;
+          if (f && f.size) {
+            var msg = limitMessage(f);
+            if (msg) return reject(this, msg);
+            if (f.size > BIG) return chunked(this, body, f);
+          }
+        } catch (e) {}
+        try { if (!this.timeout || this.timeout < 900000) this.timeout = 900000; } catch (e) {}
+      }
+      return xs.call(this, body);
+    };
+
+    if (window.fetch) {
+      var of = window.fetch;
+      window.fetch = function (url, opts) {
+        if (typeof url === "string" && UP.test(url)) {
+          url = url.replace(/\/(image|video)\/upload/i, "/auto/upload");
+          if (opts) tagBody(opts.body);
+        }
+        return of.call(this, url, opts);
+      };
+    }
   }
 
-  window.pdMedia = { image: fixImageUrl, video: fixVideoUrl };
+  window.pdMedia = { version: 2, image: fixImageUrl, video: fixVideoUrl };
 })();
