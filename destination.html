@@ -137,17 +137,18 @@ async function route(){
   else{var t=$("other").value.trim();if(!t)throw new Error("Type your starting place, or use your current location.");from=await geocode(t)}
   routeLayer.clearLayers();
   L.circleMarker([from.la,from.ln],{radius:9,color:"#111",weight:3,fillColor:"#fff",fillOpacity:1}).bindTooltip(esc(from.n),{permanent:false}).addTo(routeLayer);
-  var km,sec,line=null,approx=false;
-  try{
-   var u="https://router.project-osrm.org/route/v1/driving/"+from.ln+","+from.la+";"+p.ln+","+p.la+"?overview=full&geometries=geojson";
-   var r=await fetch(u),j=await r.json();
-   if(j.code!=="Ok"||!j.routes.length)throw 0;
-   km=j.routes[0].distance/1000;sec=j.routes[0].duration;line=j.routes[0].geometry;
-  }catch(x){approx=true;km=hav(from.la,from.ln,p.la,p.ln)*1.3;sec=km/50*3600}
-  if(line){L.geoJSON(line,{style:{color:"#2e7d32",weight:6,opacity:.9}}).addTo(routeLayer);map.fitBounds(L.geoJSON(line).getBounds().pad(.12))}
-  else{L.polyline([[from.la,from.ln],[p.la,p.ln]],{color:"#2e7d32",weight:4,dashArray:"8 8"}).addTo(routeLayer);map.fitBounds([[from.la,from.ln],[p.la,p.ln]],{padding:[40,40]})}
-  res.innerHTML='<strong>'+esc(from.n)+' to '+esc(p.n)+'</strong><div class="row"><div class="box"><b>'+Math.round(km)+' km</b><span>'+(approx?"Estimated distance":"Driving distance")+'</span></div><div class="box"><b>'+fmt(sec)+'</b><span>Drive time</span></div><div class="box"><b>~'+fmt(sec*SAFARI)+'</b><span>Safari vehicle</span></div></div>'+
-   '<p class="note">'+(approx?"The route service did not respond, so this is an estimate from straight-line distance. Try again shortly. ":"")+'Safari estimate adds about 25% for park roads, stops and traffic. Some parks need a boat or flight for part of the trip. <a href="get-started.html" target="_top">Request a custom quote</a>.</p>';
+  var u="https://router.project-osrm.org/route/v1/driving/"+from.ln+","+from.la+";"+p.ln+","+p.la+"?overview=full&geometries=geojson";
+  var r=await fetch(u);if(!r.ok)throw new Error("The route service did not respond. Please try again in a moment.");
+  var j=await r.json();
+  if(j.code!=="Ok"||!j.routes.length)throw new Error("No driving route was found to this point. It may need a boat or flight, or the pin is too far from any road.");
+  var km=j.routes[0].distance/1000,sec=j.routes[0].duration,line=j.routes[0].geometry;
+  var snap=j.waypoints&&j.waypoints[1]?j.waypoints[1].distance:0;
+  var straight=hav(from.la,from.ln,p.la,p.ln);
+  L.geoJSON(line,{style:{color:"#2e7d32",weight:6,opacity:.9}}).addTo(routeLayer);
+  map.fitBounds(L.geoJSON(line).getBounds().pad(.12));
+  res.innerHTML='<strong>'+esc(from.n)+' to '+esc(p.n)+'</strong><div class="row"><div class="box"><b>'+km.toFixed(1)+' km</b><span>Road distance</span></div><div class="box"><b>'+fmt(sec)+'</b><span>Drive time</span></div><div class="box"><b>'+straight.toFixed(1)+' km</b><span>Straight line</span></div></div>'+
+   (snap>500?'<p class="note"><b>Note:</b> the nearest road is '+(snap/1000).toFixed(1)+' km from this point, so the road distance stops there. Park tracks and trails are not included.</p>':'')+
+   '<p class="note">Distance follows the real road network from OpenStreetMap. The drive time is calculated from road types and speed limits, so it does not include traffic, border queues, rain, ferries or slow park tracks. <a href="get-started.html" target="_top">Ask us for the exact transfer time</a>.</p>';
  }catch(e){res.innerHTML='<p class="err">'+esc(e.message||"Something went wrong. Please try again.")+'</p>'}
  btn.disabled=false;
 }
