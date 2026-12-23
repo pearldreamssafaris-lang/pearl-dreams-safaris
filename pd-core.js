@@ -356,7 +356,7 @@
   PD.testimonials = function () {
     return PD.once('testi', function () {
       var out = [];
-      var a = PD.docs('testimonials', { where: ['status', '==', 'approved'] }).then(function (rows) { rows.forEach(function (r) { if (r.text) out.push({ id: r.id, name: r.name || 'Guest', country: r.country || '', trip: r.trip || '', rating: Math.max(1, Math.min(5, parseInt(r.rating, 10) || 5)), text: r.text, photo: r.photo || '', ts: PD.tsms(r.createdAt), featured: !!r.featured }); }); }, function () { });
+      var a = PD.docs('testimonials', { where: ['status', '==', 'approved'] }).then(function (rows) { rows.forEach(function (r) { var media = r.photo || '', video = r.mediaType === 'video' || media.indexOf('/video/upload/') !== -1; if (r.text || media) out.push({ id: r.id, name: r.name || 'Guest', country: r.country || '', trip: r.trip || '', rating: Math.max(1, Math.min(5, parseInt(r.rating, 10) || 5)), text: r.text || (video ? 'Video testimonial' : 'Photo testimonial'), photo: video ? '' : media, mediaType: video ? 'video' : (media ? 'image' : ''), ts: PD.tsms(r.createdAt), featured: !!r.featured }); }); }, function () { });
       var b = PD.docs('reviews').then(function (rows) { rows.forEach(function (r) { var t = String(r.comment || r.text || '').trim(); if (t && r.name && !r.hidden) out.push({ id: 'r' + r.id, name: r.name, country: '', trip: '', rating: Math.max(1, Math.min(5, parseInt(r.rating, 10) || 5)), text: t, photo: '', ts: PD.tsms(r.createdAt) }); }); }, function () { });
       return Promise.all([a, b]).then(function () { return out.sort(function (x, y) { return (y.featured ? 1 : 0) - (x.featured ? 1 : 0) || y.ts - x.ts; }); });
     });
