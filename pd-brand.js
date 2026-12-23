@@ -1,19 +1,21 @@
 /* Pearl Dreams Safaris - social icons + payment methods strip (added above the footer on every public page).
-   EDIT THE FIVE SOCIAL LINKS HERE. Leave url as '#' until you have the real link. */
+   EDIT THE SIX SOCIAL LINKS HERE. Leave url as '#' until you have the real link. */
 (function () {
   var SOCIAL = [
     { name: 'Facebook',  url: 'https://www.facebook.com/share/18U9PJ6kcF/?mibextid=wwXIfr' },
     { name: 'Instagram', url: 'https://www.instagram.com/brendava_tours_and_travel' },
-    { name: 'TikTok',    url: 'www.tiktok.com/@pearldremssafaris' },
+    { name: 'TikTok',    url: 'https://www.tiktok.com/@pearldremssafaris' },
     { name: 'YouTube',   url: 'https://youtube.com/@pearldreamssafaris?si=fwEO5GNNVRMF6XxR' },
-    { name: 'WhatsApp',  url: 'https://wa.me/256762584996' }
+    { name: 'WhatsApp',  url: 'https://wa.me/256762584996' },
+    { name: 'LinkedIn',  url: 'https://www.linkedin.com/in/pearl-dreams-safaris-832976454?utm_source=share_via&utm_content=profile&utm_medium=member_ios' }
   ];
   var G = {
     Facebook: '<path fill="currentColor" d="M14 8h2.5V5H14c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h2.4l.6-3H13V9c0-.6.4-1 1-1z"/>',
     Instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/>',
     TikTok: '<path fill="currentColor" d="M16 3c.3 2.2 1.6 3.7 4 4v3c-1.5 0-2.8-.4-4-1.2V15a6 6 0 1 1-6-6v3.2a2.9 2.9 0 1 0 3 2.9V3z"/>',
     YouTube: '<rect x="2" y="5" width="20" height="14" rx="4.5" fill="currentColor"/><path d="M10 9l5.2 3L10 15z" fill="#14231a"/>',
-    WhatsApp: '<path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path fill="currentColor" d="M9 8.5c.2 2.8 2.7 5.3 5.5 5.5l1.2-1.2-1.8-1-.8.7c-1-.4-1.9-1.3-2.3-2.3l.7-.8-1-1.8z"/>'
+    WhatsApp: '<path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path fill="currentColor" d="M9 8.5c.2 2.8 2.7 5.3 5.5 5.5l1.2-1.2-1.8-1-.8.7c-1-.4-1.9-1.3-2.3-2.3l.7-.8-1-1.8z"/>',
+    LinkedIn: '<path fill="currentColor" d="M4 9h3.5v11H4zM5.75 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.3v1.6c.6-1 1.9-1.9 3.6-1.9 3 0 3.6 2 3.6 4.6V20H17v-6c0-1.3-.1-2.7-1.7-2.7s-1.8 1.2-1.8 2.6V20H10z"/>'
   };
   var PAY = [
     ['Visa', '<rect width="64" height="40" rx="6" fill="#fff"/><text x="32" y="27" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="900" font-style="italic" fill="#1A1F71">VISA</text>'],
