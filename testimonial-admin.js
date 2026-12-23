@@ -7,9 +7,9 @@
   const filter = root.querySelector('[data-filter]');
   const cfg = window.TESTIMONIAL_CONFIG;
   let rows = [], unsubscribe = null;
-  const allowedEmail = 'pearldreamssafaris@gmail.com';
+  const allowedUid = '5CKnBWXW2UccH7vm1aoX4vSdEHr2';
   function notify(text) { message.textContent = text; }
-  function authorized(user) { return user && user.emailVerified && (user.email || '').toLowerCase() === allowedEmail; }
+  function authorized(user) { return user && user.uid === allowedUid; }
   function safeMedia(url) {
     try { const u = new URL(url); return u.protocol === 'https:' && u.hostname === 'res.cloudinary.com' && u.pathname.startsWith('/' + cfg.cloudName + '/'); }
     catch (_) { return false; }
@@ -39,7 +39,7 @@
         button.addEventListener('click', async () => {
           button.disabled = true;
           try {
-            if (!authorized(firebase.auth().currentUser)) throw new Error('Sign in with the verified admin account.');
+            if (!authorized(firebase.auth().currentUser)) throw new Error('Sign in with the authorized admin account.');
             await firebase.firestore().collection('testimonials').doc(r.id).update({status, moderatedAt: firebase.firestore.FieldValue.serverTimestamp(), moderatedBy: firebase.auth().currentUser.uid});
             notify('Testimonial ' + status + '.');
           } catch (e) { notify('Could not update: ' + e.message); }
@@ -57,11 +57,16 @@
   firebase.auth().onAuthStateChanged(user => {
     if (unsubscribe) { unsubscribe(); unsubscribe = null; }
     rows = []; list.replaceChildren();
-    if (!authorized(user)) { notify('Sign in with the verified admin account to review submissions.'); return; }
+    if (!authorized(user)) { notify('Sign in with the authorized admin account to review submissions.'); return; }
     notify('Loading submissions…');
     unsubscribe = firebase.firestore().collection('testimonials').limit(500).onSnapshot(snap => {
-      rows = snap.docs.map(d => ({...d.data(), id: d.id})).sort((a,b) => (b.createdAt?.toMillis?.() || Number(b.createdAt) || 0) - (a.createdAt?.toMillis?.() || Number(a.createdAt) || 0));
+      rows = snap.docs.map(d => {
+        const r = d.data();
+        const s = String(r.status || 'pending').trim().toLowerCase();
+        const status = s === 'approved' ? 'approved' : (s === 'rejected' || s === 'hidden' ? 'rejected' : 'pending');
+        return {...r, status, id: d.id};
+      }).sort((a,b) => (b.createdAt?.toMillis?.() || Number(b.createdAt) || 0) - (a.createdAt?.toMillis?.() || Number(a.createdAt) || 0));
       render();
-    }, e => notify('Could not load testimonials: ' + e.message));
+    }, e => notify('Could not load testimonials from Firestore: ' + e.message + '. Check the published rules and signed-in admin account.'));
   });
 })();
