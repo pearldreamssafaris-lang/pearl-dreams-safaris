@@ -11,11 +11,11 @@
   ];
   /* PARTNERS: list only organisations you are really registered, licensed or listed with. To remove one, delete its line. Replace a url with your own listing page if you have one. */
   var PARTNERS = [
-    { name: 'Uganda Wildlife Authority', url: 'https://ugandawildlife.org/', logo: '/partners/uwa.png' },
-    { name: 'Uganda Tourism Board',      url: 'https://utb.go.ug/', logo: '/partners/utb.png' },
+    { name: 'Uganda Wildlife Authority', url: 'https://ugandawildlife.org/', logo: 'https://ugandawildlife.org/wp-content/uploads/2022/05/logo-whitwbg-2.svg' },
+    { name: 'Uganda Tourism Board',      url: 'https://utb.go.ug/', logo: 'https://utb.go.ug/wp-content/uploads/2024/05/UTB_Logo_No_Background-300x110.webp' },
     { name: 'GetYourGuide',              url: 'https://www.getyourguide.com/', logo: '/partners/getyourguide.png' },
-    { name: 'Viator',                    url: 'https://www.viator.com/', logo: '/partners/viator.png' }
-    ,{ name: 'Association of Uganda Tour Operators', url: 'https://ugandatouroperators.org/', logo: '/partners/auto.png' }
+    { name: 'Viator',                    url: 'https://www.viator.com/', logo: 'https://cache.vtrcdn.com/orion/images/logos/logo-viator-facebook.webp' }
+    ,{ name: 'Association of Uganda Tour Operators', url: 'https://ugandatouroperators.org/', logo: 'https://ugandatouroperators.org/wp-content/uploads/2022/12/autologo.png' }
     ,{ name: 'Tripadvisor',    url: 'https://www.tripadvisor.com/', logo: '/partners/tripadvisor.png' }
     ,{ name: 'SafariBookings', url: 'https://www.safaribookings.com/', logo: '/partners/safaribookings.png' }
     ,{ name: 'WeTravel',       url: 'https://www.wetravel.com/', logo: '/partners/wetravel.png' }
