@@ -1,0 +1,35 @@
+// Insert this match block inside your existing
+// match /databases/{database}/documents { ... } block.
+// Keep your other collection rules. Change the email and cloud name if needed.
+match /testimonials/{id} {
+  function testimonialAdmin() {
+    return request.auth != null
+      && request.auth.token.get('email_verified', false) == true
+      && request.auth.token.get('email', '') == 'pearldreamssafaris@gmail.com';
+  }
+  function shortString(value, max) {
+    return value is string && value.size() <= max;
+  }
+  function validMedia(d) {
+    return (d.photo == '' && d.mediaType == '' && d.mediaPublicId == '')
+      || (d.mediaType in ['image', 'video']
+        && d.photo is string
+        && d.photo.matches('https://res[.]cloudinary[.]com/jhxsn43g/(image|video)/upload/.*')
+        && shortString(d.mediaPublicId, 300) && d.mediaPublicId.size() > 0);
+  }
+  allow read: if testimonialAdmin() || resource.data.status == 'approved';
+  allow create: if request.auth != null
+    && request.resource.data.keys().hasOnly(['name','country','trip','rating','text','photo','mediaType','mediaPublicId','status','uid','consent','createdAt'])
+    && request.resource.data.uid == request.auth.uid
+    && request.resource.data.status == 'pending'
+    && request.resource.data.consent == true
+    && request.resource.data.createdAt == request.time
+    && shortString(request.resource.data.name, 80) && request.resource.data.name.size() > 0
+    && shortString(request.resource.data.country, 60)
+    && shortString(request.resource.data.trip, 100)
+    && request.resource.data.rating is int && request.resource.data.rating >= 1 && request.resource.data.rating <= 5
+    && shortString(request.resource.data.text, 1200)
+    && (request.resource.data.text.size() >= 15 || request.resource.data.photo != '')
+    && validMedia(request.resource.data);
+  allow update, delete: if testimonialAdmin();
+}
