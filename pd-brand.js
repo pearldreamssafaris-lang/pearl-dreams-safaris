@@ -11,14 +11,14 @@
   ];
   /* PARTNERS: list only organisations you are really registered, licensed or listed with. To remove one, delete its line. Replace a url with your own listing page if you have one. */
   var PARTNERS = [
-    { name: 'Uganda Wildlife Authority', url: 'https://ugandawildlife.org/' },
-    { name: 'Uganda Tourism Board',      url: 'https://utb.go.ug/' },
-    { name: 'GetYourGuide',              url: 'https://www.getyourguide.com/' },
-    { name: 'Viator',                    url: 'https://www.viator.com/' }
-    ,{ name: 'Association of Uganda Tour Operators', url: 'https://ugandatouroperators.org/' }
-    ,{ name: 'Tripadvisor',    url: 'https://www.tripadvisor.com/' }
-    ,{ name: 'SafariBookings', url: 'https://www.safaribookings.com/' }
-    ,{ name: 'WeTravel',       url: 'https://www.wetravel.com/' }
+    { name: 'Uganda Wildlife Authority', url: 'https://ugandawildlife.org/', logo: '/partners/uwa.png' },
+    { name: 'Uganda Tourism Board',      url: 'https://utb.go.ug/', logo: '/partners/utb.png' },
+    { name: 'GetYourGuide',              url: 'https://www.getyourguide.com/', logo: '/partners/getyourguide.png' },
+    { name: 'Viator',                    url: 'https://www.viator.com/', logo: '/partners/viator.png' }
+    ,{ name: 'Association of Uganda Tour Operators', url: 'https://ugandatouroperators.org/', logo: '/partners/auto.png' }
+    ,{ name: 'Tripadvisor',    url: 'https://www.tripadvisor.com/', logo: '/partners/tripadvisor.png' }
+    ,{ name: 'SafariBookings', url: 'https://www.safaribookings.com/', logo: '/partners/safaribookings.png' }
+    ,{ name: 'WeTravel',       url: 'https://www.wetravel.com/', logo: '/partners/wetravel.png' }
   ];
   var G = {
     Facebook: '<path fill="currentColor" d="M14 8h2.5V5H14c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h2.4l.6-3H13V9c0-.6.4-1 1-1z"/>',
@@ -44,8 +44,8 @@
     '.pdb-s:hover{background:#d7b45a;color:#14231a;transform:translateY(-2px)}.pdb-s svg{width:22px;height:22px}' +
     '.pdb-p{display:block;width:64px;height:40px;border-radius:6px;box-shadow:0 0 0 1px rgba(255,255,255,.18)}' +
     '.pdb-partners{flex-basis:100%}' +
-    '.pdb-l{display:inline-block;padding:10px 16px;border:1.5px solid rgba(215,180,90,.7);border-radius:6px;color:#f5f0dc;text-decoration:none;font-size:.85rem;font-weight:600}' +
-    '.pdb-l:hover{background:#d7b45a;color:#14231a}' +
+    '.pdb-l{display:flex;align-items:center;justify-content:center;min-width:120px;height:56px;padding:6px 14px;background:#fff;border:1.5px solid rgba(215,180,90,.7);border-radius:6px;color:#14231a;text-decoration:none;font-size:.85rem;font-weight:600}' +
+    '.pdb-l:hover{box-shadow:0 0 0 2px #d7b45a}.pdb-l img{max-height:40px;max-width:130px;object-fit:contain}' +
     '.pdb-note{margin:10px 0 0;font-size:.78rem;opacity:.65}' +
     '@media(max-width:640px){.pdb-in{flex-direction:column;align-items:flex-start}}';
   function build() {
@@ -59,7 +59,7 @@
       return '<svg class="pdb-p" viewBox="0 0 64 40" role="img" aria-label="' + p[0] + '"><title>' + p[0] + '</title>' + p[1] + '</svg>';
     }).join('');
     var partners = PARTNERS.map(function (p) {
-      return '<a class="pdb-l" href="' + p.url + '" target="_blank" rel="noopener">' + p.name + '</a>';
+      return '<a class="pdb-l" href="' + p.url + '" target="_blank" rel="noopener" title="' + p.name + '"><img src="' + p.logo + '" alt="' + p.name + '" onerror="this.replaceWith(this.alt)"></a>';
     }).join('');
     var d = document.createElement('section'); d.id = 'pdBrand'; d.className = 'pdb';
     d.innerHTML = '<div class="pdb-in"><div><h4>Follow Pearl Dreams Safaris</h4><div class="pdb-row">' + soc + '</div></div>' +
