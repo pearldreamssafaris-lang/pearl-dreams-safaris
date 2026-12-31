@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Primary SEO -->
+<title>East Africa Safari Tours: Featured Trips | Pearl Dreams</title>
+<meta name="description" content="Featured East Africa safari tours including Uganda: gorilla trekking, Murchison Falls, Serengeti, Maasai Mara and multi-country adventures.">
+<meta name="keywords" content="Uganda safari, gorilla trekking, East Africa safari packages, Murchison Falls tour, Serengeti safari, Maasai Mara safari, Rwanda gorilla trek, Pearl Dreams Safaris, Kampala safari company, multi country safari East Africa">
+<meta name="author" content="Pearl Dreams Safaris">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="East Africa Safari Tours: Featured Trips | Pearl Dreams">
+<meta property="og:description" content="Featured East Africa safari tours including Uganda: gorilla trekking, Murchison Falls, Serengeti, Maasai Mara and multi-country adventures.">
+<meta property="og:image" content="https://www.pearldreamssafaris.com/og-pearl-dreams.png">
+<meta property="og:url" content="https://www.pearldreamssafaris.com/featuredtrips.html">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="East Africa Safari Tours: Featured Trips | Pearl Dreams">
+<meta name="twitter:description" content="Featured East Africa safari tours including Uganda: gorilla trekking, Murchison Falls, Serengeti, Maasai Mara and multi-country adventures.">
+
+<!-- Canonical -->
+<link rel="canonical" href="https://www.pearldreamssafaris.com/featuredtrips.html">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f9f4;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+/* ===== HEADER ===== */
+header{
+    background: linear-gradient(135deg, rgba(27,94,32,0.92), rgba(46,125,50,0.88)),
+                url('pd-photo-cubs.jpg') center/cover;
+    color: white;
+    text-align: center;
+    padding: 110px 20px 90px;
+    position: relative;
+}
+
+header h1{
+    font-size: clamp(36px, 6vw, 58px);
+    font-weight: 800;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+header p{
+    font-size: clamp(16px, 2.5vw, 22px);
+    opacity: 0.95;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.header-badge{
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 14px;
+    margin-top: 20px;
+    border: 1px solid rgba(255,255,255,0.25);
+}
+
+/* ===== SECTION ===== */
+.trips-section{
+    padding: 70px 20px 90px;
+    max-width: 1300px;
+    margin: auto;
+}
+
+.section-title{
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-title h2{
+    color: #1b5e20;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.section-title p{
+    color: #64748b;
+    font-size: 17px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ===== TRIP GRID ===== */
+.trip-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 32px;
+}
+
+/* ===== TRIP CARD ===== */
+.trip-card{
+    background: white;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+}
+
+.trip-card:hover{
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(27,94,32,0.15);
+}
+
+.trip-image{
+    position: relative;
+    height: 230px;
+    overflow: hidden;
+}
+
+.trip-image img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.trip-card:hover .trip-image img{
+    transform: scale(1.08);
+}
+
+.trip-badge{
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: #1b5e20;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 50px;
+    letter-spacing: 0.3px;
+}
+
+.trip-duration{
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: rgba(255,255,255,0.95);
+    color: #1b5e20;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 50px;
+}
+
+.trip-content{
+    padding: 26px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.trip-content h3{
+    color: #111111;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    line-height: 1.3;
+}
+
+.trip-meta{
+    display: flex;
+    gap: 16px;
+    margin-bottom: 14px;
+    font-size: 13.5px;
+    color: #64748b;
+}
+
+.trip-meta span{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.trip-meta i{
+    color: #388e3c;
+}
+
+.trip-content p{
+    color: #475569;
+    font-size: 14.5px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.trip-footer{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+}
+
+.price-tag{
+    font-size: 20px;
+    font-weight: 800;
+    color: #1b5e20;
+}
+
+.btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #388e3c, #2e7d32);
+    color: white;
+    text-decoration: none;
+    padding: 11px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(56,142,60,0.25);
+}
+
+.btn:hover{
+    background: linear-gradient(135deg, #2e7d32, #1b5e20);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(56,142,60,0.35);
+}
+
+/* ===== WHY US ===== */
+.why-us{
+    margin-top: 90px;
+    text-align: center;
+}
+
+.why-us h2{
+    color: #1b5e20;
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 40px;
+}
+
+.features{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+}
+
+.feature{
+    background: white;
+    padding: 32px 24px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+    border: 1px solid #e2e8f0;
+    transition: 0.3s;
+}
+
+.feature:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(27,94,32,0.12);
+}
+
+.feature i{
+    font-size: 36px;
+    color: #388e3c;
+    margin-bottom: 16px;
+}
+
+.feature h3{
+    font-size: 17px;
+    color: #111111;
+    margin-bottom: 8px;
+}
+
+.feature p{
+    font-size: 14px;
+    color: #64748b;
+}
+
+/* ===== FOOTER ===== */
+footer{
+    background: #111111;
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 80px;
+}
+
+footer p{
+    margin: 6px 0;
+    font-size: 15px;
+    opacity: 0.95;
+}
+
+footer .copy{
+    margin-top: 18px;
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width: 768px){
+    header{
+        padding: 80px 16px 70px;
+    }
+    .trip-grid{
+        grid-template-columns: 1fr;
+    }
+    .trip-footer{
+        flex-direction: column;
+        gap: 14px;
+        align-items: flex-start;
+    }
+}
+</style>
+<meta property="og:site_name" content="Pearl Dreams Safaris">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.pearldreamssafaris.com/"}, {"@type": "ListItem", "position": 2, "name": "Featured Safari Trips East Africa", "item": "https://www.pearldreamssafaris.com/featuredtrips.html"}]}</script>
+<style>.ptab{width:100%;border-collapse:collapse;margin:14px 0;font-size:.9rem}.ptab caption{text-align:left;font-size:.75rem;opacity:.7;margin-bottom:4px}.ptab th,.ptab td{padding:6px 8px;border-bottom:1px solid rgba(128,128,128,.3);text-align:right}.ptab th:first-child{text-align:left}</style>
+<link rel="alternate" hreflang="en" href="https://www.pearldreamssafaris.com/featuredtrips.html">
+<link rel="alternate" hreflang="x-default" href="https://www.pearldreamssafaris.com/featuredtrips.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:image" content="https://www.pearldreamssafaris.com/og-pearl-dreams.png">
+</head>
+
+<body>
+
+<header>
+    <img src="pearl-dreams-logo.png" alt="Pearl Dreams Safaris logo" width="110" height="110" style="display:block;margin:0 auto 10px;object-fit:contain"><h1>Featured Safari Trips</h1>
+    <p>Hand-crafted East African adventures — every itinerary includes the best of Uganda</p>
+    <div class="header-badge"><img src="flags/ug.svg" alt="Uganda flag" width="22" height="15" style="vertical-align:middle;border-radius:2px;margin-right:4px"> Uganda &nbsp;•&nbsp; <img src="flags/ke.svg" alt="Kenya flag" width="22" height="15" style="vertical-align:middle;border-radius:2px;margin-right:4px"> Kenya &nbsp;•&nbsp; <img src="flags/tz.svg" alt="Tanzania flag" width="22" height="15" style="vertical-align:middle;border-radius:2px;margin-right:4px"> Tanzania &nbsp;•&nbsp; <img src="flags/rw.svg" alt="Rwanda flag" width="22" height="15" style="vertical-align:middle;border-radius:2px;margin-right:4px"> Rwanda</div>
+</header>
+
+<section class="trips-section">
+
+    <div class="section-title">
+        <h2>Our Best Safari Packages</h2>
+        <p>From short getaways to epic multi-country journeys — all carefully designed around Uganda and the wider East African region.</p>
+    </div>
+
+    <div class="trip-grid">
+
+        <div class="trip-card" id="trip-3">
+            <div class="trip-image">
+                <img src="pd-photo-gorilla.jpg" alt="Mountain gorilla in Bwindi" loading="lazy">
+                <span class="trip-badge">Uganda</span>
+                <span class="trip-duration">3 Days</span>
+            </div>
+            <div class="trip-content">
+                <h3>3 Days Primate Express</h3>
+                <div class="trip-meta"><span><i class="fas fa-map-marker-alt"></i> Kibale chimpanzees · Bwindi gorillas</span></div>
+                <p>Includes gorilla and chimpanzee permits, safari vehicle, driver-guide and accommodation.</p>
+                    <table class="ptab"><caption>Price per person (USD)</caption><thead><tr><th scope="col">Group</th><th scope="col">Budget</th><th scope="col">Mid-range</th></tr></thead><tbody><tr><th scope="row">1 guest</th><td>$2,938.20</td><td>$3,681.60</td></tr><tr><th scope="row">2 guests</th><td>$2,489.80</td><td>$3,073.90</td></tr><tr><th scope="row">4 guests</th><td>$2,265.60</td><td>$2,770.05</td></tr><tr><th scope="row">5 guests</th><td>$2,220.76</td><td>$2,709.28</td></tr><tr><th scope="row">8 guests</th><td>$2,153.50</td><td>$2,618.12</td></tr><tr><th scope="row">12 guests</th><td>$2,116.13</td><td>$2,567.48</td></tr></tbody></table>
+                <div class="trip-footer">
+                    <div class="price-tag">From $2,116.13 <small style="font-size:12px;font-weight:600;color:#666">per person (budget, 12 guests)</small></div>
+                    <a href="itineraries.html#pkg-3" class="btn">View &amp; Book <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="trip-card" id="trip-4">
+            <div class="trip-image">
+                <img src="pd-photo-elephants.jpg" alt="African elephants beside a safari track" loading="lazy">
+                <span class="trip-badge">Uganda</span>
+                <span class="trip-duration">4 Days</span>
+            </div>
+            <div class="trip-content">
+                <h3>4 Days Gorillas, Chimps & Wildlife</h3>
+                <div class="trip-meta"><span><i class="fas fa-map-marker-alt"></i> Kibale · Queen Elizabeth · Bwindi</span></div>
+                <p>Includes gorilla and chimpanzee permits, safari vehicle, driver-guide and accommodation.</p>
+                    <table class="ptab"><caption>Price per person (USD)</caption><thead><tr><th scope="col">Group</th><th scope="col">Budget</th><th scope="col">Mid-range</th></tr></thead><tbody><tr><th scope="row">1 guest</th><td>$3,150.60</td><td>$4,141.80</td></tr><tr><th scope="row">2 guests</th><td>$2,631.40</td><td>$3,410.20</td></tr><tr><th scope="row">4 guests</th><td>$2,371.80</td><td>$3,044.40</td></tr><tr><th scope="row">5 guests</th><td>$2,319.88</td><td>$2,971.24</td></tr><tr><th scope="row">8 guests</th><td>$2,242.00</td><td>$2,861.50</td></tr><tr><th scope="row">12 guests</th><td>$2,198.73</td><td>$2,800.53</td></tr></tbody></table>
+                <div class="trip-footer">
+                    <div class="price-tag">From $2,198.73 <small style="font-size:12px;font-weight:600;color:#666">per person (budget, 12 guests)</small></div>
+                    <a href="itineraries.html#pkg-4" class="btn">View &amp; Book <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="trip-card" id="trip-5">
+            <div class="trip-image">
+                <img src="pd-photo-leopard.jpg" alt="Leopard resting in the grass" loading="lazy">
+                <span class="trip-badge">Uganda</span>
+                <span class="trip-duration">5 Days</span>
+            </div>
+            <div class="trip-content">
+                <h3>5 Days Uganda Wildlife & Primates</h3>
+                <div class="trip-meta"><span><i class="fas fa-map-marker-alt"></i> Kibale · Queen Elizabeth · Ishasha · Bwindi</span></div>
+                <p>Includes gorilla and chimpanzee permits, safari vehicle, driver-guide and accommodation.</p>
+                    <table class="ptab"><caption>Price per person (USD)</caption><thead><tr><th scope="col">Group</th><th scope="col">Budget</th><th scope="col">Mid-range</th></tr></thead><tbody><tr><th scope="row">1 guest</th><td>$3,363.00</td><td>$4,602.00</td></tr><tr><th scope="row">2 guests</th><td>$2,773.00</td><td>$3,746.50</td></tr><tr><th scope="row">4 guests</th><td>$2,478.00</td><td>$3,318.75</td></tr><tr><th scope="row">5 guests</th><td>$2,419.00</td><td>$3,233.20</td></tr><tr><th scope="row">8 guests</th><td>$2,330.50</td><td>$3,104.88</td></tr><tr><th scope="row">12 guests</th><td>$2,281.33</td><td>$3,033.58</td></tr></tbody></table>
+                <div class="trip-footer">
+                    <div class="price-tag">From $2,281.33 <small style="font-size:12px;font-weight:600;color:#666">per person (budget, 12 guests)</small></div>
+                    <a href="itineraries.html#pkg-5" class="btn">View &amp; Book <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="trip-card" id="trip-8">
+            <div class="trip-image">
+                <img src="pd-photo-falls.jpg" alt="The Victoria Nile surging through Murchison Falls" loading="lazy">
+                <span class="trip-badge">Uganda</span>
+                <span class="trip-duration">8 Days</span>
+            </div>
+            <div class="trip-content">
+                <h3>8 Days Uganda Classic Circuit</h3>
+                <div class="trip-meta"><span><i class="fas fa-map-marker-alt"></i> Murchison · Kibale · Queen Elizabeth · Bwindi</span></div>
+                <p>Includes gorilla and chimpanzee permits, safari vehicle, driver-guide and accommodation.</p>
+                    <table class="ptab"><caption>Price per person (USD)</caption><thead><tr><th scope="col">Group</th><th scope="col">Budget</th><th scope="col">Mid-range</th></tr></thead><tbody><tr><th scope="row">1 guest</th><td>$4,577.22</td><td>$6,559.62</td></tr><tr><th scope="row">2 guests</th><td>$3,656.82</td><td>$5,214.42</td></tr><tr><th scope="row">4 guests</th><td>$3,196.62</td><td>$4,541.82</td></tr><tr><th scope="row">5 guests</th><td>$3,104.58</td><td>$4,407.30</td></tr><tr><th scope="row">8 guests</th><td>$2,966.52</td><td>$4,205.52</td></tr><tr><th scope="row">12 guests</th><td>$2,889.82</td><td>$4,093.42</td></tr></tbody></table>
+                <div class="trip-footer">
+                    <div class="price-tag">From $2,889.82 <small style="font-size:12px;font-weight:600;color:#666">per person (budget, 12 guests)</small></div>
+                    <a href="itineraries.html#pkg-8" class="btn">View &amp; Book <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="trip-card" id="trip-10">
+            <div class="trip-image">
+                <img src="pd-photo-cubs.jpg" alt="Lion cubs resting in the grass" loading="lazy">
+                <span class="trip-badge">Uganda · Rwanda</span>
+                <span class="trip-duration">10 Days</span>
+            </div>
+            <div class="trip-content">
+                <h3>10 Days Uganda–Rwanda Cross Border</h3>
+                <div class="trip-meta"><span><i class="fas fa-map-marker-alt"></i> Uganda circuit · Rwanda · Kigali</span></div>
+                <p>Includes gorilla and chimpanzee permits, safari vehicle, driver-guide and accommodation.</p>
+                    <table class="ptab"><caption>Price per person (USD)</caption><thead><tr><th scope="col">Group</th><th scope="col">Budget</th><th scope="col">Mid-range</th></tr></thead><tbody><tr><th scope="row">1 guest</th><td>$5,002.02</td><td>$7,480.02</td></tr><tr><th scope="row">2 guests</th><td>$3,940.02</td><td>$5,887.02</td></tr><tr><th scope="row">4 guests</th><td>$3,409.02</td><td>$5,090.52</td></tr><tr><th scope="row">5 guests</th><td>$3,302.82</td><td>$4,931.22</td></tr><tr><th scope="row">8 guests</th><td>$3,143.52</td><td>$4,692.27</td></tr><tr><th scope="row">12 guests</th><td>$3,055.02</td><td>$4,559.52</td></tr></tbody></table>
+                <div class="trip-footer">
+                    <div class="price-tag">From $3,055.02 <small style="font-size:12px;font-weight:600;color:#666">per person (budget, 12 guests)</small></div>
+                    <a href="itineraries.html#pkg-10" class="btn">View &amp; Book <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="trip-card" id="trip-12">
+            <div class="trip-image">
+                <img src="pd-photo-lioness.jpg" alt="Lioness and cub" loading="lazy">
+                <span class="trip-badge">Uganda</span>
+                <span class="trip-duration">12 Days</span>
+            </div>
+            <div class="trip-content">
+                <h3>12 Days Uganda Grand Safari</h3>
+                <div class="trip-meta"><span><i class="fas fa-map-marker-alt"></i> Murchison · Kibale · Semuliki · Queen Elizabeth · Bwindi · Mburo</span></div>
+                <p>Includes gorilla and chimpanzee permits, safari vehicle, driver-guide and accommodation.</p>
+                    <table class="ptab"><caption>Price per person (USD)</caption><thead><tr><th scope="col">Group</th><th scope="col">Budget</th><th scope="col">Mid-range</th></tr></thead><tbody><tr><th scope="row">1 guest</th><td>$5,662.82</td><td>$8,636.42</td></tr><tr><th scope="row">2 guests</th><td>$4,341.22</td><td>$6,677.62</td></tr><tr><th scope="row">4 guests</th><td>$3,680.42</td><td>$5,698.22</td></tr><tr><th scope="row">5 guests</th><td>$3,548.26</td><td>$5,502.34</td></tr><tr><th scope="row">8 guests</th><td>$3,350.02</td><td>$5,208.52</td></tr><tr><th scope="row">12 guests</th><td>$3,239.89</td><td>$5,045.29</td></tr></tbody></table>
+                <div class="trip-footer">
+                    <div class="price-tag">From $3,240 <small style="font-size:12px;font-weight:600;color:#666">per person (budget, 12 guests)</small></div>
+                    <a href="itineraries.html#pkg-12" class="btn">View &amp; Book <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="trip-card" id="trip-14">
+            <div class="trip-image">
+                <img src="pd-photo-waterbuck.jpg" alt="Waterbuck standing in dry grass" loading="lazy">
+                <span class="trip-badge">Uganda</span>
+                <span class="trip-duration">14 Days</span>
+            </div>
+            <div class="trip-content">
+                <h3>14 Days Uganda Complete Safari</h3>
+                <div class="trip-meta"><span><i class="fas fa-map-marker-alt"></i> Jinja · Murchison · Kibale · Queen Elizabeth · Bwindi · Mburo</span></div>
+                <p>Includes gorilla and chimpanzee permits, safari vehicle, driver-guide and accommodation.</p>
+                    <table class="ptab"><caption>Price per person (USD)</caption><thead><tr><th scope="col">Group</th><th scope="col">Budget</th><th scope="col">Mid-range</th></tr></thead><tbody><tr><th scope="row">1 guest</th><td>$6,087.62</td><td>$9,556.82</td></tr><tr><th scope="row">2 guests</th><td>$4,624.42</td><td>$7,350.22</td></tr><tr><th scope="row">4 guests</th><td>$3,892.82</td><td>$6,246.92</td></tr><tr><th scope="row">5 guests</th><td>$3,746.50</td><td>$6,026.26</td></tr><tr><th scope="row">8 guests</th><td>$3,527.02</td><td>$5,695.27</td></tr><tr><th scope="row">12 guests</th><td>$3,405.09</td><td>$5,511.39</td></tr></tbody></table>
+                <div class="trip-footer">
+                    <div class="price-tag">From $3,405.09 <small style="font-size:12px;font-weight:600;color:#666">per person (budget, 12 guests)</small></div>
+                    <a href="itineraries.html#pkg-14" class="btn">View &amp; Book <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="trip-card" id="trip-18">
+            <div class="trip-image">
+                <img src="pd-photo-cubs.jpg" alt="Lion cubs in the grass" loading="lazy">
+                <span class="trip-badge">Uganda · Rwanda</span>
+                <span class="trip-duration">18 Days</span>
+            </div>
+            <div class="trip-content">
+                <h3>18 Days Uganda–Rwanda Grand Cross Border</h3>
+                <div class="trip-meta"><span><i class="fas fa-map-marker-alt"></i> Uganda · Rwanda · Gorillas · Savannah · Kigali</span></div>
+                <p>Includes gorilla and chimpanzee permits, safari vehicle, driver-guide and accommodation.</p>
+                    <table class="ptab"><caption>Price per person (USD)</caption><thead><tr><th scope="col">Group</th><th scope="col">Budget</th><th scope="col">Mid-range</th></tr></thead><tbody><tr><th scope="row">1 guest</th><td>$6,937.22</td><td>$11,397.62</td></tr><tr><th scope="row">2 guests</th><td>$5,190.82</td><td>$8,695.42</td></tr><tr><th scope="row">4 guests</th><td>$4,317.62</td><td>$7,344.32</td></tr><tr><th scope="row">5 guests</th><td>$4,142.98</td><td>$7,074.10</td></tr><tr><th scope="row">8 guests</th><td>$3,881.02</td><td>$6,668.77</td></tr><tr><th scope="row">12 guests</th><td>$3,735.49</td><td>$6,443.59</td></tr></tbody></table>
+                <div class="trip-footer">
+                    <div class="price-tag">From $3,735.49 <small style="font-size:12px;font-weight:600;color:#666">per person (budget, 12 guests)</small></div>
+                    <a href="itineraries.html#pkg-18" class="btn">View &amp; Book <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- WHY US -->
+    <div class="why-us">
+        <h2>Why Travel With Pearl Dreams Safaris?</h2>
+
+        <div class="features">
+            <div class="feature">
+                <i class="fas fa-binoculars"></i>
+                <h3>Expert Local Guides</h3>
+                <p>Professional, passionate guides who know every park intimately.</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-car"></i>
+                <h3>Comfortable 4x4s</h3>
+                <p>Modern safari vehicles with pop-up roofs for the best game viewing.</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-map-marked-alt"></i>
+                <h3>Tailor-Made Itineraries</h3>
+                <p>Every trip can be customized to match your pace and interests.</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-headset"></i>
+                <h3>24/7 Support</h3>
+                <p>Friendly assistance before, during and after your safari.</p>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<footer>
+    <p>📞 +256 770 462 422</p>
+    <p>📧 pearldreamssafaris@gmail.com</p>
+    <p>📍 Kampala, Uganda</p>
+    <p class="copy">© 2026 Pearl Dreams Safaris. All Rights Reserved.</p>
+</footer>
+
+<script src="bv-config.js"></script>
+<script src="bv-secure.js"></script>
+<script src="bv-ai.js"></script>
+<script src="pd-brand.js" defer></script>
+</body>
+</html>

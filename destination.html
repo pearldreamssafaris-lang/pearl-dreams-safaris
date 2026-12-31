@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uganda, Rwanda, Kenya &amp; Tanzania Safari Map | Pearl Dreams</title>
+<link rel="canonical" href="https://www.pearldreamssafaris.com/destination.html">
+<meta name="description" content="Explore safari parks and destinations in Uganda, Rwanda, Kenya and Tanzania on an interactive map and plan your East Africa route.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;font-family:Manrope,system-ui,sans-serif;color:#1d2a1f}
+body{display:flex}
+aside{width:340px;flex:none;overflow:auto;padding:14px;background:#f3f7f1;border-right:1px solid #d5e3d2}
+#map{flex:1;min-width:0}
+h2{font-size:1.05rem;margin-bottom:10px;color:#1b5e20}
+label{display:block;font-size:.78rem;font-weight:700;margin:10px 0 4px}
+input,select,button{font:inherit}
+input,select{width:100%;padding:10px;border:1px solid #b9cdb5;border-radius:8px;background:#fff}
+.btn{width:100%;margin-top:12px;padding:12px;border:0;border-radius:8px;background:#2e7d32;color:#fff;font-weight:700;cursor:pointer}
+.btn.alt{background:#fff;color:#2e7d32;border:1px solid #2e7d32;margin-top:8px}
+.btn:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid #2e7d32;outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{display:flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid #b9cdb5;border-radius:999px;background:#fff;font-size:.8rem;cursor:pointer}
+.chip i{width:10px;height:10px;border-radius:50%}
+.chip[aria-pressed=false]{opacity:.45}
+hr{border:0;border-top:1px solid #d5e3d2;margin:16px 0}
+#res .row{display:flex;gap:8px;margin-top:10px}
+#res .box{flex:1;background:#fff;border-radius:10px;padding:10px;text-align:center;border:1px solid #d5e3d2}
+#res .box b{display:block;font-size:1.15rem;color:#1b5e20}
+#res .box span{font-size:.72rem;color:#555}
+#res .note{font-size:.75rem;color:#666;margin-top:8px}
+#res .err{color:#b3261e;font-size:.88rem}
+.note{font-size:.75rem;color:#555;margin-top:6px}
+.opt{display:block;width:100%;text-align:left;margin-top:8px;padding:10px;border:1px solid #b9cdb5;border-radius:10px;background:#fff;cursor:pointer;font-size:.82rem}
+.opt[aria-pressed=true]{border:2px solid #2e7d32;background:#e8f5e9}
+.opt b{display:block;font-size:.95rem;color:#1b5e20}
+.nav{display:block;margin-top:10px;padding:12px;border-radius:8px;background:#1565c0;color:#fff;text-align:center;font-weight:700;text-decoration:none}
+details{margin-top:10px;font-size:.8rem}summary{cursor:pointer;font-weight:700}ol{padding-left:20px;margin-top:6px}li{margin-bottom:4px}
+.cnt{font-size:.78rem;color:#4b5d4d;margin-top:8px}
+.pop b{display:block;font-size:1rem;margin-bottom:2px}
+.pop span{display:block;color:#555;font-size:.85rem}
+.pop button{margin-top:8px;margin-right:6px;padding:7px 11px;border:0;border-radius:8px;background:#2e7d32;color:#fff;font-weight:700;font-size:.82rem;cursor:pointer}
+.pop a{font-size:.82rem;color:#2e7d32;font-weight:700}
+@media(max-width:760px){body{flex-direction:column-reverse}aside{width:100%;max-height:48%;border-right:0;border-top:1px solid #d5e3d2}#map{min-height:340px}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pearl Dreams Safaris">
+<meta property="og:title" content="Uganda, Rwanda, Kenya &amp; Tanzania Safari Map | Pearl Dreams">
+<meta property="og:description" content="Explore safari parks and destinations in Uganda, Rwanda, Kenya and Tanzania on an interactive map and plan your East Africa route.">
+<meta property="og:url" content="https://www.pearldreamssafaris.com/destination.html">
+<meta property="og:image" content="https://www.pearldreamssafaris.com/og-pearl-dreams.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.pearldreamssafaris.com/"}, {"@type": "ListItem", "position": 2, "name": "East Africa Safari Map & Route Planner", "item": "https://www.pearldreamssafaris.com/destination.html"}]}</script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="alternate" hreflang="en" href="https://www.pearldreamssafaris.com/destination.html">
+<link rel="alternate" hreflang="x-default" href="https://www.pearldreamssafaris.com/destination.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:title" content="Uganda, Rwanda, Kenya &amp; Tanzania Safari Map | Pearl Dreams">
+<meta name="twitter:description" content="Explore safari parks and destinations in Uganda, Rwanda, Kenya and Tanzania on an interactive map and plan your East Africa route.">
+<meta name="twitter:image" content="https://www.pearldreamssafaris.com/og-pearl-dreams.png">
+</head>
+<body>
+<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">East Africa safari destinations map</h1>
+<aside>
+ <h2>Route planner</h2>
+ <label for="from">Starting from</label>
+ <select id="from"></select>
+ <p class="note" id="lstat" role="status"></p>
+ <div id="orow" hidden><label for="other">Your starting place</label><input id="other" placeholder="e.g. Gulu, Uganda"></div>
+ <button class="btn alt" id="loc" type="button">Use my current location</button>
+ <label for="to">Park or reserve</label>
+ <select id="to"></select>
+ <div id="srow" hidden><label for="sec">Sector or area to visit</label><select id="sec"></select><p class="note" id="shint"></p></div>
+ <button class="btn" id="go" type="button">Show route, distance and time</button>
+ <div id="res" aria-live="polite"></div>
+ <hr>
+ <h2>Find parks</h2>
+ <input id="q" type="search" placeholder="Search by park name" aria-label="Search parks">
+ <div class="chips" id="chips" role="group" aria-label="Filter by country"></div>
+ <p class="cnt" id="cnt" aria-live="polite"></p>
+</aside>
+<div id="map" role="application" aria-label="Map of East Africa with game parks and route planner"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+var PARKS=[{"n": "Bwindi Impenetrable National Park", "t": "National park", "c": "UG", "la": -1.05, "ln": 29.7}, {"n": "Mgahinga Gorilla National Park", "t": "National park", "c": "UG", "la": -1.38, "ln": 29.64}, {"n": "Queen Elizabeth National Park", "t": "National park", "c": "UG", "la": -0.2, "ln": 29.95}, {"n": "Murchison Falls National Park", "t": "National park", "c": "UG", "la": 2.28, "ln": 31.69}, {"n": "Kibale National Park", "t": "National park", "c": "UG", "la": 0.45, "ln": 30.38}, {"n": "Kidepo Valley National Park", "t": "National park", "c": "UG", "la": 3.9, "ln": 33.85}, {"n": "Lake Mburo National Park", "t": "National park", "c": "UG", "la": -0.62, "ln": 30.95}, {"n": "Rwenzori Mountains National Park", "t": "National park", "c": "UG", "la": 0.38, "ln": 29.95}, {"n": "Semuliki National Park", "t": "National park", "c": "UG", "la": 0.83, "ln": 30.12}, {"n": "Mount Elgon National Park (Uganda)", "t": "National park", "c": "UG", "la": 1.13, "ln": 34.55}, {"n": "Toro-Semliki Wildlife Reserve", "t": "Wildlife reserve", "c": "UG", "la": 1.17, "ln": 30.5}, {"n": "Budongo Forest Reserve", "t": "Forest reserve", "c": "UG", "la": 1.75, "ln": 31.55}, {"n": "Bugungu Wildlife Reserve", "t": "Wildlife reserve", "c": "UG", "la": 2.15, "ln": 31.7}, {"n": "Volcanoes National Park", "t": "National park", "c": "RW", "la": -1.47, "ln": 29.53}, {"n": "Akagera National Park", "t": "National park", "c": "RW", "la": -1.88, "ln": 30.72}, {"n": "Nyungwe Forest National Park", "t": "National park", "c": "RW", "la": -2.48, "ln": 29.2}, {"n": "Gishwati-Mukura National Park", "t": "National park", "c": "RW", "la": -1.87, "ln": 29.37}, {"n": "Maasai Mara National Reserve", "t": "Wildlife reserve", "c": "KE", "la": -1.5, "ln": 35.15}, {"n": "Amboseli National Park", "t": "National park", "c": "KE", "la": -2.65, "ln": 37.25}, {"n": "Tsavo East National Park", "t": "National park", "c": "KE", "la": -3.0, "ln": 38.75}, {"n": "Tsavo West National Park", "t": "National park", "c": "KE", "la": -3.1, "ln": 38.0}, {"n": "Nairobi National Park", "t": "National park", "c": "KE", "la": -1.37, "ln": 36.85}, {"n": "Lake Nakuru National Park", "t": "National park", "c": "KE", "la": -0.37, "ln": 36.08}, {"n": "Samburu National Reserve", "t": "Wildlife reserve", "c": "KE", "la": 0.57, "ln": 37.55}, {"n": "Buffalo Springs National Reserve", "t": "Wildlife reserve", "c": "KE", "la": 0.62, "ln": 37.6}, {"n": "Shaba National Reserve", "t": "Wildlife reserve", "c": "KE", "la": 0.75, "ln": 37.85}, {"n": "Aberdare National Park", "t": "National park", "c": "KE", "la": -0.4, "ln": 36.7}, {"n": "Mount Kenya National Park", "t": "National park", "c": "KE", "la": -0.15, "ln": 37.31}, {"n": "Hell's Gate National Park", "t": "National park", "c": "KE", "la": -0.9, "ln": 36.32}, {"n": "Mount Longonot National Park", "t": "National park", "c": "KE", "la": -0.92, "ln": 36.45}, {"n": "Ol Pejeta Conservancy", "t": "Conservancy", "c": "KE", "la": 0.0, "ln": 36.9}, {"n": "Lewa Wildlife Conservancy", "t": "Conservancy", "c": "KE", "la": 0.2, "ln": 37.42}, {"n": "Meru National Park", "t": "National park", "c": "KE", "la": 0.18, "ln": 38.2}, {"n": "Kora National Park", "t": "National park", "c": "KE", "la": -0.25, "ln": 38.75}, {"n": "Lake Bogoria National Reserve", "t": "Wildlife reserve", "c": "KE", "la": 0.27, "ln": 36.1}, {"n": "Chyulu Hills National Park", "t": "National park", "c": "KE", "la": -2.6, "ln": 37.9}, {"n": "Shimba Hills National Reserve", "t": "Wildlife reserve", "c": "KE", "la": -4.22, "ln": 39.43}, {"n": "Marsabit National Park", "t": "National park", "c": "KE", "la": 2.33, "ln": 37.99}, {"n": "Ruma National Park", "t": "National park", "c": "KE", "la": -0.62, "ln": 34.28}, {"n": "Saiwa Swamp National Park", "t": "National park", "c": "KE", "la": 1.13, "ln": 35.1}, {"n": "Kakamega Forest National Reserve", "t": "Forest reserve", "c": "KE", "la": 0.28, "ln": 34.86}, {"n": "Arabuko Sokoke National Park", "t": "National park", "c": "KE", "la": -3.35, "ln": 39.97}, {"n": "Sibiloi National Park", "t": "National park", "c": "KE", "la": 3.85, "ln": 36.6}, {"n": "Mwea National Reserve", "t": "Wildlife reserve", "c": "KE", "la": -0.75, "ln": 37.65}, {"n": "Serengeti National Park", "t": "National park", "c": "TZ", "la": -2.33, "ln": 34.83}, {"n": "Ngorongoro Conservation Area", "t": "Conservation area", "c": "TZ", "la": -3.2, "ln": 35.5}, {"n": "Tarangire National Park", "t": "National park", "c": "TZ", "la": -3.85, "ln": 36.0}, {"n": "Lake Manyara National Park", "t": "National park", "c": "TZ", "la": -3.5, "ln": 35.77}, {"n": "Ruaha National Park", "t": "National park", "c": "TZ", "la": -7.5, "ln": 34.5}, {"n": "Nyerere National Park (Selous)", "t": "National park", "c": "TZ", "la": -8.1, "ln": 37.9}, {"n": "Mikumi National Park", "t": "National park", "c": "TZ", "la": -7.4, "ln": 37.0}, {"n": "Katavi National Park", "t": "National park", "c": "TZ", "la": -6.9, "ln": 31.2}, {"n": "Mahale Mountains National Park", "t": "National park", "c": "TZ", "la": -6.1, "ln": 29.8}, {"n": "Gombe Stream National Park", "t": "National park", "c": "TZ", "la": -4.67, "ln": 29.63}, {"n": "Arusha National Park", "t": "National park", "c": "TZ", "la": -3.25, "ln": 36.85}, {"n": "Kilimanjaro National Park", "t": "National park", "c": "TZ", "la": -3.07, "ln": 37.35}, {"n": "Saadani National Park", "t": "National park", "c": "TZ", "la": -6.1, "ln": 38.7}, {"n": "Udzungwa Mountains National Park", "t": "National park", "c": "TZ", "la": -7.8, "ln": 36.7}, {"n": "Rubondo Island National Park", "t": "National park", "c": "TZ", "la": -2.28, "ln": 31.83}, {"n": "Kitulo National Park", "t": "National park", "c": "TZ", "la": -9.1, "ln": 33.9}, {"n": "Jozani Chwaka Bay National Park (Zanzibar)", "t": "National park", "c": "TZ", "la": -6.25, "ln": 39.4}];
+var C={UG:["Uganda","#e65100"],RW:["Rwanda","#1565c0"],KE:["Kenya","#6a1b9a"],TZ:["Tanzania","#00838f"]};
+var ORIGINS=[["Kampala, Uganda",0.3476,32.5825],["Entebbe Airport, Uganda",0.0446,32.4435],["Jinja, Uganda",0.4244,33.2041],["Kigali, Rwanda",-1.9441,30.0619],["Nairobi, Kenya",-1.2921,36.8219],["Arusha, Tanzania",-3.3869,36.683],["Dar es Salaam, Tanzania",-6.7924,39.2083],["Mombasa, Kenya",-4.0435,39.6682],["My current location","gps",null],["Other place (type it)",null,null]];
+var SECTORS={
+"Bwindi Impenetrable National Park":[["Buhoma (north)",-1.0507,29.6180],["Ruhija (east)",-1.0150,29.7700],["Rushaga (south)",-1.1700,29.6900],["Nkuringo (south-west)",-1.2500,29.7000]],
+"Queen Elizabeth National Park":[["Mweya peninsula",-0.1900,29.8900],["Ishasha (south)",-0.6700,29.6300],["Kasenyi plains",-0.1000,29.9800],["Kyambura Gorge",-0.3000,30.0700]],
+"Murchison Falls National Park":[["Paraa (Nile ferry)",2.2800,31.5500],["Top of the Falls",2.2767,31.6869]],
+"Kibale National Park":[["Kanyanchu",0.4700,30.3600],["Sebitoli",0.5700,30.4200],["Ngogo",0.5000,30.4200]],
+"Kidepo Valley National Park":[["Apoka",3.8800,33.7700],["Narus Valley",3.9200,33.8500]],
+"Serengeti National Park":[["Seronera (central)",-2.4300,34.8300],["Ndutu (south)",-3.0000,34.9500],["Western Corridor (Grumeti)",-2.1500,34.2000],["Northern Serengeti (Kogatende)",-1.6700,34.7800]],
+"Ngorongoro Conservation Area":[["Crater floor",-3.1700,35.5800],["Olduvai Gorge",-2.9900,35.3500],["Empakaai Crater",-2.9100,35.9000]],
+"Volcanoes National Park":[["Kinigi (park headquarters)",-1.4300,29.5800]]
+};
+var secLayer=null,pin=null,pinMarker=null;
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+
+var street=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"&copy; OpenStreetMap contributors"});
+var sat=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:17,attribution:"Imagery &copy; Esri, Maxar, Earthstar Geographics"});
+var map=L.map("map",{layers:[street],scrollWheelZoom:false}).setView([-1.5,34.5],6);
+L.control.layers({"Street map":street,"Satellite":sat},null,{position:"topright"}).addTo(map);
+L.control.scale().addTo(map);
+map.on("click",function(){map.scrollWheelZoom.enable()});
+
+var on={UG:1,RW:1,KE:1,TZ:1},layer=L.layerGroup().addTo(map),routeLayer=L.layerGroup().addTo(map),q="",ms={};
+function draw(){
+ layer.clearLayers();ms={};
+ var list=PARKS.filter(function(p){return on[p.c]&&(!q||p.n.toLowerCase().indexOf(q)>-1)});
+ list.forEach(function(p){
+  var i=PARKS.indexOf(p);
+  var m=L.circleMarker([p.la,p.ln],{radius:8,color:"#fff",weight:2,fillColor:C[p.c][1],fillOpacity:.95}).addTo(layer);
+  m.bindPopup('<div class="pop"><b>'+esc(p.n)+'</b><span>'+esc(p.t)+', '+C[p.c][0]+'</span><button type="button" data-route="'+i+'">Route to this park</button><a href="get-started.html" target="_top">Plan a trip</a></div>');
+  m.bindTooltip(esc(p.n));ms[i]=m;
+ });
+ $("cnt").textContent=list.length+" of "+PARKS.length+" parks shown";
+ if(q&&list.length){map.fitBounds(L.latLngBounds(list.map(function(p){return[p.la,p.ln]})).pad(.4),{maxZoom:9});if(list.length===1)ms[PARKS.indexOf(list[0])].openPopup()}
+}
+$("chips").innerHTML=Object.keys(C).map(function(k){return'<button type="button" class="chip" data-c="'+k+'" aria-pressed="true"><i style="background:'+C[k][1]+'"></i>'+C[k][0]+'</button>'}).join("");
+$("chips").onclick=function(e){var b=e.target.closest(".chip");if(!b)return;var k=b.dataset.c;on[k]=on[k]?0:1;b.setAttribute("aria-pressed",!!on[k]);draw()};
+$("q").addEventListener("input",function(){q=this.value.trim().toLowerCase();draw()});
+
+$("from").innerHTML=ORIGINS.map(function(o,i){return'<option value="'+i+'">'+esc(o[0])+'</option>'}).join("");
+$("to").innerHTML='<option value="">Choose a park</option>'+PARKS.map(function(p,i){return'<option value="'+i+'">'+esc(p.n)+' ('+C[p.c][0]+')</option>'}).join("");
+var me=null,meLayer=L.layerGroup().addTo(map),locating=null;
+var GPS=ORIGINS.length-2;
+$("from").onchange=function(){
+ $("orow").hidden=ORIGINS[this.value][1]!==null;
+ routeSeq++;$("go").disabled=false;routeLayer.clearLayers();$("res").innerHTML="";
+ if(+this.value===GPS)locate().then(showMe,locFail);else $("lstat").textContent="";
+};
+/* Watches the GPS for a few seconds and keeps the most accurate fix. */
+function locate(){
+ if(locating)return locating;
+ locating=new Promise(function(ok,fail){
+  if(!window.isSecureContext)return fail(new Error("Location only works on a secure (https) page. Open the site with https, or choose a starting place."));
+  if(!navigator.geolocation)return fail(new Error("This browser cannot share location. Choose a starting place instead."));
+  $("lstat").textContent="Finding your location...";
+  var best=null,done=false,id,timer;
+  function end(err){
+   if(done)return;done=true;clearTimeout(timer);navigator.geolocation.clearWatch(id);
+   if(best){me=best;ok(best)}else{
+    var c=err&&err.code;
+    fail(new Error(c===1?"Location permission is blocked. Allow location for this site in your browser settings, then try again.":
+     c===2?"Your device could not work out where you are. Turn on GPS or Wi-Fi and try again.":
+     "Finding your location took too long. Move near a window or outdoors and try again."));
+   }
+  }
+  id=navigator.geolocation.watchPosition(function(pos){
+   var f={la:pos.coords.latitude,ln:pos.coords.longitude,acc:pos.coords.accuracy};
+   if(!best||f.acc<best.acc)best=f;
+   if(best.acc<=50)end();
+  },function(e){if(e.code===1){best=null;end(e)}else if(!best)end(e)},{enableHighAccuracy:true,maximumAge:0,timeout:15000});
+  timer=setTimeout(function(){end({code:3})},12000);
+ });
+ var clear=function(){locating=null};locating.then(clear,clear);
+ return locating;
+}
+function showMe(f){
+ meLayer.clearLayers();
+ L.circle([f.la,f.ln],{radius:f.acc,color:"#1565c0",weight:1,fillOpacity:.12,interactive:false}).addTo(meLayer);
+ L.circleMarker([f.la,f.ln],{radius:8,color:"#fff",weight:3,fillColor:"#1565c0",fillOpacity:1}).bindTooltip("You are here").addTo(meLayer);
+ var a=f.acc<1000?Math.round(f.acc)+" m":(f.acc/1000).toFixed(1)+" km";
+ $("lstat").textContent="Location found, accurate to about "+a+"."+(f.acc>1000?" This is rough. Turn on GPS, or type your starting place for a better route.":"");
+ if($("to").value==="")map.setView([f.la,f.ln],f.acc>1000?10:13);
+}
+function locFail(e){$("lstat").textContent=e.message}
+$("loc").onclick=function(){
+ var b=this;b.disabled=true;me=null;
+ $("from").value=GPS;$("orow").hidden=true;
+ locate().then(function(f){b.disabled=false;showMe(f);if($("to").value!=="")route()},function(e){b.disabled=false;locFail(e)});
+};
+document.addEventListener("click",function(e){var b=e.target.closest("[data-route]");if(!b)return;$("to").value=b.dataset.route;fillSectors();map.closePopup();route()});
+$("go").onclick=route;
+
+function fmt(s){var m=Math.round(s/60),h=Math.floor(m/60),r=m%60;return h?h+" h"+(r?" "+r+" min":""):r+" min"}
+function hav(a,b,c,d){var R=6371,t=Math.PI/180,x=(c-a)*t,y=(d-b)*t,z=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*t)*Math.cos(c*t)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.sqrt(z))}
+async function getJSON(u,msg){
+ var c=new AbortController(),t=setTimeout(function(){c.abort()},20000);
+ try{
+  var r=await fetch(u,{signal:c.signal});
+  var j=await r.json().catch(function(){return null});
+  if(!j||(!r.ok&&!j.code))throw new Error(msg);
+  return j;
+ }catch(e){throw new Error(msg)}finally{clearTimeout(t)}
+}
+async function geocode(t){
+ var j=await getJSON("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ug,rw,ke,tz,bi,cd,ss&q="+encodeURIComponent(t),"The place search did not respond. Please try again.");
+ if(!j.length)throw new Error('We could not find "'+t+'". Check the spelling or add the country.');
+ return{n:j[0].display_name.split(",").slice(0,2).join(","),la:+j[0].lat,ln:+j[0].lon};
+}
+function km(m){return (m/1000).toFixed(1)+" km"}
+function stepText(s){
+ var t=s.maneuver.type,m=s.maneuver.modifier||"",road=s.name||s.ref||"",on=road?" onto "+road:"";
+ if(t==="depart")return"Start"+(road?" on "+road:"");
+ if(t==="arrive")return"Arrive at your destination";
+ if(t==="roundabout"||t==="rotary")return"At the roundabout, take exit "+(s.maneuver.exit||"ahead")+on;
+ if(s.mode==="ferry")return"Take the ferry"+(road?": "+road:"");
+ if(m==="uturn")return"Make a U-turn"+on;
+ if(m==="straight"||!m)return"Continue"+on;
+ return(t==="fork"?"Keep ":"Turn ")+m+on;
+}
+var routeSeq=0;
+async function route(){
+ var res=$("res"),btn=$("go"),ti=$("to").value;
+ if(ti===""){res.innerHTML='<p class="err">Please choose a park.</p>';return}
+ var park=PARKS[ti],o=ORIGINS[$("from").value],from;
+ var sv=$("sec").value,list=SECTORS[park.n]||[],p={n:park.n,la:park.la,ln:park.ln};
+ if(sv==="pin"){if(!pin){res.innerHTML='<p class="err">Click the map to drop your pin first.</p>';return}p.la=pin[0];p.ln=pin[1];p.n=park.n+" (your chosen spot)"}
+ else if(sv!=="c"&&list[sv]){p.la=list[sv][1];p.ln=list[sv][2];p.n=park.n+", "+list[sv][0]}
+ var seq=++routeSeq;
+ btn.disabled=true;res.textContent="Finding the best route...";routeLayer.clearLayers();
+ try{
+  if(o[1]==="gps"){var f=me||await locate();if(seq!==routeSeq)return;showMe(f);from={n:"Your location",la:f.la,ln:f.ln}}
+  else if(o[1]!==null){from={n:o[0],la:o[1],ln:o[2]}}
+  else{var t=$("other").value.trim();if(!t)throw new Error("Type your starting place, or use your current location.");from=await geocode(t)}
+  var u="https://router.project-osrm.org/route/v1/driving/"+from.ln+","+from.la+";"+p.ln+","+p.la+"?overview=full&geometries=geojson&alternatives=3&steps=true";
+  var j=await getJSON(u,"The route service did not respond. Please try again in a moment.");
+  if(seq!==routeSeq)return;
+  if(j.code!=="Ok"||!j.routes.length)throw new Error("No driving route was found to this point. It may need a boat or flight, or the pin is too far from any road.");
+  showRoutes(j,from,p);
+ }catch(e){if(seq===routeSeq)res.innerHTML='<p class="err">'+esc(e.message||"Something went wrong. Please try again.")+'</p>'}
+ if(seq===routeSeq)btn.disabled=false;
+}
+function showRoutes(j,from,p){
+ var res=$("res");
+ var rs=j.routes.slice().sort(function(a,b){return a.duration-b.duration});
+ var short=rs.reduce(function(a,b){return b.distance<a.distance?b:a});
+ var w=j.waypoints||[],s0=w[0]?w[0].distance:0,s1=w[1]?w[1].distance:0;
+ function pick(i){
+  var r=rs[i];
+  routeLayer.clearLayers();
+  rs.forEach(function(x,k){if(k!==i)L.geoJSON(x.geometry,{style:{color:"#777",weight:5,opacity:.7,dashArray:"8 8"}}).on("click",function(){pick(k)}).addTo(routeLayer)});
+  var line=L.geoJSON(r.geometry,{style:{color:"#2e7d32",weight:7,opacity:.95}}).addTo(routeLayer);
+  L.circleMarker([from.la,from.ln],{radius:9,color:"#111",weight:3,fillColor:"#fff",fillOpacity:1}).bindTooltip(esc(from.n)).addTo(routeLayer);
+  L.circleMarker([p.la,p.ln],{radius:9,color:"#fff",weight:3,fillColor:"#d81b60",fillOpacity:1}).bindTooltip(esc(p.n)).addTo(routeLayer);
+  map.fitBounds(line.getBounds().pad(.12));
+  var opts=rs.map(function(x,k){
+   var tags=[];if(k===0)tags.push("Fastest (recommended)");if(x===short&&rs.length>1)tags.push("Shortest");
+   var via=x.legs&&x.legs[0]&&x.legs[0].summary;
+   return'<button type="button" class="opt" data-k="'+k+'" aria-pressed="'+(k===i)+'"><b>'+fmt(x.duration)+' &middot; '+km(x.distance)+'</b>'+esc((tags.join(", ")||"Alternative")+(via?" - via "+via:""))+'</button>';
+  }).join("");
+  var steps=((r.legs&&r.legs[0]&&r.legs[0].steps)||[]).map(function(s){return'<li>'+esc(stepText(s))+(s.distance>50?' <span>('+km(s.distance)+')</span>':'')+'</li>'}).join("");
+  var gm="https://www.google.com/maps/dir/?api=1&travelmode=driving&origin="+from.la+","+from.ln+"&destination="+p.la+","+p.ln;
+  res.innerHTML='<p style="margin-top:12px"><strong>'+esc(from.n)+' to '+esc(p.n)+'</strong></p>'+opts+
+   (rs.length===1?'<p class="note">Only one sensible road route was found for this trip.</p>':'')+
+   (s0>500?'<p class="note"><b>Note:</b> the route starts at the nearest road, '+km(s0)+' from your start.</p>':'')+
+   (s1>500?'<p class="note"><b>Note:</b> the route ends at the nearest road, '+km(s1)+' from the chosen point. Park tracks are not included.</p>':'')+
+   '<a class="nav" target="_blank" rel="noopener" href="'+gm+'">Navigate in Google Maps</a>'+
+   (steps?'<details><summary>Turn-by-turn directions</summary><ol>'+steps+'</ol></details>':'')+
+   '<p class="note">Straight line: '+hav(from.la,from.ln,p.la,p.ln).toFixed(1)+' km. Times are estimates without traffic, border queues, rain or road conditions. Google Maps may choose a different road. <a href="get-started.html" target="_top">Ask us for the exact transfer time</a>.</p>';
+  res.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){pick(+b.dataset.k)}});
+ }
+ pick(0);
+}
+
+function curPark(){var v=$("to").value;return v===""?null:PARKS[v]}
+function fillSectors(){
+ var p=curPark(),row=$("srow");
+ if(secLayer){secLayer.clearLayers()}else{secLayer=L.layerGroup().addTo(map)}
+ if(pinMarker){map.removeLayer(pinMarker);pinMarker=null}pin=null;
+ if(!p){row.hidden=true;return}
+ var list=SECTORS[p.n]||[];
+ $("sec").innerHTML='<option value="c">Park centre (default)</option>'+list.map(function(x,i){return'<option value="'+i+'">'+esc(x[0])+'</option>'}).join("")+'<option value="pin">Choose my own spot on the map</option>';
+ $("shint").textContent=list.length?"Pick a sector, or drop your own pin anywhere in the park.":"Pick the park centre, or drop your own pin anywhere in the park.";
+ row.hidden=false;
+ list.forEach(function(x,i){
+  var m=L.circleMarker([x[1],x[2]],{radius:6,color:"#111",weight:2,fillColor:"#ffd54f",fillOpacity:1}).addTo(secLayer);
+  m.bindTooltip(esc(x[0]),{permanent:map.getZoom()>=9,direction:"top"});
+  m.on("click",function(){$("sec").value=i});
+ });
+ map.setView([p.la,p.ln],9);
+}
+$("to").addEventListener("change",fillSectors);
+$("sec").addEventListener("change",function(){
+ if(this.value==="pin")$("shint").textContent="Now click the map where you want to go.";
+});
+map.on("click",function(e){
+ if($("sec").value!=="pin")return;
+ pin=[e.latlng.lat,e.latlng.lng];
+ if(pinMarker)map.removeLayer(pinMarker);
+ pinMarker=L.circleMarker(e.latlng,{radius:8,color:"#fff",weight:3,fillColor:"#d81b60",fillOpacity:1}).addTo(map).bindTooltip("Your chosen spot");
+ $("shint").textContent="Spot set. Press the route button, or click again to move it.";
+});
+draw();
+</script>
+</body>
+</html>
